@@ -105,12 +105,12 @@
         },
         "train_iterations": {
           "higher_is_better": false,
-          "coefficient": 0.5,
+          "coefficient": -0.5,
           "description": "Training-step count used as a machine-independent proxy for optimization budget."
         },
         "model_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 1.0,
+          "coefficient": -1.0,
           "description": "Stored learned scene representation size in megabytes; lower values reward compact maps."
         }
       },
@@ -200,17 +200,17 @@
         },
         "train_iterations": {
           "higher_is_better": false,
-          "coefficient": 0.3,
+          "coefficient": -0.3,
           "description": "Training-step count used as a machine-independent proxy for optimization budget."
         },
         "model_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 1.0,
+          "coefficient": -1.0,
           "description": "Stored learned scene representation size in megabytes; lower values reward compact maps."
         },
         "explicit_map_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 0.5,
+          "coefficient": -0.5,
           "description": "Explicit point-map descriptor/context storage in megabytes; lower values penalize lookup-table shortcuts."
         }
       },

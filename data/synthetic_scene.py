@@ -1,4 +1,4 @@
-"""Procedural RGB-D visual-localization benchmark for NeuraLoc.
+"""Procedural RGB-D visual-localization benchmark.
 
 The original Replica and 12-Scenes data are large RGB-D scene datasets. This
 module provides a compact replacement with the same localization ingredients:
@@ -43,9 +43,9 @@ def _features(points: np.ndarray, descriptor_dim: int, context_dim: int) -> tupl
     """Create ambiguous local descriptors and disambiguating context features."""
     p = points.astype(np.float32)
     rng = np.random.default_rng(1234)
-    # Repeated local-appearance prototypes intentionally make descriptor-only
-    # matching underconstrained, mirroring the repeated-texture failure mode that
-    # motivates NeuraLoc's contextual graph matching.
+    # Repeated local-appearance prototypes intentionally make nearest-neighbor
+    # matching underconstrained, mirroring repeated-texture failure modes in
+    # indoor localization.
     prototypes = _normalize(rng.normal(0.0, 1.0, size=(12, descriptor_dim)).astype(np.float32))
     descriptors = prototypes[np.arange(len(points)) % len(prototypes)]
 
