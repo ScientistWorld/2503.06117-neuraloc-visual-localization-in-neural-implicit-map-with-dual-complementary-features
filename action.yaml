@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
-gpus: 1
-test: false
+action: submit
+gpus: 0
+test: true
 milestone: none
-notes: ""
+notes: "CPU smoke job: install dependencies, generate procedural RGB-D scene, run descriptor baseline, train/localize scaled NeuraLoc, write scores, and validate comparison."
