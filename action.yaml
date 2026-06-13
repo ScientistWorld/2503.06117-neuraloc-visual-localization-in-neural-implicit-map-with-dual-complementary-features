@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Clean verification run: regenerate the procedural benchmark, descriptor-only baseline, NeuraLoc artifacts, scores.json, and run validate.py --compare."
+notes: "Verified core_claim with job 3718ee34-b66. Full script path regenerated artifacts and passed python validate.py --compare."

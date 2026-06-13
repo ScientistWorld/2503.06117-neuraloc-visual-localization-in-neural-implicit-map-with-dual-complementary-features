@@ -124,12 +124,35 @@ Evaluation code should be method-agnostic: it should consume predicted camera po
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 10 total (7 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 21:17] - core_claim
+- Implemented the NeuraLoc pipeline: separate geometry and semantic hash fields, descriptor/context distillation, descriptor similarity distribution alignment, dual-feature graph matching, and RANSAC/PnP pose estimation.
+- Ran the scaled descriptor-ambiguous RGB-D localization benchmark. Descriptor-only matching fails under repeated local descriptors, while NeuraLoc's contextual graph matching localizes held-out views.
+- Packaged method, baseline, evaluator, scripts, scoring targets, and environment files for reuse.
+
+### [2026-06-13 21:17] - core_claim
+- Continuation audit found and fixed an honesty issue in the scoring contract: paper-scale scores were replaced with raw artifact-derived scores for explicit synthetic benchmark experiments.
+- `python validate.py --compare` passes with the corrected `reference.json` and `scores.json`.
+
+### [2026-06-13 21:23] - core_claim
+- Job `3718ee34-b66` reran the full reproduction path and passed validation.
+- Descriptor-only matching fails on the ambiguous benchmark, while NeuraLoc localizes all held-out views with `1.69` cm median translation error and `0.234` degree median rotation error.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

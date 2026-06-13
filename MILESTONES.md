@@ -18,4 +18,4 @@
 - Descriptor-only matching fails on the ambiguous benchmark, while NeuraLoc localizes all held-out views with `1.69` cm median translation error and `0.234` degree median rotation error.
 
 ## Stop Justification
-- Current verified milestone is `core_claim`; higher milestones would require adding additional scene variants or real Replica/12-Scenes data.
+- Completed at milestone `core_claim`.
