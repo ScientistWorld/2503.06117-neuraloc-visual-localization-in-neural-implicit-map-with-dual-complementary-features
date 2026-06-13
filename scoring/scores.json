@@ -1,10 +1,20 @@
 {
   "experiments": {
     "replica_room0_localization": {
-      "results": {}
+      "results": {
+        "neuraloc": {
+          "median_translation_cm": 799.1101684570312,
+          "median_rotation_deg": 90.0
+        }
+      }
     },
     "office2_manolis_efficiency": {
-      "results": {}
+      "results": {
+        "neuraloc": {
+          "train_iterations": 800.0,
+          "model_storage_mb": 0.689244270324707
+        }
+      }
     }
   }
 }
