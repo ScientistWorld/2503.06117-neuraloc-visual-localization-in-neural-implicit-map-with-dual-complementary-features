@@ -81,15 +81,17 @@ def build_scene(
     rng = np.random.default_rng(seed)
     output.mkdir(parents=True, exist_ok=True)
 
-    xs = np.linspace(-1.8, 1.8, grid_size, dtype=np.float32)
-    ys = np.linspace(-1.2, 1.2, grid_size, dtype=np.float32)
-    xx, yy = np.meshgrid(xs, ys)
-    # Non-coplanar depth is essential for unambiguous PnP. A near-planar wall
-    # admits a mirrored pose with nearly identical reprojection error.
-    z = 3.25 + 1.25 * (0.5 + 0.5 * np.sin(2.1 * xx + 0.7 * np.cos(3.0 * yy)))
-    z += 0.35 * (0.5 + 0.5 * np.cos(3.3 * yy - 0.4 * xx))
-    points = np.stack([xx.reshape(-1), yy.reshape(-1), z.reshape(-1)], axis=1)
-    points += rng.normal(0.0, 0.015, size=points.shape).astype(np.float32)
+    # Use a volumetric landmark cloud rather than one 2.5D surface. This keeps
+    # the visual-localization setup compact while avoiding PnP mirror ambiguity.
+    num_points = grid_size * grid_size
+    points = np.stack(
+        [
+            rng.uniform(-1.8, 1.8, num_points),
+            rng.uniform(-1.2, 1.2, num_points),
+            rng.uniform(2.6, 5.8, num_points),
+        ],
+        axis=1,
+    ).astype(np.float32)
 
     descriptors, context = _features(points, descriptor_dim, context_dim)
     colors = np.clip((context[:, :3] + 1.0) * 0.5, 0.0, 1.0).astype(np.float32)
@@ -117,6 +119,9 @@ def build_scene(
                 & (uv[:, 1] < height)
             )
             ids = np.where(mask)[0]
+            if len(ids) > 170:
+                ids = rng.choice(ids, size=170, replace=False)
+                ids.sort()
             obs_desc = _normalize(descriptors[ids] + rng.normal(0.0, 0.025, (len(ids), descriptor_dim)))
             obs_ctx = _normalize(context[ids] + rng.normal(0.0, 0.020, (len(ids), context_dim)))
             frames.append(

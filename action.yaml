@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Rerun after correcting the procedural scene to be non-coplanar; current method runs end-to-end, but previous scores showed mirrored PnP pose and do not support core claim."
+notes: "Rerun after switching the procedural scene to volumetric landmarks and strengthening contextual graph matching; method_runs is reached, but previous scores do not support core claim."

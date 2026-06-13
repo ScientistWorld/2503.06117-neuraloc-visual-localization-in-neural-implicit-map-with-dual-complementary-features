@@ -26,6 +26,7 @@
 - First compute job `daa1549f-865` failed during procedural scene generation because the context feature basis emitted 30 dimensions while the generator expected 32. Fixed the feature generator to round up basis repeats and slice to the requested dimension.
 - Second compute job `619c1c75-034` completed data generation, descriptor-only baseline prediction, and NeuraLoc training, producing `checkpoints/neuraloc_synthetic/neuraloc_field.pt`. It failed during localization because PyTorch's default `torch.load(..., weights_only=True)` rejected a checkpoint containing `pathlib.PosixPath`; checkpoint loading is now explicit and saved args are sanitized.
 - Third compute job `a033dc8f-1a2` completed end to end, but the synthetic scene was too close to planar. PnP selected a mirrored camera pose with similar reprojection support. The scene generator now creates stronger non-coplanar depth variation.
+- Fourth compute job `723b4c07-939` still produced a mirrored/incorrect pose, and descriptor-only and NeuraLoc had identical errors. The procedural scene now uses a true volumetric landmark cloud, and the matching graph weights contextual features more strongly to exercise the paper's dual-feature design.
 
 ## Deviations from Paper
 
