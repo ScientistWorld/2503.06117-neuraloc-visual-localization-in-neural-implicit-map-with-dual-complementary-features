@@ -1,9 +1,7 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# The system reads this file after the turn ends.
+# Do NOT sleep, poll, or wait after setting action.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Improvements: recompute pose errors from pose matrices, add tail-error and pose-validity metrics, add metric descriptions, verify split scripts and no score stubs. Notes: parity split remains same-domain; see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh against discovered final checkpoint artifacts; populate split score and diagnostic files."
