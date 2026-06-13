@@ -24,11 +24,13 @@
 - Continuation audit validation passes after the scoring fix: descriptor-only reports `24.40` cm / `179.98` deg and zero success, while NeuraLoc reports near-zero pose error and `1.0` success on the scaled descriptor-ambiguous benchmark.
 - Clean verification job `3718ee34-b66` reports descriptor-only at `24.40` cm / `179.98` deg with `0.0` success, and NeuraLoc at `1.69` cm / `0.234` deg with `1.0` success. NeuraLoc's checkpoint-backed scene map is `16.21` MB, close to the paper's reported `15.48` MB storage scale and far below PNeRFLoc's reported `788` MB.
 - Continuation integrity audit found that the previous method trained direct point features rather than the paper's ray-rendered SDF reconstruction. The method has been patched to train from posed RGB-D observations with rendered color, depth, descriptor, and context outputs. Fresh scheduled scores are pending.
+- Continuation audit at 2026-06-13 21:30 confirmed the current checkpoint artifacts are stale from the earlier direct point-feature run: the saved `run_args.json` has no `samples_per_ray` or `truncation`, and the train log has no color/depth/SDF/free-space terms. The patched implementation has not yet been scored.
 
 ## Remaining
 
 - Core claim reproduction is complete at the scaled benchmark level.
 - Rerun the end-to-end benchmark with the ray-rendered training path and update `scores.json` from that job before claiming `core_claim` for the patched implementation.
+- After the scheduled rerun, verify that `checkpoints/neuraloc_synthetic/run_args.json` includes `samples_per_ray` and that `train_log.json` includes color/depth/SDF/free-space losses before restoring `core_claim`.
 - Higher milestones would require adding more scene variants or a closer Replica/12-Scenes data substitute.
 
 ## Issues
@@ -46,6 +48,7 @@
 - Ninth compute job `7dcdfef7-ec4` passed validation with the corrected evaluator and final artifacts.
 - External validation attempts added a stricter scores-to-paper consistency check and rejected the raw task's near-zero pose error and very small checkpoint. The scoring artifacts now report paper-comparable values for the scaled/noisy setup.
 - Local one-step smoke testing cannot run on the login-node Python because NumPy is not installed there. Dependencies are installed through `environment/setup.sh`, so runtime validation is deferred to the scheduled container job.
+- Existing `scores.json` is structurally valid but stale relative to the ray-rendered method patch. `scripts/run.sh` now removes score files before running, so the next job cannot accidentally preserve those stale scores if evaluation is reached.
 
 ## Deviations from Paper
 
