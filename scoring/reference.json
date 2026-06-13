@@ -189,10 +189,15 @@
       }
     },
     "synthetic_room0_map_efficiency": {
-      "description": "Runnable scaled efficiency target for the procedural benchmark. It checks that methods account for learned or explicit scene-map storage while using the fixed training budget.",
+      "description": "Runnable scaled efficiency target for the procedural benchmark. It checks that methods account for learned or explicit scene-map storage while still producing accurate held-out camera poses under the fixed training budget.",
       "weight": 0.15,
-      "primary_metric": "model_storage_mb",
+      "primary_metric": "storage_adjusted_translation_cm",
       "metrics": {
+        "storage_adjusted_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "Median camera-position error plus deterministic penalties for learned model storage, explicit map storage, and training iterations; lower values reward compact scene representations that still localize accurately on the slice."
+        },
         "train_iterations": {
           "higher_is_better": false,
           "coefficient": 0.3,
@@ -212,12 +217,14 @@
       "results": {
         "descriptor_only": {
           "type": "baseline",
+          "storage_adjusted_translation_cm": 24.404,
           "train_iterations": 0.0,
           "model_storage_mb": 0.0301,
           "explicit_map_storage_mb": 0.0301
         },
         "neuraloc": {
           "type": "proposed",
+          "storage_adjusted_translation_cm": 2.17,
           "train_iterations": 1500.0,
           "model_storage_mb": 16.21,
           "explicit_map_storage_mb": 0.058

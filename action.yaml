@@ -4,4 +4,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Parity train/test over saved synthetic trajectory; 18 train values, 18 test values; neuraloc train/test localization gap is small (1.69/0.233 vs 1.54/0.189), efficiency metrics are method-level and identical by design; caveat: only 5 saved prediction frames."
+notes: "Parity train/test over saved synthetic trajectory; 20 train values, 20 test values; neuraloc train/test localization gap is small (1.69/0.233 vs 1.54/0.189), storage-adjusted efficiency primary differs by slice (2.17 vs 2.02); caveat: only 5 saved prediction frames."

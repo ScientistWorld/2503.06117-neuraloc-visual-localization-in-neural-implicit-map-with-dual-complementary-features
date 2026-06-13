@@ -15,9 +15,9 @@
     },
     "neuraloc": {
       "median_translation_cm": 1.5372183605948688,
-      "median_rotation_deg": 0.18881619971377356,
-      "p90_translation_cm": 1.8228344576378355,
-      "p90_rotation_deg": 0.22942862474031944,
+      "median_rotation_deg": 0.18881619971529484,
+      "p90_translation_cm": 1.8228344576378357,
+      "p90_rotation_deg": 0.22942862474305775,
       "mean_inliers": 138.5,
       "success_rate": 1.0,
       "pose_valid_rate": 1.0,
