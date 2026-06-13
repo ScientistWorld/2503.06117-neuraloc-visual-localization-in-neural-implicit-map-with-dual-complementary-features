@@ -1,8 +1,8 @@
 {
   "localization_runs": {
     "descriptor_only": {
-      "median_translation_cm": 24.395984649658203,
-      "median_rotation_deg": 179.98020935058594,
+      "median_translation_cm": 24.395984411239624,
+      "median_rotation_deg": 179.98021765897053,
       "mean_inliers": 0.0,
       "success_rate": 0.0,
       "model_storage_mb": 0.030040740966796875,
@@ -10,10 +10,10 @@
     },
     "neuraloc": {
       "median_translation_cm": 1.6892313957214355,
-      "median_rotation_deg": 0.23406796157360077,
+      "median_rotation_deg": 0.23406797725889517,
       "mean_inliers": 137.2,
       "success_rate": 1.0,
-      "model_storage_mb": 16.207127571105957,
+      "model_storage_mb": 16.206674575805664,
       "explicit_map_storage_mb": 0.057506561279296875
     }
   }
