@@ -145,7 +145,7 @@ def train(args: argparse.Namespace) -> None:
             "bounds": {"lo": lo.tolist(), "hi": hi.tolist()},
             "descriptor_dim": int(desc.shape[1]),
             "context_dim": int(ctx.shape[1]),
-            "args": vars(args),
+            "args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         },
         args.output / "neuraloc_field.pt",
     )
@@ -175,7 +175,7 @@ def pose_errors(pose_est: np.ndarray, pose_gt: np.ndarray) -> tuple[float, float
 
 def localize(args: argparse.Namespace) -> None:
     scene = load_scene(args.data)
-    ckpt = torch.load(args.checkpoint, map_location=args.device)
+    ckpt = torch.load(args.checkpoint, map_location=args.device, weights_only=False)
     model = NeuraLocField(ckpt["descriptor_dim"], ckpt["context_dim"]).to(args.device)
     model.load_state_dict(ckpt["model_state"])
     points = np.asarray(scene["points"], dtype=np.float32)

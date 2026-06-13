@@ -19,4 +19,3 @@ cd /home/user
 
 python data/synthetic_scene.py --output data/scenes/synthetic_room0
 python baseline/descriptor_only.py --data data/scenes/synthetic_room0 --output checkpoints/descriptor_only
-bash scripts/evaluate.sh checkpoints/descriptor_only

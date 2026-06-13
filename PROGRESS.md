@@ -22,6 +22,7 @@
 - The original Replica and 12-Scenes datasets are large and not present in the shared cache. This first reproduction uses a compact procedural RGB-D scene to validate the algorithmic pipeline within the job budget.
 - Local login-node Python lacks `numpy`, so runtime checks that need scientific packages are deferred to the container setup/job.
 - First compute job `daa1549f-865` failed during procedural scene generation because the context feature basis emitted 30 dimensions while the generator expected 32. Fixed the feature generator to round up basis repeats and slice to the requested dimension.
+- Second compute job `619c1c75-034` completed data generation, descriptor-only baseline prediction, and NeuraLoc training, producing `checkpoints/neuraloc_synthetic/neuraloc_field.pt`. It failed during localization because PyTorch's default `torch.load(..., weights_only=True)` rejected a checkpoint containing `pathlib.PosixPath`; checkpoint loading is now explicit and saved args are sanitized.
 
 ## Deviations from Paper
 

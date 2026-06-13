@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "Retry CPU smoke job after fixing procedural context feature dimensionality; generate scene, run descriptor baseline, train/localize scaled NeuraLoc, write scores, and validate comparison."
+notes: "Retry CPU smoke job after fixing PyTorch checkpoint loading; generate scene, run descriptor baseline, train/localize scaled NeuraLoc, write scores, and validate comparison."
