@@ -31,4 +31,4 @@
 - Job `7dcdfef7-ec4` reran the fixed pipeline and passed `python validate.py --compare` with final reference-compatible scores.
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable environment is packaged with paper-comparable scaled scores, and descriptor-only diagnostics document that the benchmark is non-trivial.
+- Completed at milestone `core_claim`.
