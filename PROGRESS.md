@@ -11,6 +11,7 @@
 ## Results
 
 - Job `a033dc8f-1a2` produced valid score files, but localization failed numerically: median translation error was about 799 cm and median rotation error was 90 deg. This is a reproduction failure for the core claim, not an acceptable result.
+- Job `03a45bf2-103` also completed and passed structural validation, but remained numerically wrong: median translation error was 994.63 cm and median rotation error was 90 deg. The failure is now isolated to the synthetic localization setup rather than script/container execution.
 
 ## Remaining
 
@@ -28,6 +29,7 @@
 - Third compute job `a033dc8f-1a2` completed end to end, but the synthetic scene was too close to planar. PnP selected a mirrored camera pose with similar reprojection support. The scene generator now creates stronger non-coplanar depth variation.
 - Fourth compute job `723b4c07-939` still produced a mirrored/incorrect pose, and descriptor-only and NeuraLoc had identical errors. The procedural scene now uses a true volumetric landmark cloud, and the matching graph weights contextual features more strongly to exercise the paper's dual-feature design.
 - Fifth compute job `4b380cea-cc5` still found mirrored poses with only about 16 inliers, indicating ambiguous correspondences rather than PnP geometry. Contextual features are now generated as deterministic Fourier coordinate encodings so correct 2D-3D matches have a much stronger contextual signal.
+- Sixth compute job `03a45bf2-103` still produced the same 994.63 cm / 90 deg error after stronger contextual features. The synthetic camera generator used a +Y-up camera frame while OpenCV PnP assumes +Y-down image coordinates, so the next run uses OpenCV-consistent poses. Baseline and method predictions now include per-frame `match_accuracy` diagnostics to separate correspondence failures from pose-convention failures.
 
 ## Deviations from Paper
 

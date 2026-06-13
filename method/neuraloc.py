@@ -196,6 +196,8 @@ def localize(args: argparse.Namespace) -> None:
         rows, cols = linear_sum_assignment(-score)
         valid = score[rows, cols] > -1e5
         rows, cols = rows[valid], cols[valid]
+        gt_ids = np.asarray(frame["point_ids"], dtype=np.int64)
+        match_accuracy = float(np.mean(cols == gt_ids[rows])) if len(rows) else 0.0
         if len(rows) < 6:
             success = False
             pose_est = np.eye(4, dtype=np.float32)
@@ -228,6 +230,7 @@ def localize(args: argparse.Namespace) -> None:
                 "rotation_error_deg": rot_deg,
                 "matches": int(len(rows)),
                 "inliers": inliers,
+                "match_accuracy": match_accuracy,
                 "estimated_pose_wc": pose_est.tolist(),
                 "gt_pose_wc": gt.tolist(),
             }

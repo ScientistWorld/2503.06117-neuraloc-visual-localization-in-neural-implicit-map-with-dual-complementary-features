@@ -22,11 +22,15 @@ def _normalize(x: np.ndarray, axis: int = -1, eps: float = 1e-8) -> np.ndarray:
 def _look_at(eye: np.ndarray, target: np.ndarray) -> np.ndarray:
     forward = target - eye
     forward = forward / np.linalg.norm(forward)
-    up_guess = np.array([0.0, 1.0, 0.0], dtype=np.float32)
-    right = np.cross(forward, up_guess)
+    world_up = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+    right = np.cross(forward, world_up)
     right = right / np.linalg.norm(right)
-    up = np.cross(right, forward)
-    r_cw = np.stack([right, up, forward], axis=1)
+    # OpenCV camera coordinates are x-right, y-down, z-forward. The projected
+    # keypoint convention below uses positive image y downward, so the generated
+    # ground-truth pose must use the same camera frame as solvePnP.
+    down = np.cross(forward, right)
+    down = down / np.linalg.norm(down)
+    r_cw = np.stack([right, down, forward], axis=1)
     r_wc = r_cw.T
     t_wc = -r_wc @ eye
     pose = np.eye(4, dtype=np.float32)

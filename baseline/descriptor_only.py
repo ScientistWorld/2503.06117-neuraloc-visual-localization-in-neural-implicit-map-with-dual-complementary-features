@@ -29,6 +29,8 @@ def main() -> None:
         q_desc = np.asarray(frame["descriptors"], dtype=np.float32)
         keypoints = np.asarray(frame["keypoints"], dtype=np.float32)
         rows, cols = linear_sum_assignment(-(q_desc @ map_desc.T))
+        gt_ids = np.asarray(frame["point_ids"], dtype=np.int64)
+        match_accuracy = float(np.mean(cols == gt_ids[rows])) if len(rows) else 0.0
         ok, rvec, tvec, inlier_idx = cv2.solvePnPRansac(
             points[cols].astype(np.float32),
             keypoints[rows].astype(np.float32),
@@ -53,6 +55,7 @@ def main() -> None:
                 "rotation_error_deg": re,
                 "matches": int(len(rows)),
                 "inliers": 0 if inlier_idx is None else int(len(inlier_idx)),
+                "match_accuracy": match_accuracy,
                 "estimated_pose_wc": pose.tolist(),
                 "gt_pose_wc": gt.tolist(),
             }
