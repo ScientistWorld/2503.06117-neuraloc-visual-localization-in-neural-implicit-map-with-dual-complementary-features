@@ -1,7 +1,7 @@
 # The system reads this file after the turn ends.
 # Do NOT sleep, poll, or wait after setting action.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Final verification passed; cleaned method-agnostic docs, constraint coefficients, and verification report."
+notes: "Final CPU test job for the exact current scripts/run.sh: fresh reproduce, train/test evaluation, and validate.py --compare."

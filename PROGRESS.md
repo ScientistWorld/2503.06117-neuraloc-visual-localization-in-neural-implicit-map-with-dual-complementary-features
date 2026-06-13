@@ -15,6 +15,7 @@
 - Job `8ec7ba1e-3e8` completed the full patched SDF ray-rendered pipeline and passed `python validate.py --compare`. The regenerated checkpoint includes `samples_per_ray`, `truncation`, and train-log color/depth/SDF/free-space losses.
 - The canonical `scripts/evaluate.sh` path now recomputes translation and rotation errors from stored estimated and ground-truth pose matrices, writes p90 and pose-validity metrics, and includes the storage-adjusted efficiency metric used by the scaled benchmark.
 - `scripts/run.sh` now performs a fresh end-to-end reproduction by deleting stale artifacts, running `scripts/reproduce.sh`, evaluating train/test slices, and running `python validate.py --compare`.
+- Local `python validate.py --compare` passes after the latest evaluator hardening. A final CPU test submission will verify the exact current `scripts/run.sh` end-to-end in the container before closing the reproduction.
 
 ## Results
 
