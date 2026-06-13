@@ -1,7 +1,7 @@
 # The system reads this file after the turn ends.
 # Do NOT sleep, poll, or wait after setting action.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "Final CPU test job for the exact current scripts/run.sh: fresh reproduce, train/test evaluation, and validate.py --compare."
+notes: "Final verification passed: core_claim workspace is ready as a synthetic-data NeuraLoc research gym."

@@ -24,5 +24,9 @@
 - Regenerated `scoring/scores.json` with p90, pose-validity, and storage-adjusted metrics matching the synthetic benchmark targets in `reference.json`.
 - Updated `scripts/run.sh` to delete stale artifacts, run `scripts/reproduce.sh` from scratch, compute canonical/train/test scores, and run `python validate.py --compare` in the submitted job.
 
+### [2026-06-13 22:09] - core_claim
+- Final verification confirmed `python validate.py --compare` passes, method/problem separation is intact, and the scoring rubric covers both localization accuracy and compact-map constraints.
+- No additional implementation or scoring fixes were needed; the remaining limitation is the documented procedural substitute benchmark.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
