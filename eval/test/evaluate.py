@@ -9,6 +9,10 @@ import numpy as np
 
 SLICE = "test"
 SPLIT_PARITY = 1
+SUCCESS_TRANSLATION_CM = 5.0
+SUCCESS_ROTATION_DEG = 5.0
+INVALID_TRANSLATION_CM = 1_000_000.0
+INVALID_ROTATION_DEG = 180.0
 
 
 def method_name(raw: str) -> str:
@@ -28,6 +32,30 @@ def select_predictions(predictions: list[dict[str, object]]) -> list[dict[str, o
     if not selected:
         raise ValueError(f"{SLICE} slice selected no predictions")
     return selected
+
+
+def pose_matrix(value: object) -> np.ndarray | None:
+    try:
+        pose = np.asarray(value, dtype=np.float64)
+    except (TypeError, ValueError):
+        return None
+    if pose.shape != (4, 4) or not np.all(np.isfinite(pose)):
+        return None
+    return pose
+
+
+def pose_errors(pred: dict[str, object]) -> tuple[float, float, float]:
+    est = pose_matrix(pred.get("estimated_pose_wc"))
+    gt = pose_matrix(pred.get("gt_pose_wc"))
+    if est is None or gt is None:
+        return INVALID_TRANSLATION_CM, INVALID_ROTATION_DEG, 0.0
+    rot = est[:3, :3] @ gt[:3, :3].T
+    val = np.clip((np.trace(rot) - 1.0) / 2.0, -1.0, 1.0)
+    translation_cm = float(np.linalg.norm(est[:3, 3] - gt[:3, 3]) * 100.0)
+    rotation_deg = float(np.degrees(np.arccos(val)))
+    if not np.isfinite(translation_cm) or not np.isfinite(rotation_deg):
+        return INVALID_TRANSLATION_CM, INVALID_ROTATION_DEG, 0.0
+    return translation_cm, rotation_deg, 1.0
 
 
 def expected_methods(path: Path | None) -> set[str]:
@@ -62,16 +90,21 @@ def discover_runs(search_root: Path, required_methods: set[str]) -> list[Path]:
 def summarize(path: Path) -> tuple[str, dict[str, float]]:
     data = json.loads((path / "predictions.json").read_text())
     preds = select_predictions(data["predictions"])
-    trans = np.asarray([p["translation_error_cm"] for p in preds], dtype=np.float64)
-    rot = np.asarray([p["rotation_error_deg"] for p in preds], dtype=np.float64)
+    recomputed = [pose_errors(p) for p in preds]
+    trans = np.asarray([item[0] for item in recomputed], dtype=np.float64)
+    rot = np.asarray([item[1] for item in recomputed], dtype=np.float64)
+    valid = np.asarray([item[2] for item in recomputed], dtype=np.float64)
     inliers = np.asarray([p["inliers"] for p in preds], dtype=np.float64)
-    success = np.asarray([p["success"] for p in preds], dtype=np.float64)
+    success = (trans <= SUCCESS_TRANSLATION_CM) & (rot <= SUCCESS_ROTATION_DEG)
     artifacts = data.get("artifacts", {})
     return method_name(data["method"]), {
         "median_translation_cm": float(np.median(trans)),
         "median_rotation_deg": float(np.median(rot)),
+        "p90_translation_cm": float(np.percentile(trans, 90)),
+        "p90_rotation_deg": float(np.percentile(rot, 90)),
         "mean_inliers": float(np.mean(inliers)),
         "success_rate": float(np.mean(success)),
+        "pose_valid_rate": float(np.mean(valid)),
         "model_storage_mb": float(artifacts.get("model_storage_mb", 0.0)),
         "explicit_map_storage_mb": float(artifacts.get("explicit_map_storage_mb", 0.0)),
         "num_predictions": float(len(preds)),
@@ -103,7 +136,10 @@ def main() -> None:
         localization[method] = {
             "median_translation_cm": metrics["median_translation_cm"],
             "median_rotation_deg": metrics["median_rotation_deg"],
+            "p90_translation_cm": metrics["p90_translation_cm"],
+            "p90_rotation_deg": metrics["p90_rotation_deg"],
             "success_rate": metrics["success_rate"],
+            "pose_valid_rate": metrics["pose_valid_rate"],
         }
         args_path = run / "run_args.json"
         if method == "descriptor_only":

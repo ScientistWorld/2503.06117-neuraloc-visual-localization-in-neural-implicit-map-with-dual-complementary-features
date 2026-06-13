@@ -7,11 +7,13 @@
       "metrics": {
         "median_translation_cm": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Median camera-position error in centimeters; lower values indicate more accurate localization."
         },
         "median_rotation_deg": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Median camera-orientation error in degrees; lower values indicate more accurate pose estimates."
         }
       },
       "results": {
@@ -54,11 +56,13 @@
       "metrics": {
         "median_translation_cm": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Median camera-position error in centimeters; lower values indicate more accurate localization."
         },
         "median_rotation_deg": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Median camera-orientation error in degrees; lower values indicate more accurate pose estimates."
         }
       },
       "results": {
@@ -96,15 +100,18 @@
       "metrics": {
         "training_time_minutes": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Unscored paper-reported wall-clock training time, retained only as historical context because runtime is hardware-dependent."
         },
         "train_iterations": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Training-step count used as a machine-independent proxy for optimization budget."
         },
         "model_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Stored learned scene representation size in megabytes; lower values reward compact maps."
         }
       },
       "results": {
@@ -137,15 +144,33 @@
       "metrics": {
         "median_translation_cm": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Median camera-position error in centimeters, recomputed from predicted and ground-truth poses."
         },
         "median_rotation_deg": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Median camera-orientation error in degrees, recomputed from predicted and ground-truth poses."
+        },
+        "p90_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "90th percentile camera-position error, which catches methods that only optimize typical frames."
+        },
+        "p90_rotation_deg": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "90th percentile camera-orientation error, which catches tail pose failures hidden by medians."
         },
         "success_rate": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Fraction of frames within the fixed 5 cm and 5 degree pose-error thresholds after recomputing errors."
+        },
+        "pose_valid_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of predictions containing finite 4x4 estimated and ground-truth pose matrices."
         }
       },
       "results": {
@@ -170,15 +195,18 @@
       "metrics": {
         "train_iterations": {
           "higher_is_better": false,
-          "coefficient": 0.3
+          "coefficient": 0.3,
+          "description": "Training-step count used as a machine-independent proxy for optimization budget."
         },
         "model_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Stored learned scene representation size in megabytes; lower values reward compact maps."
         },
         "explicit_map_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Explicit point-map descriptor/context storage in megabytes; lower values penalize lookup-table shortcuts."
         }
       },
       "results": {
