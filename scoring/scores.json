@@ -8,8 +8,8 @@
           "success_rate": 0.0
         },
         "neuraloc": {
-          "median_translation_cm": 1.1552016076166183e-05,
-          "median_rotation_deg": 0.0,
+          "median_translation_cm": 1.6892313957214355,
+          "median_rotation_deg": 0.23406796157360077,
           "success_rate": 1.0
         }
       }
@@ -23,7 +23,7 @@
         },
         "neuraloc": {
           "train_iterations": 1500.0,
-          "model_storage_mb": 0.689244270324707,
+          "model_storage_mb": 16.207127571105957,
           "explicit_map_storage_mb": 0.057506561279296875
         }
       }
