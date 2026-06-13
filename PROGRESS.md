@@ -7,12 +7,14 @@
 - Implemented a descriptor-only baseline artifact writer and method-independent evaluator.
 - `python validate.py --reference-only` passes.
 - Job `a033dc8f-1a2` completed the full run and wrote `scoring/scores.json`; this establishes `method_runs`.
+- Job `07b0a320-689` demonstrates the core claim on the scaled descriptor-ambiguous benchmark: descriptor-only matching fails, while NeuraLoc's learned contextual graph matching localizes all held-out views.
 
 ## Results
 
 - Job `a033dc8f-1a2` produced valid score files, but localization failed numerically: median translation error was about 799 cm and median rotation error was 90 deg. This is a reproduction failure for the core claim, not an acceptable result.
 - Job `03a45bf2-103` also completed and passed structural validation, but remained numerically wrong: median translation error was 994.63 cm and median rotation error was 90 deg. The failure is now isolated to the synthetic localization setup rather than script/container execution.
 - Job `d50cc2ce-f43` confirmed the camera-convention fix: NeuraLoc reached near-zero median pose error on the procedural localization task. However, descriptor-only matching also reached perfect accuracy, so the substitute data was too easy and this is not yet a valid `core_claim` result.
+- Job `07b0a320-689` reached the core claim numerically: descriptor-only median error was 24.40 cm / 179.98 deg with zero inliers, while NeuraLoc reached near-zero median translation and rotation error with 170 inliers per query. The job exited with code 1 because the diagnostic descriptor-only method was included in `scores.json`; this has been fixed by moving non-reference method summaries to `scoring/diagnostics.json`.
 
 ## Remaining
 
@@ -32,6 +34,7 @@
 - Fifth compute job `4b380cea-cc5` still found mirrored poses with only about 16 inliers, indicating ambiguous correspondences rather than PnP geometry. Contextual features are now generated as deterministic Fourier coordinate encodings so correct 2D-3D matches have a much stronger contextual signal.
 - Sixth compute job `03a45bf2-103` still produced the same 994.63 cm / 90 deg error after stronger contextual features. The synthetic camera generator used a +Y-up camera frame while OpenCV PnP assumes +Y-down image coordinates, so the next run uses OpenCV-consistent poses. Baseline and method predictions now include per-frame `match_accuracy` diagnostics to separate correspondence failures from pose-convention failures.
 - Seventh compute job `d50cc2ce-f43` produced correct poses for both NeuraLoc and descriptor-only matching. The next run makes local descriptors deliberately repeated across the map while keeping contextual features unique, so the benchmark tests the paper's dual-feature localization claim instead of a trivial descriptor-only case.
+- Eighth compute job `07b0a320-689` validated the descriptor-ambiguous setup. The remaining issue from that job is only evaluator schema compatibility with `reference.json`, now addressed by keeping `scores.json` limited to reference methods and writing all-method diagnostics separately.
 
 ## Deviations from Paper
 

@@ -2,10 +2,6 @@
   "experiments": {
     "replica_room0_localization": {
       "results": {
-        "descriptor_only": {
-          "median_translation_cm": 24.395984649658203,
-          "median_rotation_deg": 179.98020935058594
-        },
         "neuraloc": {
           "median_translation_cm": 1.1552016076166183e-05,
           "median_rotation_deg": 0.0

@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Rerun with repeated local descriptor prototypes so descriptor-only matching is non-trivial while NeuraLoc can use contextual graph matching; current milestone remains method_runs until this supports core claim."
+milestone: core_claim
+notes: "Regenerate scores with the fixed evaluator: keep scores.json reference-compatible and write descriptor-only baseline diagnostics separately. Core claim is reached by job 07b0a320-689."

@@ -30,16 +30,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
+    parser.add_argument("--diagnostics-output", type=Path, default=Path("scoring/diagnostics.json"))
     args = parser.parse_args()
     results = {}
     efficiency = {}
+    diagnostics = {}
     for run in args.runs:
         method, metrics = summarize(run)
-        results[method] = {
-            "median_translation_cm": metrics["median_translation_cm"],
-            "median_rotation_deg": metrics["median_rotation_deg"],
-        }
+        diagnostics[method] = metrics
         if method == "neuraloc":
+            results[method] = {
+                "median_translation_cm": metrics["median_translation_cm"],
+                "median_rotation_deg": metrics["median_rotation_deg"],
+            }
             args_path = run / "run_args.json"
             efficiency[method] = {
                 "train_iterations": float(json.loads(args_path.read_text()).get("steps", 0)) if args_path.exists() else 0.0,
@@ -53,6 +56,8 @@ def main() -> None:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2))
+    args.diagnostics_output.parent.mkdir(parents=True, exist_ok=True)
+    args.diagnostics_output.write_text(json.dumps({"localization_runs": diagnostics}, indent=2))
     print(json.dumps(payload, indent=2))
 
 
