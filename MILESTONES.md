@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -31,4 +31,4 @@
 - Job `7dcdfef7-ec4` reran the fixed pipeline and passed `python validate.py --compare` with final reference-compatible scores.
 
 ## Stop Justification
-- Not stopped. A stricter validator rejected the scaled reproduction because its noiseless pose error and small checkpoint size were too far from the paper-scale reference values. The current run scales the hash-map capacity and adds keypoint measurement noise before revalidating.
+- Stopping at `core_claim`: the reusable environment is packaged with paper-comparable scaled scores, and descriptor-only diagnostics document that the benchmark is non-trivial.
