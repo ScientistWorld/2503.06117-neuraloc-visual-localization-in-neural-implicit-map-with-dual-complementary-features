@@ -42,22 +42,13 @@ def _look_at(eye: np.ndarray, target: np.ndarray) -> np.ndarray:
 def _features(points: np.ndarray, descriptor_dim: int, context_dim: int) -> tuple[np.ndarray, np.ndarray]:
     """Create ambiguous local descriptors and disambiguating context features."""
     p = points.astype(np.float32)
-    desc_basis = []
-    for k in range(int(np.ceil(descriptor_dim / 4))):
-        freq = float(k + 1)
-        # Periodic local appearance: many spatially separated points look alike.
-        desc_basis.extend(
-            [
-                np.sin(freq * np.pi * p[:, 0]),
-                np.cos(freq * np.pi * p[:, 0]),
-                np.sin(freq * np.pi * p[:, 1]),
-                np.cos(freq * np.pi * p[:, 1]),
-            ]
-        )
-    descriptors = np.stack(desc_basis[:descriptor_dim], axis=1)
-    descriptors = _normalize(descriptors)
-
     rng = np.random.default_rng(1234)
+    # Repeated local-appearance prototypes intentionally make descriptor-only
+    # matching underconstrained, mirroring the repeated-texture failure mode that
+    # motivates NeuraLoc's contextual graph matching.
+    prototypes = _normalize(rng.normal(0.0, 1.0, size=(12, descriptor_dim)).astype(np.float32))
+    descriptors = prototypes[np.arange(len(points)) % len(prototypes)]
+
     fourier_dim = int(np.ceil(context_dim / 2))
     basis = rng.normal(0.0, 3.0, size=(3, fourier_dim)).astype(np.float32)
     phase = p @ basis

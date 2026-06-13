@@ -12,6 +12,7 @@
 
 - Job `a033dc8f-1a2` produced valid score files, but localization failed numerically: median translation error was about 799 cm and median rotation error was 90 deg. This is a reproduction failure for the core claim, not an acceptable result.
 - Job `03a45bf2-103` also completed and passed structural validation, but remained numerically wrong: median translation error was 994.63 cm and median rotation error was 90 deg. The failure is now isolated to the synthetic localization setup rather than script/container execution.
+- Job `d50cc2ce-f43` confirmed the camera-convention fix: NeuraLoc reached near-zero median pose error on the procedural localization task. However, descriptor-only matching also reached perfect accuracy, so the substitute data was too easy and this is not yet a valid `core_claim` result.
 
 ## Remaining
 
@@ -30,6 +31,7 @@
 - Fourth compute job `723b4c07-939` still produced a mirrored/incorrect pose, and descriptor-only and NeuraLoc had identical errors. The procedural scene now uses a true volumetric landmark cloud, and the matching graph weights contextual features more strongly to exercise the paper's dual-feature design.
 - Fifth compute job `4b380cea-cc5` still found mirrored poses with only about 16 inliers, indicating ambiguous correspondences rather than PnP geometry. Contextual features are now generated as deterministic Fourier coordinate encodings so correct 2D-3D matches have a much stronger contextual signal.
 - Sixth compute job `03a45bf2-103` still produced the same 994.63 cm / 90 deg error after stronger contextual features. The synthetic camera generator used a +Y-up camera frame while OpenCV PnP assumes +Y-down image coordinates, so the next run uses OpenCV-consistent poses. Baseline and method predictions now include per-frame `match_accuracy` diagnostics to separate correspondence failures from pose-convention failures.
+- Seventh compute job `d50cc2ce-f43` produced correct poses for both NeuraLoc and descriptor-only matching. The next run makes local descriptors deliberately repeated across the map while keeping contextual features unique, so the benchmark tests the paper's dual-feature localization claim instead of a trivial descriptor-only case.
 
 ## Deviations from Paper
 

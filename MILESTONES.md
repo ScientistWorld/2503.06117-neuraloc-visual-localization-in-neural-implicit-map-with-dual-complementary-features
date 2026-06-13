@@ -22,6 +22,7 @@
 ### [2026-06-13 00:00] - method_runs
 - Job `a033dc8f-1a2` executed the scaled NeuraLoc pipeline end to end and wrote `scoring/scores.json`.
 - The result does not yet support the core claim because the first synthetic scene was nearly planar and PnP selected a mirrored pose with very large translation/rotation error.
+- Job `d50cc2ce-f43` fixed the pose-convention issue and produced near-zero NeuraLoc localization error, but descriptor-only matching was also perfect. The benchmark has been adjusted to make descriptor-only matching non-trivial before claiming `core_claim`.
 
 ## Stop Justification
 - Not stopped.

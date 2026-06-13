@@ -35,11 +35,11 @@ def main() -> None:
     efficiency = {}
     for run in args.runs:
         method, metrics = summarize(run)
+        results[method] = {
+            "median_translation_cm": metrics["median_translation_cm"],
+            "median_rotation_deg": metrics["median_rotation_deg"],
+        }
         if method == "neuraloc":
-            results[method] = {
-                "median_translation_cm": metrics["median_translation_cm"],
-                "median_rotation_deg": metrics["median_rotation_deg"],
-            }
             args_path = run / "run_args.json"
             efficiency[method] = {
                 "train_iterations": float(json.loads(args_path.read_text()).get("steps", 0)) if args_path.exists() else 0.0,

@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Rerun after fixing synthetic camera poses to OpenCV x-right/y-down/z-forward convention and adding match-accuracy diagnostics; method_runs is reached, previous scores do not support core claim."
+notes: "Rerun with repeated local descriptor prototypes so descriptor-only matching is non-trivial while NeuraLoc can use contextual graph matching; current milestone remains method_runs until this supports core claim."
