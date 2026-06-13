@@ -20,4 +20,6 @@ mkdir -p data/downloads data/scenes
 
 # The scaled benchmark is generated procedurally from source code in data/.
 # No external downloads are required for this reproduction.
-python data/synthetic_scene.py --output data/scenes/synthetic_room0
+if [ ! -f data/scenes/synthetic_room0/scene.json ]; then
+  python data/synthetic_scene.py --output data/scenes/synthetic_room0
+fi
