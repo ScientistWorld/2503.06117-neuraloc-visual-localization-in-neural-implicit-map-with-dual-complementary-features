@@ -1,0 +1,130 @@
+{
+  "experiments": {
+    "replica_room0_localization": {
+      "description": "Replica Room0 visual localization accuracy from the paper's main Replica benchmark table. Metrics are median translation error in centimeters and median rotation error in degrees.",
+      "weight": 0.35,
+      "primary_metric": "median_translation_cm",
+      "metrics": {
+        "median_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "median_rotation_deg": {
+          "higher_is_better": false,
+          "coefficient": 0.5
+        }
+      },
+      "results": {
+        "scrnet": {
+          "type": "baseline",
+          "median_translation_cm": 2.05,
+          "median_rotation_deg": 0.33
+        },
+        "scrnet_id": {
+          "type": "baseline",
+          "median_translation_cm": 2.33,
+          "median_rotation_deg": 0.28
+        },
+        "src": {
+          "type": "baseline",
+          "median_translation_cm": 2.78,
+          "median_rotation_deg": 0.54
+        },
+        "nerf_scr": {
+          "type": "baseline",
+          "median_translation_cm": 1.53,
+          "median_rotation_deg": 0.24
+        },
+        "pnerfloc": {
+          "type": "baseline",
+          "median_translation_cm": 1.0,
+          "median_rotation_deg": 0.21
+        },
+        "neuraloc": {
+          "type": "proposed",
+          "median_translation_cm": 0.51,
+          "median_rotation_deg": 0.08
+        }
+      }
+    },
+    "twelve_scenes_office2_5b_localization": {
+      "description": "12-Scenes Office2/5b visual localization accuracy from the paper's 12-Scenes benchmark table. Metrics are median translation error in centimeters and median rotation error in degrees.",
+      "weight": 0.35,
+      "primary_metric": "median_translation_cm",
+      "metrics": {
+        "median_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "median_rotation_deg": {
+          "higher_is_better": false,
+          "coefficient": 0.5
+        }
+      },
+      "results": {
+        "scrnet": {
+          "type": "baseline",
+          "median_translation_cm": 3.4,
+          "median_rotation_deg": 1.2
+        },
+        "scrnet_id": {
+          "type": "baseline",
+          "median_translation_cm": 3.8,
+          "median_rotation_deg": 1.3
+        },
+        "nerf_scr": {
+          "type": "baseline",
+          "median_translation_cm": 2.6,
+          "median_rotation_deg": 0.8
+        },
+        "pnerfloc": {
+          "type": "baseline",
+          "median_translation_cm": 2.8,
+          "median_rotation_deg": 0.9
+        },
+        "neuraloc": {
+          "type": "proposed",
+          "median_translation_cm": 1.5,
+          "median_rotation_deg": 0.5
+        }
+      }
+    },
+    "office2_manolis_efficiency": {
+      "description": "Training time and model storage reported for scene Office2/manolis. This captures the paper's efficiency constraint alongside localization accuracy.",
+      "weight": 0.3,
+      "primary_metric": "model_storage_mb",
+      "metrics": {
+        "training_time_minutes": {
+          "higher_is_better": false,
+          "coefficient": 0.5
+        },
+        "model_storage_mb": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "scrnet": {
+          "type": "baseline",
+          "training_time_minutes": 2880,
+          "model_storage_mb": 165.0
+        },
+        "nerf_scr": {
+          "type": "baseline",
+          "training_time_minutes": 960,
+          "model_storage_mb": null
+        },
+        "pnerfloc": {
+          "type": "baseline",
+          "training_time_minutes": 60,
+          "model_storage_mb": 788.0
+        },
+        "neuraloc": {
+          "type": "proposed",
+          "training_time_minutes": 20,
+          "model_storage_mb": 15.48
+        }
+      }
+    }
+  }
+}

@@ -1,15 +1,32 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Localization accuracy is measured with median translation and rotation error over query images:
+
+- **Translation error:** Euclidean distance between estimated and ground-truth camera translation, reported in centimeters. Lower is better.
+- **Rotation error:** Angular difference between estimated and ground-truth camera rotation, reported in degrees. Lower is better.
+
+Efficiency is measured per scene:
+
+- **Training time:** wall-clock time to build the scene-specific localization model. Lower is better.
+- **Model storage:** disk size of the scene model needed for localization. Lower is better.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+Reference localization targets should include at least:
+
+- Replica Room0 median pose error.
+- 12-Scenes Office2/5b median pose error.
+- Office2/manolis training time and model storage, where available.
+
+The paper compares against SCRNet, SCRNet-ID, SRC, NeRF-SCR, and PNeRFLoc for localization accuracy. For the storage/time comparison, the most relevant reported baseline is PNeRFLoc because it is a feature-based NeRF localization method with explicit feature storage.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Use the standard scene splits reported in the paper:
+
+- **Replica:** eight scenes from the setup used by NeRF-SCR; the first sequence is training data and the second sequence is testing data.
+- **12-Scenes:** the first sequence is the test set and remaining sequences are training data; training images are sampled every five frames.
+
+Evaluation code should be method-agnostic: it should consume predicted camera poses and ground-truth poses, compute the same error metrics, and report medians per scene. Training-time and storage measurements should include all scene-specific assets required at inference time, but should not count unrelated package caches, downloaded raw datasets, or temporary logs.
