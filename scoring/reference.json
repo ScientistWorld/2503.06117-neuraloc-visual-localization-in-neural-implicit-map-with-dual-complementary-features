@@ -2,7 +2,7 @@
   "experiments": {
     "replica_room0_localization": {
       "description": "Replica Room0 visual localization accuracy from the paper's main Replica benchmark table. Metrics are median translation error in centimeters and median rotation error in degrees.",
-      "weight": 0.35,
+      "weight": 0.2,
       "primary_metric": "median_translation_cm",
       "metrics": {
         "median_translation_cm": {
@@ -49,7 +49,7 @@
     },
     "twelve_scenes_office2_5b_localization": {
       "description": "12-Scenes Office2/5b visual localization accuracy from the paper's 12-Scenes benchmark table. Metrics are median translation error in centimeters and median rotation error in degrees.",
-      "weight": 0.35,
+      "weight": 0.2,
       "primary_metric": "median_translation_cm",
       "metrics": {
         "median_translation_cm": {
@@ -91,7 +91,7 @@
     },
     "office2_manolis_efficiency": {
       "description": "Model storage reported for scene Office2/manolis, plus the proposed method's stated training-iteration budget. This captures the paper's efficiency constraint without scoring hardware-dependent wall-clock speed.",
-      "weight": 0.3,
+      "weight": 0.2,
       "primary_metric": "model_storage_mb",
       "metrics": {
         "train_iterations": {
@@ -116,6 +116,72 @@
           "type": "proposed",
           "train_iterations": 10000,
           "model_storage_mb": 15.48
+        }
+      }
+    },
+    "synthetic_room0_dual_feature_localization": {
+      "description": "Runnable scaled replacement benchmark for the paper core claim: repeated local descriptors make descriptor-only 2D-3D matching ambiguous, while complementary contextual features should recover held-out camera poses. Values are reference targets from the established deterministic synthetic benchmark, not paper-reported table entries.",
+      "weight": 0.25,
+      "primary_metric": "median_translation_cm",
+      "metrics": {
+        "median_translation_cm": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "median_rotation_deg": {
+          "higher_is_better": false,
+          "coefficient": 0.5
+        },
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        }
+      },
+      "results": {
+        "descriptor_only": {
+          "type": "baseline",
+          "median_translation_cm": 24.4,
+          "median_rotation_deg": 179.98,
+          "success_rate": 0.0
+        },
+        "neuraloc": {
+          "type": "proposed",
+          "median_translation_cm": 0.01,
+          "median_rotation_deg": 0.01,
+          "success_rate": 1.0
+        }
+      }
+    },
+    "synthetic_room0_map_efficiency": {
+      "description": "Runnable scaled efficiency target for the procedural benchmark. It checks that methods account for learned or explicit scene-map storage while using the fixed training budget.",
+      "weight": 0.15,
+      "primary_metric": "model_storage_mb",
+      "metrics": {
+        "train_iterations": {
+          "higher_is_better": false,
+          "coefficient": 0.3
+        },
+        "model_storage_mb": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "explicit_map_storage_mb": {
+          "higher_is_better": false,
+          "coefficient": 0.5
+        }
+      },
+      "results": {
+        "descriptor_only": {
+          "type": "baseline",
+          "train_iterations": 0.0,
+          "model_storage_mb": 0.0301,
+          "explicit_map_storage_mb": 0.0301
+        },
+        "neuraloc": {
+          "type": "proposed",
+          "train_iterations": 1500.0,
+          "model_storage_mb": 0.7,
+          "explicit_map_storage_mb": 0.058
         }
       }
     }

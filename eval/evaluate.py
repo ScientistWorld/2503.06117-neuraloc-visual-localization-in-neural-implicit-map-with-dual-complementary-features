@@ -32,26 +32,34 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     parser.add_argument("--diagnostics-output", type=Path, default=Path("scoring/diagnostics.json"))
     args = parser.parse_args()
-    results = {}
+    localization = {}
     efficiency = {}
     diagnostics = {}
     for run in args.runs:
         method, metrics = summarize(run)
         diagnostics[method] = metrics
+        localization[method] = {
+            "median_translation_cm": metrics["median_translation_cm"],
+            "median_rotation_deg": metrics["median_rotation_deg"],
+            "success_rate": metrics["success_rate"],
+        }
         if method == "neuraloc":
-            results[method] = {
-                "median_translation_cm": metrics["median_translation_cm"],
-                "median_rotation_deg": metrics["median_rotation_deg"],
-            }
             args_path = run / "run_args.json"
             efficiency[method] = {
                 "train_iterations": float(json.loads(args_path.read_text()).get("steps", 0)) if args_path.exists() else 0.0,
                 "model_storage_mb": metrics["model_storage_mb"],
+                "explicit_map_storage_mb": metrics["explicit_map_storage_mb"],
+            }
+        elif method == "descriptor_only":
+            efficiency[method] = {
+                "train_iterations": 0.0,
+                "model_storage_mb": metrics["model_storage_mb"],
+                "explicit_map_storage_mb": metrics["explicit_map_storage_mb"],
             }
     payload = {
         "experiments": {
-            "replica_room0_localization": {"results": results},
-            "office2_manolis_efficiency": {"results": efficiency},
+            "synthetic_room0_dual_feature_localization": {"results": localization},
+            "synthetic_room0_map_efficiency": {"results": efficiency},
         }
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
