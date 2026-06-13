@@ -19,5 +19,10 @@
 - The scaled descriptor-ambiguous benchmark supports the core claim: descriptor-only matching fails at 24.40 cm / 179.98 deg with 0.0 success, while NeuraLoc reaches 1.69 cm / 0.234 deg with 1.0 success and 16.21 MB scene storage.
 - `python validate.py --compare` passed with method/eval/data separation checks.
 
+### [2026-06-13 21:59] - core_claim
+- Hardened the standard `scripts/evaluate.sh` path so `eval/evaluate.py` recomputes pose errors from estimated and ground-truth pose matrices instead of trusting method-reported error fields.
+- Regenerated `scoring/scores.json` with p90, pose-validity, and storage-adjusted metrics matching the synthetic benchmark targets in `reference.json`.
+- Updated `scripts/run.sh` to delete stale artifacts, run `scripts/reproduce.sh` from scratch, compute canonical/train/test scores, and run `python validate.py --compare` in the submitted job.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

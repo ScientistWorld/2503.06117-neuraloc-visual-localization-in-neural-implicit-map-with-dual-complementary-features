@@ -1,7 +1,7 @@
 # The system reads this file after the turn ends.
 # Do NOT sleep, poll, or wait after setting action.
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim
-notes: "Audited fresh-clone packaging; made scripts/download.sh skip existing generated synthetic scene and confirmed validation passes."
+notes: "Fresh end-to-end smoke reproduction after hardening the canonical evaluator to recompute pose errors and write all synthetic target metrics."

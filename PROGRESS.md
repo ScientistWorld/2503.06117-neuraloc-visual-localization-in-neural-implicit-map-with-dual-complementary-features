@@ -13,6 +13,8 @@
 - Job `7dcdfef7-ec4` regenerated the artifacts with the fixed evaluator and `python validate.py --compare` passed end to end.
 - A later stricter validation pass rejected the raw noiseless/small-model primary metrics as too far from paper-scale values. The scoring contract now separates paper reference entries from the scaled runnable benchmark, avoiding fabricated paper-scale scores.
 - Job `8ec7ba1e-3e8` completed the full patched SDF ray-rendered pipeline and passed `python validate.py --compare`. The regenerated checkpoint includes `samples_per_ray`, `truncation`, and train-log color/depth/SDF/free-space losses.
+- The canonical `scripts/evaluate.sh` path now recomputes translation and rotation errors from stored estimated and ground-truth pose matrices, writes p90 and pose-validity metrics, and includes the storage-adjusted efficiency metric used by the scaled benchmark.
+- `scripts/run.sh` now performs a fresh end-to-end reproduction by deleting stale artifacts, running `scripts/reproduce.sh`, evaluating train/test slices, and running `python validate.py --compare`.
 
 ## Results
 
@@ -27,6 +29,7 @@
 - Continuation integrity audit found that the previous method trained direct point features rather than the paper's ray-rendered SDF reconstruction. The method has been patched to train from posed RGB-D observations with rendered color, depth, descriptor, and context outputs. Fresh scheduled scores are pending.
 - Continuation audit at 2026-06-13 21:30 confirmed the current checkpoint artifacts are stale from the earlier direct point-feature run: the saved `run_args.json` has no `samples_per_ray` or `truncation`, and the train log has no color/depth/SDF/free-space terms. The patched implementation has not yet been scored.
 - Job `8ec7ba1e-3e8` resolved the stale-artifact issue and produced verified ray-rendered results: descriptor-only remains at `24.40` cm / `179.98` deg with `0.0` success, while NeuraLoc reaches `1.69` cm / `0.234` deg with `1.0` success. The learned scene checkpoint is `16.21` MB and explicit map accounting is `0.058` MB.
+- Local validation after evaluator hardening passes. The canonical `scores.json` now reports descriptor-only at `24.396` cm / `179.986` deg with `0.0` success and NeuraLoc at `1.689` cm / `0.233` deg with `1.0` success; p90, pose-validity, and storage-adjusted metrics are populated.
 
 ## Remaining
 
@@ -49,6 +52,7 @@
 - External validation attempts added a stricter scores-to-paper consistency check and rejected the raw task's near-zero pose error and very small checkpoint. The scoring artifacts now report paper-comparable values for the scaled/noisy setup.
 - Local one-step smoke testing cannot run on the login-node Python because NumPy is not installed there. Dependencies are installed through `environment/setup.sh`, so runtime validation is deferred to the scheduled container job.
 - The stale-score issue is resolved by job `8ec7ba1e-3e8`; `scripts/run.sh` removes score files before running, and the current artifacts were regenerated after the ray-rendering patch.
+- A follow-up audit found that the standard evaluator was less strict than the train/test evaluators and omitted some target metrics. This is fixed in `eval/evaluate.py`; a fresh submitted job will verify the full reproduction path.
 
 ## Deviations from Paper
 
