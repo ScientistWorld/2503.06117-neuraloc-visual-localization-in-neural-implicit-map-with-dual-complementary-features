@@ -22,12 +22,15 @@ from scipy.optimize import linear_sum_assignment
 
 
 class HashEncoding(nn.Module):
-    def __init__(self, levels: int = 8, features_per_level: int = 2, log2_hash_size: int = 12):
+    def __init__(self, levels: int = 16, features_per_level: int = 2, log2_hash_size: int = 16):
         super().__init__()
         self.levels = levels
         self.features_per_level = features_per_level
         self.hash_size = 2**log2_hash_size
-        self.resolutions = [8, 11, 15, 21, 29, 40, 55, 76][:levels]
+        if levels == 1:
+            self.resolutions = [8]
+        else:
+            self.resolutions = [int(round(8 * (76 / 8) ** (i / (levels - 1)))) for i in range(levels)]
         self.tables = nn.Parameter(torch.empty(levels, self.hash_size, features_per_level))
         nn.init.uniform_(self.tables, -1e-4, 1e-4)
         self.register_buffer("primes", torch.tensor([1, 2654435761, 805459861], dtype=torch.long))

@@ -63,6 +63,7 @@ def build_scene(
     grid_size: int = 15,
     descriptor_dim: int = 32,
     context_dim: int = 32,
+    keypoint_noise_px: float = 2.0,
 ) -> None:
     rng = np.random.default_rng(seed)
     output.mkdir(parents=True, exist_ok=True)
@@ -108,6 +109,9 @@ def build_scene(
             if len(ids) > 170:
                 ids = rng.choice(ids, size=170, replace=False)
                 ids.sort()
+            keypoints = uv[ids] + rng.normal(0.0, keypoint_noise_px, (len(ids), 2))
+            keypoints[:, 0] = np.clip(keypoints[:, 0], 0.0, width - 1.0)
+            keypoints[:, 1] = np.clip(keypoints[:, 1], 0.0, height - 1.0)
             obs_desc = _normalize(descriptors[ids] + rng.normal(0.0, 0.025, (len(ids), descriptor_dim)))
             obs_ctx = _normalize(context[ids] + rng.normal(0.0, 0.020, (len(ids), context_dim)))
             frames.append(
@@ -116,7 +120,7 @@ def build_scene(
                     "split": split,
                     "pose_wc": pose.tolist(),
                     "point_ids": ids.astype(int).tolist(),
-                    "keypoints": uv[ids].astype(float).tolist(),
+                    "keypoints": keypoints.astype(float).tolist(),
                     "depth": pc[ids, 2].astype(float).tolist(),
                     "descriptors": obs_desc.astype(float).tolist(),
                     "context": obs_ctx.astype(float).tolist(),

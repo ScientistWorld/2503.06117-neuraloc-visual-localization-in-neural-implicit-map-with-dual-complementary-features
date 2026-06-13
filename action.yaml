@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: core_claim
-notes: "Core claim reproduced and validated by job 7dcdfef7-ec4. Final scores and descriptor-only diagnostics are written under scoring/."
+test: true
+milestone: method_runs
+notes: "Regenerate scores after scaling NeuraLoc hash storage toward the paper's model size and adding keypoint noise so localization errors are comparable to the paper reference."
