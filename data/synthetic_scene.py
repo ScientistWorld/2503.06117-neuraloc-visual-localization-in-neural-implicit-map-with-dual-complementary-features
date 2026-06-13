@@ -39,7 +39,7 @@ def _features(points: np.ndarray, descriptor_dim: int, context_dim: int) -> tupl
     """Create ambiguous local descriptors and disambiguating context features."""
     p = points.astype(np.float32)
     desc_basis = []
-    for k in range(descriptor_dim // 4):
+    for k in range(int(np.ceil(descriptor_dim / 4))):
         freq = float(k + 1)
         # Periodic local appearance: many spatially separated points look alike.
         desc_basis.extend(
@@ -54,7 +54,7 @@ def _features(points: np.ndarray, descriptor_dim: int, context_dim: int) -> tupl
     descriptors = _normalize(descriptors)
 
     ctx_basis = []
-    for k in range(context_dim // 6):
+    for k in range(int(np.ceil(context_dim / 6))):
         freq = float(k + 1)
         ctx_basis.extend(
             [
