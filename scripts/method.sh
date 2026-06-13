@@ -10,5 +10,14 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+STEPS="${NEURALOC_STEPS:-800}"
+python data/synthetic_scene.py --output data/scenes/synthetic_room0
+python method/neuraloc.py train \
+  --data data/scenes/synthetic_room0 \
+  --output checkpoints/neuraloc_synthetic \
+  --steps "$STEPS"
+python method/neuraloc.py localize \
+  --data data/scenes/synthetic_room0 \
+  --checkpoint checkpoints/neuraloc_synthetic/neuraloc_field.pt \
+  --output checkpoints/neuraloc_synthetic
+bash scripts/evaluate.sh checkpoints/descriptor_only checkpoints/neuraloc_synthetic

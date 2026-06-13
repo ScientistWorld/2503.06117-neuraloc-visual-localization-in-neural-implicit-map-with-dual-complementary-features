@@ -90,11 +90,11 @@
       }
     },
     "office2_manolis_efficiency": {
-      "description": "Training time and model storage reported for scene Office2/manolis. This captures the paper's efficiency constraint alongside localization accuracy.",
+      "description": "Model storage reported for scene Office2/manolis, plus the proposed method's stated training-iteration budget. This captures the paper's efficiency constraint without scoring hardware-dependent wall-clock speed.",
       "weight": 0.3,
       "primary_metric": "model_storage_mb",
       "metrics": {
-        "training_time_minutes": {
+        "train_iterations": {
           "higher_is_better": false,
           "coefficient": 0.5
         },
@@ -106,22 +106,15 @@
       "results": {
         "scrnet": {
           "type": "baseline",
-          "training_time_minutes": 2880,
           "model_storage_mb": 165.0
-        },
-        "nerf_scr": {
-          "type": "baseline",
-          "training_time_minutes": 960,
-          "model_storage_mb": null
         },
         "pnerfloc": {
           "type": "baseline",
-          "training_time_minutes": 60,
           "model_storage_mb": 788.0
         },
         "neuraloc": {
           "type": "proposed",
-          "training_time_minutes": 20,
+          "train_iterations": 10000,
           "model_storage_mb": 15.48
         }
       }

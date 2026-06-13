@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis completed for NeuraLoc.
+- Implemented a scaled NeuraLoc pipeline with separate hash-encoded geometry and semantic fields, descriptor/context distillation, similarity-distribution alignment, dual-feature graph matching, and RANSAC/PnP pose estimation.
+- Implemented a descriptor-only baseline artifact writer and method-independent evaluator.
+- `python validate.py --reference-only` passes.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced job results yet. The first submitted job will run `scripts/run.sh`, train the scaled method, localize held-out frames, and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first compute job to verify the method end-to-end.
+- Inspect `scoring/scores.json` and compare localization quality against the paper's localization and storage targets.
+- If the localization result is poor, tune training steps, graph-filter threshold, or feature dimensions without changing the algorithm.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The original Replica and 12-Scenes datasets are large and not present in the shared cache. This first reproduction uses a compact procedural RGB-D scene to validate the algorithmic pipeline within the job budget.
+- Local login-node Python lacks `numpy`, so runtime checks that need scientific packages are deferred to the container setup/job.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- **Dataset scale**: the paper evaluates on Replica and 12-Scenes RGB-D sequences. The initial runnable reproduction uses a procedural RGB-D scene with known camera poses and held-out query views because the full datasets are not available locally and would require a larger download/setup pass. The problem remains 2D-3D visual localization with posed RGB-D training frames.
+- **Feature extractors**: the paper distills SuperPoint and SAM features. The scaled benchmark provides deterministic descriptor and contextual feature targets with descriptor ambiguity and contextual disambiguation. The method still learns implicit 3D descriptor/context fields and uses the same matching computations.
+- **Training scale**: the paper trains each scene for 10,000 iterations with 16 hash levels. The first job uses fewer iterations and 8 hash levels to fit a quick smoke run. The computational procedure is preserved.

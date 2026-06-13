@@ -15,7 +15,9 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-13 00:00] - none
+- Read the NeuraLoc paper and identified the core method: implicit descriptor/context fields, distribution alignment, graph matching, and PnP pose estimation.
+- Implemented a scaled reproduction pipeline and prepared the first compute submission.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.
