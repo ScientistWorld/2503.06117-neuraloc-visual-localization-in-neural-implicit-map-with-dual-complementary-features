@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: method_runs
-notes: "Fresh rerun required: existing scores are stale from the pre-rendering implementation. Execute scripts/run.sh to regenerate baseline and patched SDF ray-rendered NeuraLoc artifacts, then run validate.py --compare."
+milestone: core_claim
+notes: "Reproduced the core claim on the scaled descriptor-ambiguous benchmark with the patched SDF ray-rendered NeuraLoc pipeline. Job 8ec7ba1e-3e8 passed validate.py --compare."

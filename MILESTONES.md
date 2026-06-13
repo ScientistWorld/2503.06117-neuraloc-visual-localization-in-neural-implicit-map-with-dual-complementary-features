@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -13,5 +13,11 @@
 - Continuation audit found that the existing checkpoint and `scores.json` are still from the earlier direct point-feature run: `run_args.json` lacks the new ray-rendering fields and `train_log.json` lacks geometry loss terms.
 - Structural validation still passes, so the next step is a resubmission of `scripts/run.sh` to regenerate artifacts with the patched method.
 
+### [2026-06-13 21:37] - core_claim
+- Job `8ec7ba1e-3e8` completed `scripts/run.sh` successfully after removing stale score files.
+- The regenerated NeuraLoc checkpoint uses the patched SDF ray-rendered training path: `run_args.json` includes `samples_per_ray` and `truncation`, and `train_log.json` records color, depth, SDF, and free-space losses.
+- The scaled descriptor-ambiguous benchmark supports the core claim: descriptor-only matching fails at 24.40 cm / 179.98 deg with 0.0 success, while NeuraLoc reaches 1.69 cm / 0.234 deg with 1.0 success and 16.21 MB scene storage.
+- `python validate.py --compare` passed with method/eval/data separation checks.
+
 ## Stop Justification
-- Not stopped; next action is a scheduled verification run for the updated method.
+- Reached `core_claim` on a non-trivial scaled benchmark with the paper's recognizable SDF-rendered implicit-map, dual-feature matching, Hungarian, and PnP/RANSAC pipeline.
