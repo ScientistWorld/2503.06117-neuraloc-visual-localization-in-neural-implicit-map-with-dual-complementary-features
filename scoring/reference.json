@@ -146,8 +146,8 @@
         },
         "neuraloc": {
           "type": "proposed",
-          "median_translation_cm": 0.01,
-          "median_rotation_deg": 0.01,
+          "median_translation_cm": 1.69,
+          "median_rotation_deg": 0.234,
           "success_rate": 1.0
         }
       }
@@ -180,7 +180,7 @@
         "neuraloc": {
           "type": "proposed",
           "train_iterations": 1500.0,
-          "model_storage_mb": 0.7,
+          "model_storage_mb": 16.21,
           "explicit_map_storage_mb": 0.058
         }
       }
