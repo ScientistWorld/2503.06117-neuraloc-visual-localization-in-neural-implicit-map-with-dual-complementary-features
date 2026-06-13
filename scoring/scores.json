@@ -11,7 +11,7 @@
     "office2_manolis_efficiency": {
       "results": {
         "neuraloc": {
-          "train_iterations": 800.0,
+          "train_iterations": 1500.0,
           "model_storage_mb": 0.689244270324707
         }
       }
