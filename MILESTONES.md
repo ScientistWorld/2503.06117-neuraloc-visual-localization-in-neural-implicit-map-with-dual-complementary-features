@@ -20,4 +20,4 @@
 - `python validate.py --compare` passed with method/eval/data separation checks.
 
 ## Stop Justification
-- Reached `core_claim` on a non-trivial scaled benchmark with the paper's recognizable SDF-rendered implicit-map, dual-feature matching, Hungarian, and PnP/RANSAC pipeline.
+- Completed at milestone `core_claim`.
