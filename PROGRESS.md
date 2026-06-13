@@ -6,14 +6,16 @@
 - Implemented a scaled NeuraLoc pipeline with separate hash-encoded geometry and semantic fields, descriptor/context distillation, similarity-distribution alignment, dual-feature graph matching, and RANSAC/PnP pose estimation.
 - Implemented a descriptor-only baseline artifact writer and method-independent evaluator.
 - `python validate.py --reference-only` passes.
+- Job `a033dc8f-1a2` completed the full run and wrote `scoring/scores.json`; this establishes `method_runs`.
 
 ## Results
 
-- No reproduced job results yet. The first submitted job will run `scripts/run.sh`, train the scaled method, localize held-out frames, and write `scoring/scores.json`.
+- Job `a033dc8f-1a2` produced valid score files, but localization failed numerically: median translation error was about 799 cm and median rotation error was 90 deg. This is a reproduction failure for the core claim, not an acceptable result.
 
 ## Remaining
 
 - Run the first compute job to verify the method end-to-end.
+- Rerun after fixing the synthetic geometry so PnP receives non-coplanar 3D points.
 - Inspect `scoring/scores.json` and compare localization quality against the paper's localization and storage targets.
 - If the localization result is poor, tune training steps, graph-filter threshold, or feature dimensions without changing the algorithm.
 
@@ -23,6 +25,7 @@
 - Local login-node Python lacks `numpy`, so runtime checks that need scientific packages are deferred to the container setup/job.
 - First compute job `daa1549f-865` failed during procedural scene generation because the context feature basis emitted 30 dimensions while the generator expected 32. Fixed the feature generator to round up basis repeats and slice to the requested dimension.
 - Second compute job `619c1c75-034` completed data generation, descriptor-only baseline prediction, and NeuraLoc training, producing `checkpoints/neuraloc_synthetic/neuraloc_field.pt`. It failed during localization because PyTorch's default `torch.load(..., weights_only=True)` rejected a checkpoint containing `pathlib.PosixPath`; checkpoint loading is now explicit and saved args are sanitized.
+- Third compute job `a033dc8f-1a2` completed end to end, but the synthetic scene was too close to planar. PnP selected a mirrored camera pose with similar reprojection support. The scene generator now creates stronger non-coplanar depth variation.
 
 ## Deviations from Paper
 

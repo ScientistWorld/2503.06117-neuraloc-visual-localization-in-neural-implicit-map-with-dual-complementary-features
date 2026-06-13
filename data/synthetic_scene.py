@@ -84,7 +84,10 @@ def build_scene(
     xs = np.linspace(-1.8, 1.8, grid_size, dtype=np.float32)
     ys = np.linspace(-1.2, 1.2, grid_size, dtype=np.float32)
     xx, yy = np.meshgrid(xs, ys)
-    z = 4.0 + 0.25 * np.sin(2.0 * xx) * np.cos(2.5 * yy)
+    # Non-coplanar depth is essential for unambiguous PnP. A near-planar wall
+    # admits a mirrored pose with nearly identical reprojection error.
+    z = 3.25 + 1.25 * (0.5 + 0.5 * np.sin(2.1 * xx + 0.7 * np.cos(3.0 * yy)))
+    z += 0.35 * (0.5 + 0.5 * np.cos(3.3 * yy - 0.4 * xx))
     points = np.stack([xx.reshape(-1), yy.reshape(-1), z.reshape(-1)], axis=1)
     points += rng.normal(0.0, 0.015, size=points.shape).astype(np.float32)
 

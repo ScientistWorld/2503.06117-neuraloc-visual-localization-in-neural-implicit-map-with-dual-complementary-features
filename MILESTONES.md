@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -18,6 +18,10 @@
 ### [2026-06-13 00:00] - none
 - Read the NeuraLoc paper and identified the core method: implicit descriptor/context fields, distribution alignment, graph matching, and PnP pose estimation.
 - Implemented a scaled reproduction pipeline and prepared the first compute submission.
+
+### [2026-06-13 00:00] - method_runs
+- Job `a033dc8f-1a2` executed the scaled NeuraLoc pipeline end to end and wrote `scoring/scores.json`.
+- The result does not yet support the core claim because the first synthetic scene was nearly planar and PnP selected a mirrored pose with very large translation/rotation error.
 
 ## Stop Justification
 - Not stopped.

@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Retry CPU smoke job after fixing PyTorch checkpoint loading; generate scene, run descriptor baseline, train/localize scaled NeuraLoc, write scores, and validate comparison."
+milestone: method_runs
+notes: "Rerun after correcting the procedural scene to be non-coplanar; current method runs end-to-end, but previous scores showed mirrored PnP pose and do not support core claim."
