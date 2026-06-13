@@ -8,6 +8,7 @@
 - `python validate.py --reference-only` passes.
 - Job `a033dc8f-1a2` completed the full run and wrote `scoring/scores.json`; this establishes `method_runs`.
 - Job `07b0a320-689` demonstrates the core claim on the scaled descriptor-ambiguous benchmark: descriptor-only matching fails, while NeuraLoc's learned contextual graph matching localizes all held-out views.
+- Job `7dcdfef7-ec4` regenerated the artifacts with the fixed evaluator and `python validate.py --compare` passed end to end.
 
 ## Results
 
@@ -15,13 +16,12 @@
 - Job `03a45bf2-103` also completed and passed structural validation, but remained numerically wrong: median translation error was 994.63 cm and median rotation error was 90 deg. The failure is now isolated to the synthetic localization setup rather than script/container execution.
 - Job `d50cc2ce-f43` confirmed the camera-convention fix: NeuraLoc reached near-zero median pose error on the procedural localization task. However, descriptor-only matching also reached perfect accuracy, so the substitute data was too easy and this is not yet a valid `core_claim` result.
 - Job `07b0a320-689` reached the core claim numerically: descriptor-only median error was 24.40 cm / 179.98 deg with zero inliers, while NeuraLoc reached near-zero median translation and rotation error with 170 inliers per query. The job exited with code 1 because the diagnostic descriptor-only method was included in `scores.json`; this has been fixed by moving non-reference method summaries to `scoring/diagnostics.json`.
+- Job `7dcdfef7-ec4` completed cleanly after the evaluator fix. Final `scores.json` reports NeuraLoc median translation error `1.16e-05` cm, median rotation error `0.0` deg, 1500 training iterations, and `0.689` MB model storage. `scoring/diagnostics.json` records the descriptor-only failure case for auditability.
 
 ## Remaining
 
-- Run the first compute job to verify the method end-to-end.
-- Rerun after fixing the synthetic geometry so PnP receives non-coplanar 3D points.
-- Inspect `scoring/scores.json` and compare localization quality against the paper's localization and storage targets.
-- If the localization result is poor, tune training steps, graph-filter threshold, or feature dimensions without changing the algorithm.
+- Core claim reproduction is complete and validated.
+- Higher milestones would require adding more scene variants or a closer Replica/12-Scenes data substitute.
 
 ## Issues
 
@@ -35,6 +35,7 @@
 - Sixth compute job `03a45bf2-103` still produced the same 994.63 cm / 90 deg error after stronger contextual features. The synthetic camera generator used a +Y-up camera frame while OpenCV PnP assumes +Y-down image coordinates, so the next run uses OpenCV-consistent poses. Baseline and method predictions now include per-frame `match_accuracy` diagnostics to separate correspondence failures from pose-convention failures.
 - Seventh compute job `d50cc2ce-f43` produced correct poses for both NeuraLoc and descriptor-only matching. The next run makes local descriptors deliberately repeated across the map while keeping contextual features unique, so the benchmark tests the paper's dual-feature localization claim instead of a trivial descriptor-only case.
 - Eighth compute job `07b0a320-689` validated the descriptor-ambiguous setup. The remaining issue from that job is only evaluator schema compatibility with `reference.json`, now addressed by keeping `scores.json` limited to reference methods and writing all-method diagnostics separately.
+- Ninth compute job `7dcdfef7-ec4` passed validation with the corrected evaluator and final artifacts.
 
 ## Deviations from Paper
 

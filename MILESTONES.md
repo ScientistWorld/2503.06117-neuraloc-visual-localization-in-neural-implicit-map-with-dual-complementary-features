@@ -28,6 +28,7 @@
 - Job `07b0a320-689` ran the descriptor-ambiguous benchmark: descriptor-only matching failed with median 24.40 cm translation error, 179.98 deg rotation error, zero PnP inliers, and low match accuracy.
 - The same run localized all held-out frames with NeuraLoc using contextual graph matching, reaching near-zero median translation/rotation error with 170 inliers and perfect match accuracy per frame.
 - The job exited nonzero only because `scores.json` included a non-reference diagnostic baseline method. The evaluator now writes baseline details to `scoring/diagnostics.json` while keeping `scores.json` reference-compatible.
+- Job `7dcdfef7-ec4` reran the fixed pipeline and passed `python validate.py --compare` with final reference-compatible scores.
 
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim`: the reusable environment is packaged and validated. Higher milestones would require broader dataset coverage beyond the compact procedural reproduction.

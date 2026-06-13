@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "Regenerate scores with the fixed evaluator: keep scores.json reference-compatible and write descriptor-only baseline diagnostics separately. Core claim is reached by job 07b0a320-689."
+notes: "Core claim reproduced and validated by job 7dcdfef7-ec4. Final scores and descriptor-only diagnostics are written under scoring/."
