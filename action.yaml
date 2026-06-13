@@ -1,7 +1,7 @@
 # The system reads this file after the turn ends.
 # Do NOT sleep, poll, or wait after setting action.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run evaluate_train.sh and evaluate_test.sh against discovered final checkpoint artifacts; populate split score and diagnostic files."
+notes: "Parity train/test over saved synthetic trajectory; 18 train values, 18 test values; neuraloc train/test localization gap is small (1.69/0.233 vs 1.54/0.189), efficiency metrics are method-level and identical by design; caveat: only 5 saved prediction frames."
