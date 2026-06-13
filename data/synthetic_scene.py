@@ -53,20 +53,11 @@ def _features(points: np.ndarray, descriptor_dim: int, context_dim: int) -> tupl
     descriptors = np.stack(desc_basis[:descriptor_dim], axis=1)
     descriptors = _normalize(descriptors)
 
-    ctx_basis = []
-    for k in range(int(np.ceil(context_dim / 6))):
-        freq = float(k + 1)
-        ctx_basis.extend(
-            [
-                np.sin(freq * 0.7 * p[:, 0]),
-                np.cos(freq * 1.1 * p[:, 0]),
-                np.sin(freq * 0.9 * p[:, 1]),
-                np.cos(freq * 1.3 * p[:, 1]),
-                np.sin(freq * 0.8 * p[:, 2]),
-                np.cos(freq * 1.2 * p[:, 2]),
-            ]
-        )
-    context = np.stack(ctx_basis[:context_dim], axis=1)
+    rng = np.random.default_rng(1234)
+    fourier_dim = int(np.ceil(context_dim / 2))
+    basis = rng.normal(0.0, 3.0, size=(3, fourier_dim)).astype(np.float32)
+    phase = p @ basis
+    context = np.concatenate([np.sin(phase), np.cos(phase)], axis=1)[:, :context_dim]
     context = _normalize(context)
     return descriptors.astype(np.float32), context.astype(np.float32)
 

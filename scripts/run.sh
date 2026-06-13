@@ -17,5 +17,5 @@ set -x
 
 bash scripts/download.sh
 bash scripts/baseline.sh
-NEURALOC_STEPS="${NEURALOC_STEPS:-800}" bash scripts/method.sh
+NEURALOC_STEPS="${NEURALOC_STEPS:-1500}" bash scripts/method.sh
 python validate.py --compare

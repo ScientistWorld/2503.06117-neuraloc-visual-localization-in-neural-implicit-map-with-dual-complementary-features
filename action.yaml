@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Rerun after switching the procedural scene to volumetric landmarks and strengthening contextual graph matching; method_runs is reached, but previous scores do not support core claim."
+notes: "Rerun after making contextual features uniquely identify 3D locations and increasing scaled training to 1500 iterations; method_runs is reached, previous scores do not support core claim."

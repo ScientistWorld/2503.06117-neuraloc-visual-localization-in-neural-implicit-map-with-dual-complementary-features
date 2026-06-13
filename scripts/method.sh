@@ -10,7 +10,7 @@ set -e
 
 cd /home/user
 
-STEPS="${NEURALOC_STEPS:-800}"
+STEPS="${NEURALOC_STEPS:-1500}"
 python data/synthetic_scene.py --output data/scenes/synthetic_room0
 python method/neuraloc.py train \
   --data data/scenes/synthetic_room0 \
