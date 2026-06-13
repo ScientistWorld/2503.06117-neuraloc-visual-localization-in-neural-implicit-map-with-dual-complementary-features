@@ -94,6 +94,10 @@
       "weight": 0.2,
       "primary_metric": "model_storage_mb",
       "metrics": {
+        "training_time_minutes": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
         "train_iterations": {
           "higher_is_better": false,
           "coefficient": 0.5
@@ -106,14 +110,21 @@
       "results": {
         "scrnet": {
           "type": "baseline",
+          "training_time_minutes": 2880.0,
           "model_storage_mb": 165.0
+        },
+        "nerf_scr": {
+          "type": "baseline",
+          "training_time_minutes": 960.0
         },
         "pnerfloc": {
           "type": "baseline",
+          "training_time_minutes": 60.0,
           "model_storage_mb": 788.0
         },
         "neuraloc": {
           "type": "proposed",
+          "training_time_minutes": 20.0,
           "train_iterations": 10000,
           "model_storage_mb": 15.48
         }

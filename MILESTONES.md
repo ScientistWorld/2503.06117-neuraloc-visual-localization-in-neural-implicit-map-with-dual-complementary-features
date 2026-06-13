@@ -4,5 +4,10 @@
 
 ## Progress Log
 
+### [2026-06-13 21:28] - method_runs
+- Audited the previous scaled implementation against the paper and found that direct point-feature fitting was missing the paper's SDF volume-rendered reconstruction step.
+- Reworked `method/neuraloc.py` so training samples posed RGB-D rays, renders color/depth/descriptor/context features with SDF bell weights, and optimizes distillation, KL alignment, depth, SDF, and free-space losses.
+- Keeping the current milestone at `method_runs` until the updated ray-rendered implementation completes a scheduled end-to-end run and writes fresh scores.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Not stopped; next action is a scheduled verification run for the updated method.

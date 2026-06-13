@@ -107,39 +107,137 @@ def normalize_points(points: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> np.n
     return ((points - lo) / (hi - lo)).astype(np.float32)
 
 
+def build_observations(scene: dict) -> dict[str, np.ndarray]:
+    points = np.asarray(scene["points"], dtype=np.float32)
+    colors = np.asarray(scene["colors"], dtype=np.float32)
+    k = np.asarray(scene["intrinsics"], dtype=np.float32)
+    inv_k = np.linalg.inv(k).astype(np.float32)
+    rays_o = []
+    rays_d = []
+    depths = []
+    desc = []
+    ctx = []
+    obs_color = []
+    for frame in [f for f in scene["frames"] if f["split"] == "train"]:
+        pose_wc = np.asarray(frame["pose_wc"], dtype=np.float32)
+        r_wc = pose_wc[:3, :3]
+        t_wc = pose_wc[:3, 3]
+        keypoints = np.asarray(frame["keypoints"], dtype=np.float32)
+        point_ids = np.asarray(frame["point_ids"], dtype=np.int64)
+        homog = np.concatenate([keypoints, np.ones((len(keypoints), 1), dtype=np.float32)], axis=1)
+        dirs_c = (inv_k @ homog.T).T
+        origins_w = np.repeat((-r_wc.T @ t_wc)[None, :], len(keypoints), axis=0)
+        dirs_w = (r_wc.T @ dirs_c.T).T
+        rays_o.append(origins_w)
+        rays_d.append(dirs_w)
+        depths.append(np.asarray(frame["depth"], dtype=np.float32))
+        desc.append(np.asarray(frame["descriptors"], dtype=np.float32))
+        ctx.append(np.asarray(frame["context"], dtype=np.float32))
+        obs_color.append(colors[point_ids])
+    return {
+        "rays_o": np.concatenate(rays_o, axis=0).astype(np.float32),
+        "rays_d": np.concatenate(rays_d, axis=0).astype(np.float32),
+        "depths": np.concatenate(depths, axis=0).astype(np.float32),
+        "descriptors": np.concatenate(desc, axis=0).astype(np.float32),
+        "context": np.concatenate(ctx, axis=0).astype(np.float32),
+        "colors": np.concatenate(obs_color, axis=0).astype(np.float32),
+    }
+
+
+def render_rays(
+    model: NeuraLocField,
+    origins: torch.Tensor,
+    directions: torch.Tensor,
+    depths: torch.Tensor,
+    lo: torch.Tensor,
+    hi: torch.Tensor,
+    offsets: torch.Tensor,
+    truncation: float,
+    bell_temperature: float,
+) -> dict[str, torch.Tensor]:
+    sample_depths = torch.clamp(depths[:, None] + offsets[None, :], min=0.05)
+    points_w = origins[:, None, :] + directions[:, None, :] * sample_depths[:, :, None]
+    flat_world = points_w.reshape(-1, 3)
+    flat_xyz01 = ((flat_world - lo) / (hi - lo)).clamp(0.0, 1.0)
+    color, sdf = model.geometry(flat_xyz01)
+    desc, ctx = model.semantic(flat_xyz01)
+    color = color.reshape(origins.shape[0], offsets.numel(), -1)
+    sdf = sdf.reshape(origins.shape[0], offsets.numel())
+    desc = desc.reshape(origins.shape[0], offsets.numel(), -1)
+    ctx = ctx.reshape(origins.shape[0], offsets.numel(), -1)
+    weights = torch.sigmoid(sdf / bell_temperature) * torch.sigmoid(-sdf / bell_temperature)
+    weights = weights / (weights.sum(dim=1, keepdim=True) + 1e-8)
+    return {
+        "color": (weights[..., None] * color).sum(dim=1),
+        "depth": (weights * sample_depths).sum(dim=1),
+        "desc": F.normalize((weights[..., None] * desc).sum(dim=1), dim=-1),
+        "ctx": F.normalize((weights[..., None] * ctx).sum(dim=1), dim=-1),
+        "sdf": sdf,
+        "sample_depths": sample_depths,
+        "surface_mask": (torch.abs(sample_depths - depths[:, None]) <= truncation),
+        "free_mask": (torch.abs(sample_depths - depths[:, None]) > truncation),
+    }
+
+
 def train(args: argparse.Namespace) -> None:
     scene = load_scene(args.data)
     points = np.asarray(scene["points"], dtype=np.float32)
-    desc_gt = np.asarray(scene["map_descriptors"], dtype=np.float32)
-    ctx_gt = np.asarray(scene["map_context"], dtype=np.float32)
-    colors = np.asarray(scene["colors"], dtype=np.float32)
+    observations = build_observations(scene)
     lo, hi = bounds_for(points)
-    xyz01 = torch.tensor(normalize_points(points, lo, hi), device=args.device)
-    desc = torch.tensor(desc_gt, device=args.device)
-    ctx = torch.tensor(ctx_gt, device=args.device)
-    colors_t = torch.tensor(colors, device=args.device)
+    rays_o = torch.tensor(observations["rays_o"], device=args.device)
+    rays_d = torch.tensor(observations["rays_d"], device=args.device)
+    depths = torch.tensor(observations["depths"], device=args.device)
+    desc = torch.tensor(observations["descriptors"], device=args.device)
+    ctx = torch.tensor(observations["context"], device=args.device)
+    colors_t = torch.tensor(observations["colors"], device=args.device)
+    lo_t = torch.tensor(lo, device=args.device)
+    hi_t = torch.tensor(hi, device=args.device)
+    offsets = torch.linspace(-2.0 * args.truncation, 2.0 * args.truncation, args.samples_per_ray, device=args.device)
 
     model = NeuraLocField(desc.shape[1], ctx.shape[1]).to(args.device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     gen = torch.Generator(device=args.device).manual_seed(args.seed)
     losses = []
     for step in range(args.steps):
-        idx = torch.randint(0, xyz01.shape[0], (args.batch_size,), generator=gen, device=args.device)
-        pd, pc = model.semantic(xyz01[idx])
-        pred_color, sdf = model.geometry(xyz01[idx])
-        dis = (1.0 - (pd * desc[idx]).sum(dim=-1)).mean() + (1.0 - (pc * ctx[idx]).sum(dim=-1)).mean()
-        color_loss = F.mse_loss(pred_color, colors_t[idx])
-        sdf_loss = (sdf.squeeze(-1) ** 2).mean()
+        idx = torch.randint(0, rays_o.shape[0], (args.batch_size,), generator=gen, device=args.device)
+        rendered = render_rays(
+            model,
+            rays_o[idx],
+            rays_d[idx],
+            depths[idx],
+            lo_t,
+            hi_t,
+            offsets,
+            args.truncation,
+            args.bell_temperature,
+        )
+        dis = (1.0 - (rendered["desc"] * desc[idx]).sum(dim=-1)).mean() + (1.0 - (rendered["ctx"] * ctx[idx]).sum(dim=-1)).mean()
+        color_loss = F.mse_loss(rendered["color"], colors_t[idx])
+        depth_loss = F.mse_loss(rendered["depth"], depths[idx])
+        sdf_residual = rendered["sample_depths"] + rendered["sdf"] * args.truncation - depths[idx, None]
+        sdf_loss = (sdf_residual[rendered["surface_mask"]] ** 2).mean()
+        fs_loss = ((rendered["sdf"][rendered["free_mask"]] - 1.0) ** 2).mean()
 
         sim_2d = desc[idx] @ desc[idx].T / args.temperature
-        sim_3d = pd @ desc[idx].T / args.temperature
+        sim_3d = rendered["desc"] @ desc[idx].T / args.temperature
         kl = F.kl_div(F.log_softmax(sim_3d, dim=-1), F.softmax(sim_2d, dim=-1), reduction="batchmean")
-        loss = dis + args.kl_weight * kl + 0.1 * color_loss + 0.01 * sdf_loss
+        loss = dis + args.kl_weight * kl + args.color_weight * color_loss + args.depth_weight * depth_loss + args.sdf_weight * sdf_loss + args.free_space_weight * fs_loss
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
         if (step + 1) % 50 == 0 or step == 0:
-            losses.append({"step": step + 1, "loss": float(loss.detach().cpu()), "distill": float(dis.detach().cpu()), "kl": float(kl.detach().cpu())})
+            losses.append(
+                {
+                    "step": step + 1,
+                    "loss": float(loss.detach().cpu()),
+                    "distill": float(dis.detach().cpu()),
+                    "kl": float(kl.detach().cpu()),
+                    "color": float(color_loss.detach().cpu()),
+                    "depth": float(depth_loss.detach().cpu()),
+                    "sdf": float(sdf_loss.detach().cpu()),
+                    "free_space": float(fs_loss.detach().cpu()),
+                }
+            )
 
     args.output.mkdir(parents=True, exist_ok=True)
     torch.save(
@@ -152,7 +250,18 @@ def train(args: argparse.Namespace) -> None:
         },
         args.output / "neuraloc_field.pt",
     )
-    (args.output / "run_args.json").write_text(json.dumps({"steps": args.steps, "batch_size": args.batch_size, "kl_weight": args.kl_weight}, indent=2))
+    (args.output / "run_args.json").write_text(
+        json.dumps(
+            {
+                "steps": args.steps,
+                "batch_size": args.batch_size,
+                "samples_per_ray": args.samples_per_ray,
+                "kl_weight": args.kl_weight,
+                "truncation": args.truncation,
+            },
+            indent=2,
+        )
+    )
     (args.output / "train_log.json").write_text(json.dumps(losses, indent=2))
 
 
@@ -266,6 +375,13 @@ def main() -> None:
     p_train.add_argument("--lr", type=float, default=2e-3)
     p_train.add_argument("--kl-weight", type=float, default=0.01)
     p_train.add_argument("--temperature", type=float, default=0.1)
+    p_train.add_argument("--samples-per-ray", type=int, default=9)
+    p_train.add_argument("--truncation", type=float, default=0.08)
+    p_train.add_argument("--bell-temperature", type=float, default=0.1)
+    p_train.add_argument("--color-weight", type=float, default=0.5)
+    p_train.add_argument("--depth-weight", type=float, default=1.0)
+    p_train.add_argument("--sdf-weight", type=float, default=5.0)
+    p_train.add_argument("--free-space-weight", type=float, default=0.1)
     p_train.add_argument("--seed", type=int, default=5)
     p_train.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p_train.set_defaults(func=train)

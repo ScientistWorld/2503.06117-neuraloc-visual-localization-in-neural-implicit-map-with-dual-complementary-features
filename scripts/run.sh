@@ -15,6 +15,7 @@ cd /home/user
 
 set -x
 
+rm -f scoring/scores.json scoring/diagnostics.json
 bash scripts/download.sh
 bash scripts/baseline.sh
 NEURALOC_STEPS="${NEURALOC_STEPS:-1500}" bash scripts/method.sh

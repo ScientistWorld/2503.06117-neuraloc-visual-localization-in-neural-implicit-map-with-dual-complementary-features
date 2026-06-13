@@ -12,6 +12,9 @@ cd /home/user
 
 STEPS="${NEURALOC_STEPS:-1500}"
 python data/synthetic_scene.py --output data/scenes/synthetic_room0
+if [ ! -f checkpoints/descriptor_only/predictions.json ]; then
+  bash scripts/baseline.sh
+fi
 python method/neuraloc.py train \
   --data data/scenes/synthetic_room0 \
   --output checkpoints/neuraloc_synthetic \

@@ -11,6 +11,7 @@ Tests whether the system can estimate 6-DoF camera pose from 2D observations aga
 Tests whether the localization system keeps the learned scene representation compact while using a bounded training-iteration budget.
 - **Metric**: `model_storage_mb` (lower is better)
 - **Secondary metric**: `train_iterations` (lower is better)
+- **Constraint metric**: `explicit_map_storage_mb` (lower is better)
 - **How to run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`.
 
 ## Paper Reference Context

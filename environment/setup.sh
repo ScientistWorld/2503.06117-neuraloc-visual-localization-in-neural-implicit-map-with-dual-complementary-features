@@ -20,4 +20,8 @@ if ! command -v uv >/dev/null 2>&1; then
   python -m pip install uv
 fi
 
-uv pip install --system numpy scipy opencv-python-headless torch
+uv pip install --system \
+  numpy==1.26.4 \
+  scipy==1.11.4 \
+  opencv-python-headless==4.9.0.80 \
+  torch==2.3.1
