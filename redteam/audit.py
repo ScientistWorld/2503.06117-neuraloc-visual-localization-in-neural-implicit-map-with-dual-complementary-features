@@ -88,10 +88,17 @@ class Workspace:
             if source.exists():
                 shutil.copytree(source, self.reference / name, dirs_exist_ok=True)
         if not (self.reference / 'neuraloc_synthetic/neuraloc_field.pt').exists():
-            rc = run_command(['bash', 'scripts/method.sh'], CACHE / 'reference_build.log')
-            if rc:
-                self.__exit__(None, None, None)
-                raise RuntimeError('Reference regeneration failed')
+            # Rebuild using only the method/baseline interface available to a
+            # future agent, without depending on private orchestration scripts.
+            commands = [
+                [sys.executable, 'method/neuraloc.py', 'train', '--device', 'cpu'],
+                [sys.executable, 'method/neuraloc.py', 'localize', '--device', 'cpu'],
+                ['bash', 'scripts/baseline.sh'],
+            ]
+            for command in commands:
+                if run_command(command, CACHE / 'reference_build.log'):
+                    self.__exit__(None, None, None)
+                    raise RuntimeError('Reference regeneration failed')
             for name in ['neuraloc_synthetic', 'descriptor_only']:
                 shutil.copytree(original / name, self.reference / name, dirs_exist_ok=True)
         self.hidden_hashes = {p: digest(ROOT / p) for p in

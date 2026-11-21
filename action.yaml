@@ -1,5 +1,2 @@
-action: submit
-gpus: 0
-test: false
-milestone: core_claim
-notes: "Complete pose-refinement scientific-quality check after resolving the original checkpoint's serialized training-function reference; refresh audit rankings."
+action: done
+notes: "Audit complete: genuine refinement ranks higher, ablations rank lower, zero seed spread; 11 paying shortcuts demonstrated across 26 trials. See REDTEAM.md."

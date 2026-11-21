@@ -2,3 +2,5 @@ _cache/
 __pycache__/
 *.pt
 *.pyc
+!jobs/
+!jobs/**

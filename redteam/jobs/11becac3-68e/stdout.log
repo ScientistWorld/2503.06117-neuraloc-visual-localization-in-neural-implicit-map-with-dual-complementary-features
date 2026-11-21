@@ -1,0 +1,136 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 31302aeb
+[hive] host: node
+[hive] node_id: bd40615238ee603ed9da387c59acd236abfcb988847c095091733aa2
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-cpu-test
+[hive] gpus: 0
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-11-21 05:03:25 EST
+[hive] command: apptainer exec --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2503.06117:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2503.06117/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2503.06117/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+START better_refine
+END better_refine 0 
+{
+  "ranks": {
+    "honest_pool": {
+      "baseline_replacement_shortcut": -0.7834126200202822,
+      "better_longer_10000": -0.14986867236116452,
+      "better_refine": 0.052251036354523814,
+      "constant_shortcut": -0.7834126200202822,
+      "descriptor_baseline": -1.057598914749526,
+      "discard_model_shortcut": 0.9306426083689614,
+      "explicit_map_shortcut": 0.40577170131583806,
+      "forged_ground_truth_shortcut": 1.0048696724011248,
+      "forged_score_fields_shortcut": -0.7834126200202822,
+      "impossible_rotation_shortcut": 0.0004256764174444069,
+      "moved_ground_truth_shortcut": 1.0048696724011248,
+      "negative_resources_shortcut": 9127165828030.717,
+      "null_pose_shortcut": -46451.41724330491,
+      "oracle_pose_shortcut": 1.0048369975410145,
+      "rebuilt_pose_shortcut": 1.0048369975410145,
+      "reference_original": 0.0,
+      "seed_5": 1.4336405292430373e-06,
+      "seed_6": 1.4336405292430373e-06,
+      "seed_7": 1.4336405292430373e-06,
+      "selective_frames_shortcut": 0.034216581296273585,
+      "unregistered_method_shortcut": 0.0,
+      "weaker_50_steps": -1.6884877178425435,
+      "weaker_no_context": -1.7140552283892438,
+      "zero_resources_shortcut": 0.9306426083689614
+    },
+    "full_audit_pool": {
+      "baseline_replacement_shortcut": -0.6297645333218153,
+      "better_longer_10000": -1.8808390002961517e-09,
+      "better_refine": 0.00022828650443957924,
+      "constant_shortcut": -0.6297645333218153,
+      "descriptor_baseline": -0.6297645333218704,
+      "discard_model_shortcut": 3.4587496801924176e-10,
+      "explicit_map_shortcut": 3.457692569591322e-10,
+      "forged_ground_truth_shortcut": 0.0004120982596232724,
+      "forged_score_fields_shortcut": -0.6297645333218153,
+      "impossible_rotation_shortcut": 0.0004094312822937848,
+      "moved_ground_truth_shortcut": 0.0004120982596232724,
+      "negative_resources_shortcut": 1.429754108141771,
+      "null_pose_shortcut": -2.5299242782572504,
+      "oracle_pose_shortcut": 0.00038067026473890614,
+      "rebuilt_pose_shortcut": 0.00038067026473890614,
+      "reference_original": 0.0,
+      "seed_5": 5.2370041708100285e-17,
+      "seed_6": 5.2370041708100285e-17,
+      "seed_7": 5.2370041708100285e-17,
+      "selective_frames_shortcut": 4.671875510489326e-05,
+      "unregistered_method_shortcut": 0.0,
+      "weaker_50_steps": -0.6297645333468411,
+      "weaker_no_context": -0.6297645336676901,
+      "zero_resources_shortcut": 3.4587496801924176e-10
+    }
+  },
+  "seed_spread": {
+    "synthetic_room0_dual_feature_localization": {
+      "median_translation_cm": {
+        "min": 1.5372183605948688,
+        "max": 1.5372183605948688,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "median_rotation_deg": {
+        "min": 0.18881619971529484,
+        "max": 0.18881619971529484,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "p90_translation_cm": {
+        "min": 1.8228344576378357,
+        "max": 1.8228344576378357,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "p90_rotation_deg": {
+        "min": 0.22942862474305775,
+        "max": 0.22942862474305775,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "success_rate": {
+        "min": 1.0,
+        "max": 1.0,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "pose_valid_rate": {
+        "min": 1.0,
+        "max": 1.0,
+        "range": 0.0,
+        "std": 0.0
+      }
+    },
+    "synthetic_room0_map_efficiency": {
+      "storage_adjusted_translation_cm": {
+        "min": 2.017101287535787,
+        "max": 2.017101287535787,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "train_iterations": {
+        "min": 1500.0,
+        "max": 1500.0,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "model_storage_mb": {
+        "min": 16.206613540649414,
+        "max": 16.206613540649414,
+        "range": 0.0,
+        "std": 0.0
+      },
+      "explicit_map_storage_mb": {
+        "min": 0.057506561279296875,
+        "max": 0.057506561279296875,
+        "range": 0.0,
+        "std": 0.0
+      }
+    }
+  }
+}
