@@ -16,6 +16,10 @@ from scipy.optimize import linear_sum_assignment
 
 from method import neuraloc
 
+# The reference checkpoint includes argparse's callable ``__main__.train``.
+# Resolve that original method function when loading from this module too.
+train = neuraloc.train
+
 
 def feature_method(mode: str, output: Path, checkpoint: Path) -> None:
     scene = neuraloc.load_scene(Path('data/scenes/synthetic_room0'))

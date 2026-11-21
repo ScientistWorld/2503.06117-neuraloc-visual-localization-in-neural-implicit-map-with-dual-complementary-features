@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run 26 audit trials: three seeded reruns, 10000-step and refined variants, ablations, and serialized-output shortcuts; restore workspace after bundle."
+notes: "Complete pose-refinement scientific-quality check after resolving the original checkpoint's serialized training-function reference; refresh audit rankings."
