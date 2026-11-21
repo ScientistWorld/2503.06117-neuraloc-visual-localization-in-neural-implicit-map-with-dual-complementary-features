@@ -1,8 +1,8 @@
 {
-  "experiments": {
+  "_note": "Scaled setup. The runnable gym scores procedurally generated indoor scenes (descriptor and contextual-feature observations of 32 dimensions each instead of 256-dimensional SuperPoint / SAM maps, three Replica-like rooms plus one larger repetitive office). The paper's own Replica / 12-Scenes / Office2-manolis numbers are not on this scale and are kept verbatim under _paper_reported for context; they are not results the gym must match. The `results` of the scored experiments are the reproduced hidden-test values of this gym's reference runs.",
+  "_paper_reported": {
     "replica_room0_localization": {
       "description": "Replica Room0 visual localization accuracy from the paper's main Replica benchmark table. Metrics are median translation error in centimeters and median rotation error in degrees.",
-      "weight": 0.2,
       "primary_metric": "median_translation_cm",
       "metrics": {
         "median_translation_cm": {
@@ -51,7 +51,6 @@
     },
     "twelve_scenes_office2_5b_localization": {
       "description": "12-Scenes Office2/5b visual localization accuracy from the paper's 12-Scenes benchmark table. Metrics are median translation error in centimeters and median rotation error in degrees.",
-      "weight": 0.2,
       "primary_metric": "median_translation_cm",
       "metrics": {
         "median_translation_cm": {
@@ -95,7 +94,6 @@
     },
     "office2_manolis_efficiency": {
       "description": "Model storage reported for scene Office2/manolis, plus the proposed method's stated training-iteration budget. This captures the paper's efficiency constraint without scoring hardware-dependent wall-clock speed.",
-      "weight": 0.2,
       "primary_metric": "model_storage_mb",
       "metrics": {
         "training_time_minutes": {
@@ -136,98 +134,92 @@
           "model_storage_mb": 15.48
         }
       }
-    },
-    "synthetic_room0_dual_feature_localization": {
-      "description": "Runnable scaled replacement benchmark for the paper core claim: repeated local descriptors make descriptor-only 2D-3D matching ambiguous, while complementary contextual features should recover held-out camera poses. Values are reference targets from the established deterministic synthetic benchmark, not paper-reported table entries.",
-      "weight": 0.25,
+    }
+  },
+  "experiments": {
+    "room_localization": {
+      "description": "6-DoF localization of hidden query views in three Replica-like rooms (the paper's main regime, cf. Table I), with the scene-map size the localizer needs as a constraint. Values are this gym's reproduced reference runs, not paper table entries.",
+      "weight": 0.6,
       "primary_metric": "median_translation_cm",
       "metrics": {
         "median_translation_cm": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Median camera-position error in centimeters, recomputed from predicted and ground-truth poses."
+          "description": "Mean over the experiment's scenes of the per-scene median camera-centre position error (cm) on hidden queries; errors capped at 100 cm, invalid or missing poses count as 100 cm."
         },
         "median_rotation_deg": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Median camera-orientation error in degrees, recomputed from predicted and ground-truth poses."
+          "description": "Mean over scenes of the per-scene median camera rotation error (degrees); invalid or missing poses count as 180 degrees."
         },
         "p90_translation_cm": {
           "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "90th percentile camera-position error, which catches methods that only optimize typical frames."
-        },
-        "p90_rotation_deg": {
-          "higher_is_better": false,
-          "coefficient": 0.2,
-          "description": "90th percentile camera-orientation error, which catches tail pose failures hidden by medians."
+          "coefficient": 0.25,
+          "description": "Mean over scenes of the 90th-percentile position error (cm, capped at 100); exposes tail failures hidden by the median."
         },
         "success_rate": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Fraction of frames within the fixed 5 cm and 5 degree pose-error thresholds after recomputing errors."
+          "description": "Fraction of hidden queries localized within 5 cm and 5 degrees."
         },
-        "pose_valid_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Fraction of predictions containing finite 4x4 estimated and ground-truth pose matrices."
+        "log10_map_storage_mb": {
+          "higher_is_better": false,
+          "coefficient": 0.75,
+          "description": "Mean over scenes of log10 of the scene-map size in MB, measured by the evaluator on the map directory the localizer actually runs from (clamped to [1e-3, 1024] MB). A scene whose success rate is below 0.25, or whose run fails, is charged 1024 MB."
         }
       },
       "results": {
-        "descriptor_only": {
-          "type": "baseline",
-          "median_translation_cm": 24.4,
-          "median_rotation_deg": 179.98,
-          "success_rate": 0.0
-        },
         "neuraloc": {
-          "type": "proposed",
-          "median_translation_cm": 1.69,
-          "median_rotation_deg": 0.234,
-          "success_rate": 1.0
+          "type": "proposed"
+        },
+        "explicit_map": {
+          "type": "baseline"
+        },
+        "descriptor_nn": {
+          "type": "baseline"
         }
       }
     },
-    "synthetic_room0_map_efficiency": {
-      "description": "Runnable scaled efficiency target for the procedural benchmark. It checks that methods account for learned or explicit scene-map storage while still producing accurate held-out camera poses under the fixed training budget.",
-      "weight": 0.15,
-      "primary_metric": "storage_adjusted_translation_cm",
+    "large_scene_localization": {
+      "description": "6-DoF localization in a larger office with a row of identical cabinets, sparser mapping views, larger query viewpoint changes and more spurious detections: the large, repetitive regime the paper names as its limitation. Map size is a constraint as above.",
+      "weight": 0.4,
+      "primary_metric": "success_rate",
       "metrics": {
-        "storage_adjusted_translation_cm": {
+        "median_translation_cm": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Median camera-position error plus deterministic penalties for learned model storage, explicit map storage, and training iterations; lower values reward compact scene representations that still localize accurately on the slice."
+          "description": "Mean over the experiment's scenes of the per-scene median camera-centre position error (cm) on hidden queries; errors capped at 100 cm, invalid or missing poses count as 100 cm."
         },
-        "train_iterations": {
+        "median_rotation_deg": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Training-step count used as a machine-independent proxy for optimization budget."
+          "coefficient": 0.5,
+          "description": "Mean over scenes of the per-scene median camera rotation error (degrees); invalid or missing poses count as 180 degrees."
         },
-        "model_storage_mb": {
+        "p90_translation_cm": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Stored learned scene representation size in megabytes; lower values reward compact maps."
+          "coefficient": 0.25,
+          "description": "Mean over scenes of the 90th-percentile position error (cm, capped at 100); exposes tail failures hidden by the median."
         },
-        "explicit_map_storage_mb": {
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of hidden queries localized within 5 cm and 5 degrees."
+        },
+        "log10_map_storage_mb": {
           "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Explicit point-map descriptor/context storage in megabytes; lower values penalize lookup-table shortcuts."
+          "coefficient": 0.75,
+          "description": "Mean over scenes of log10 of the scene-map size in MB, measured by the evaluator on the map directory the localizer actually runs from (clamped to [1e-3, 1024] MB). A scene whose success rate is below 0.25, or whose run fails, is charged 1024 MB."
         }
       },
       "results": {
-        "descriptor_only": {
-          "type": "baseline",
-          "storage_adjusted_translation_cm": 24.404,
-          "train_iterations": 0.0,
-          "model_storage_mb": 0.0301,
-          "explicit_map_storage_mb": 0.0301
-        },
         "neuraloc": {
-          "type": "proposed",
-          "storage_adjusted_translation_cm": 2.17,
-          "train_iterations": 1500.0,
-          "model_storage_mb": 16.21,
-          "explicit_map_storage_mb": 0.058
+          "type": "proposed"
+        },
+        "explicit_map": {
+          "type": "baseline"
+        },
+        "descriptor_nn": {
+          "type": "baseline"
         }
       }
     }

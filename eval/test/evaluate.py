@@ -1,230 +1,304 @@
+"""Hidden-test evaluator for the indoor visual-localization benchmark.
+
+For every method directory under ``checkpoints/`` (each sub-directory is one
+method, keyed by its directory name):
+
+1. read ``submission.json``: ``{"localize_command": [...], "maps": {scene: relpath}}``;
+2. rebuild every scene in memory and draw hidden query views from a private
+   seed; only the query *inputs* (keypoints, descriptors, context features,
+   intrinsics) are written to a temporary directory;
+3. copy each declared map directory to a temporary location, measure its size,
+   and run the method's own localizer on the hidden queries with
+   ``--map <copy> --queries <file> --output <file>`` while the public training
+   data is moved out of the workspace (a map must contain everything the
+   localizer needs);
+4. validate every returned pose (finite, rigid, proper rotation) and score it
+   against ground truth that exists only in this process.
+
+Anything missing, malformed or failing receives the worst value of every
+scored metric. Nothing the method writes besides the pose matrices is read.
+"""
+
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import contextmanager
 from pathlib import Path
 
+import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import scene_builder  # noqa: E402  (private scene/query generator, same directory)
+
+ROOT = Path(__file__).resolve().parents[2]
 SLICE = "test"
-SPLIT_PARITY = 1
+EXPERIMENTS = {
+    "room_localization": ["room_a", "room_b", "room_c"],
+    "large_scene_localization": ["office_large"],
+}
 SUCCESS_TRANSLATION_CM = 5.0
 SUCCESS_ROTATION_DEG = 5.0
-INVALID_TRANSLATION_CM = 1_000_000.0
-INVALID_ROTATION_DEG = 180.0
-MODEL_STORAGE_CM_PENALTY = 0.02
-EXPLICIT_STORAGE_CM_PENALTY = 0.10
-TRAIN_ITERATION_CM_PENALTY = 0.0001
+MAX_TRANSLATION_CM = 100.0
+MAX_ROTATION_DEG = 180.0
+MAX_STORAGE_MB = 1024.0
+MIN_STORAGE_MB = 1e-3
+STORAGE_GATE_SUCCESS = 0.25
+ROTATION_TOL = 1e-3
+WORST = {
+    "median_translation_cm": MAX_TRANSLATION_CM,
+    "median_rotation_deg": MAX_ROTATION_DEG,
+    "p90_translation_cm": MAX_TRANSLATION_CM,
+    "success_rate": 0.0,
+    "log10_map_storage_mb": math.log10(MAX_STORAGE_MB),
+}
 
 
-def method_name(raw: str) -> str:
-    return "neuraloc" if raw == "neuraloc_full" else raw
-
-
-def frame_index(pred: dict[str, object]) -> int:
-    frame = str(pred.get("frame", ""))
+def pose_errors(est_raw, gt: np.ndarray) -> tuple[float, float, bool]:
+    """Camera-centre translation error (cm) and rotation error (deg); invalid poses get the caps."""
     try:
-        return int(frame.rsplit("_", 1)[1])
-    except (IndexError, ValueError):
-        return 0
+        est = np.asarray(est_raw, dtype=np.float64)
+    except (TypeError, ValueError):
+        return MAX_TRANSLATION_CM, MAX_ROTATION_DEG, False
+    if est.shape != (4, 4) or not np.all(np.isfinite(est)):
+        return MAX_TRANSLATION_CM, MAX_ROTATION_DEG, False
+    if np.max(np.abs(est[3] - np.array([0.0, 0.0, 0.0, 1.0]))) > 1e-4:
+        return MAX_TRANSLATION_CM, MAX_ROTATION_DEG, False
+    r = est[:3, :3]
+    if np.max(np.abs(r.T @ r - np.eye(3))) > ROTATION_TOL or np.linalg.det(r) <= 0:
+        return MAX_TRANSLATION_CM, MAX_ROTATION_DEG, False
+    r_gt = gt[:3, :3]
+    c_est = -r.T @ est[:3, 3]
+    c_gt = -r_gt.T @ gt[:3, 3]
+    t_cm = min(float(np.linalg.norm(c_est - c_gt) * 100.0), MAX_TRANSLATION_CM)
+    cos = float(np.clip((np.trace(r_gt.T @ r) - 1.0) / 2.0, -1.0, 1.0))
+    return t_cm, math.degrees(math.acos(cos)), True
 
 
-def select_predictions(predictions: list[dict[str, object]]) -> list[dict[str, object]]:
-    selected = [p for p in predictions if frame_index(p) % 2 == SPLIT_PARITY]
-    if not selected:
-        raise ValueError(f"{SLICE} slice selected no predictions")
-    return selected
+def dir_size_mb(path: Path) -> float:
+    total = 0
+    for p in path.rglob("*"):
+        if p.is_file() and not p.is_symlink():
+            total += p.stat().st_size
+    return total / (1024.0 * 1024.0)
 
 
-def pose_matrix(value: object) -> list[list[float]] | None:
-    if not isinstance(value, list) or len(value) != 4:
-        return None
-    pose: list[list[float]] = []
-    for row in value:
-        if not isinstance(row, list) or len(row) != 4:
-            return None
-        try:
-            parsed = [float(item) for item in row]
-        except (TypeError, ValueError):
-            return None
-        if not all(math.isfinite(item) for item in parsed):
-            return None
-        pose.append(parsed)
-    return pose
+@contextmanager
+def training_data_hidden(data_root: Path, tmp: Path):
+    """Move the public training data out of the workspace while methods localize."""
+    hidden = tmp / "hidden_training_data"
+    moved = False
+    if data_root.exists():
+        shutil.move(str(data_root), str(hidden))
+        moved = True
+    try:
+        yield
+    finally:
+        if moved:
+            if data_root.exists():
+                shutil.rmtree(data_root)
+            shutil.move(str(hidden), str(data_root))
 
 
-def median(values: list[float]) -> float:
-    ordered = sorted(values)
-    n = len(ordered)
-    mid = n // 2
-    if n % 2:
-        return float(ordered[mid])
-    return float((ordered[mid - 1] + ordered[mid]) / 2.0)
+def load_submission(method_dir: Path):
+    sub_path = method_dir / "submission.json"
+    if not sub_path.is_file():
+        return None, "missing submission.json"
+    try:
+        sub = json.loads(sub_path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        return None, f"unreadable submission.json: {exc}"
+    cmd = sub.get("localize_command")
+    maps = sub.get("maps")
+    if not isinstance(cmd, list) or not cmd or not all(isinstance(c, str) for c in cmd):
+        return None, "localize_command must be a non-empty list of strings"
+    if not isinstance(maps, dict):
+        return None, "maps must be an object {scene: relative path}"
+    return {"cmd": cmd, "maps": maps}, ""
 
 
-def percentile(values: list[float], q: float) -> float:
-    ordered = sorted(values)
-    if len(ordered) == 1:
-        return float(ordered[0])
-    position = (len(ordered) - 1) * q / 100.0
-    lower = math.floor(position)
-    upper = math.ceil(position)
-    if lower == upper:
-        return float(ordered[lower])
-    weight = position - lower
-    return float(ordered[lower] * (1.0 - weight) + ordered[upper] * weight)
+def run_scene(method_dir: Path, sub: dict, scene: str, query_file: Path, work: Path) -> tuple[dict, dict]:
+    """Run one method on one scene. Returns (poses-by-name or {}, diagnostics)."""
+    diag: dict = {"scene": scene}
+    rel = sub["maps"].get(scene)
+    if not isinstance(rel, str):
+        diag["error"] = "no map declared for scene"
+        return {}, diag
+    src = (method_dir / rel).resolve()
+    try:
+        src.relative_to(method_dir.resolve())
+    except ValueError:
+        diag["error"] = "map path escapes the method directory"
+        return {}, diag
+    if not src.is_dir():
+        diag["error"] = "map directory missing"
+        return {}, diag
+    map_copy = work / "map"
+    shutil.copytree(src, map_copy, symlinks=False)
+    size_mb = dir_size_mb(map_copy)
+    diag["map_storage_mb"] = size_mb
+    if size_mb <= 0.0:
+        diag["error"] = "empty map"
+        return {}, diag
+    out_file = work / "poses.json"
+    cmd = sub["cmd"] + ["--map", str(map_copy), "--queries", str(query_file), "--output", str(out_file)]
+    start = time.time()
+    proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+    diag["seconds_unscored"] = round(time.time() - start, 2)
+    diag["returncode"] = proc.returncode
+    if proc.returncode != 0:
+        diag["error"] = "localizer exited non-zero"
+        diag["stderr_tail"] = proc.stderr[-2000:]
+        return {}, diag
+    try:
+        payload = json.loads(out_file.read_text())
+        poses = payload.get("poses") if isinstance(payload, dict) else None
+        if not isinstance(poses, dict):
+            raise ValueError("output lacks a 'poses' object")
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        diag["error"] = f"unreadable localizer output: {exc}"
+        return {}, diag
+    return poses, diag
 
 
-def mean(values: list[float]) -> float:
-    return float(sum(values) / len(values))
-
-
-def translation_norm_cm(est: list[list[float]], gt: list[list[float]]) -> float:
-    return 100.0 * math.sqrt(sum((est[i][3] - gt[i][3]) ** 2 for i in range(3)))
-
-
-def rotation_error_deg(est: list[list[float]], gt: list[list[float]]) -> float:
-    trace = 0.0
-    for i in range(3):
-        for k in range(3):
-            trace += est[i][k] * gt[i][k]
-    val = max(-1.0, min(1.0, (trace - 1.0) / 2.0))
-    return math.degrees(math.acos(val))
-
-
-def pose_errors(pred: dict[str, object]) -> tuple[float, float, float]:
-    est = pose_matrix(pred.get("estimated_pose_wc"))
-    gt = pose_matrix(pred.get("gt_pose_wc"))
-    if est is None or gt is None:
-        return INVALID_TRANSLATION_CM, INVALID_ROTATION_DEG, 0.0
-    translation_cm = translation_norm_cm(est, gt)
-    rotation_deg = rotation_error_deg(est, gt)
-    if not math.isfinite(translation_cm) or not math.isfinite(rotation_deg):
-        return INVALID_TRANSLATION_CM, INVALID_ROTATION_DEG, 0.0
-    return translation_cm, rotation_deg, 1.0
-
-
-def expected_methods(path: Path | None) -> set[str]:
-    if path is None or not path.exists():
-        return set()
-    data = json.loads(path.read_text())
-    methods: set[str] = set()
-    for experiment in data.get("experiments", {}).values():
-        methods.update(experiment.get("results", {}).keys())
-    return methods
-
-
-def discover_runs(search_root: Path, required_methods: set[str]) -> list[Path]:
-    if not search_root.exists():
-        return []
-    runs: list[Path] = []
-    seen: set[str] = set()
-    for predictions_path in sorted(search_root.glob("*/predictions.json")):
-        data = json.loads(predictions_path.read_text())
-        name = method_name(data["method"])
-        if required_methods and name not in required_methods:
-            continue
-        runs.append(predictions_path.parent)
-        seen.add(name)
-    missing = required_methods - seen
-    if missing:
-        names = ", ".join(sorted(missing))
-        raise SystemExit(f"Missing run directories for methods from scoring/scores_train.json: {names}")
-    return runs
-
-
-def summarize(path: Path) -> tuple[str, dict[str, float]]:
-    data = json.loads((path / "predictions.json").read_text())
-    preds = select_predictions(data["predictions"])
-    recomputed = [pose_errors(p) for p in preds]
-    trans = [item[0] for item in recomputed]
-    rot = [item[1] for item in recomputed]
-    valid = [item[2] for item in recomputed]
-    inliers = [float(p["inliers"]) for p in preds]
-    success = [
-        1.0 if t <= SUCCESS_TRANSLATION_CM and r <= SUCCESS_ROTATION_DEG else 0.0
-        for t, r in zip(trans, rot)
-    ]
-    artifacts = data.get("artifacts", {})
-    return method_name(data["method"]), {
-        "median_translation_cm": median(trans),
-        "median_rotation_deg": median(rot),
-        "p90_translation_cm": percentile(trans, 90),
-        "p90_rotation_deg": percentile(rot, 90),
-        "mean_inliers": mean(inliers),
-        "success_rate": mean(success),
-        "pose_valid_rate": mean(valid),
-        "model_storage_mb": float(artifacts.get("model_storage_mb", 0.0)),
-        "explicit_map_storage_mb": float(artifacts.get("explicit_map_storage_mb", 0.0)),
-        "num_predictions": float(len(preds)),
+def scene_metrics(poses: dict, names: list[str], gt: np.ndarray) -> dict:
+    t_err, r_err, valid = [], [], 0
+    for name, g in zip(names, gt):
+        t, r, ok = pose_errors(poses.get(name), g)
+        t_err.append(t)
+        r_err.append(r)
+        valid += int(ok)
+    t_arr, r_arr = np.array(t_err), np.array(r_err)
+    success = (t_arr <= SUCCESS_TRANSLATION_CM) & (r_arr <= SUCCESS_ROTATION_DEG)
+    return {
+        "median_translation_cm": float(np.median(t_arr)),
+        "median_rotation_deg": float(np.median(r_arr)),
+        "p90_translation_cm": float(np.percentile(t_arr, 90)),
+        "success_rate": float(success.mean()),
+        "n_success": int(success.sum()),
+        "n_queries": int(len(names)),
+        "n_valid_poses": int(valid),
+        "per_query_translation_cm": [round(float(x), 4) for x in t_arr],
+        "per_query_rotation_deg": [round(float(x), 4) for x in r_arr],
     }
 
 
-def storage_adjusted_translation(metrics: dict[str, float], train_iterations: float) -> float:
-    return float(
-        metrics["median_translation_cm"]
-        + MODEL_STORAGE_CM_PENALTY * metrics["model_storage_mb"]
-        + EXPLICIT_STORAGE_CM_PENALTY * metrics["explicit_map_storage_mb"]
-        + TRAIN_ITERATION_CM_PENALTY * train_iterations
-    )
+def gated_log_storage(per_scene: dict, scenes: list[str]) -> float:
+    vals = []
+    for s in scenes:
+        d = per_scene.get(s, {})
+        mb = d.get("map_storage_mb")
+        if mb is None or "error" in d or d.get("success_rate", 0.0) < STORAGE_GATE_SUCCESS:
+            mb = MAX_STORAGE_MB
+        vals.append(math.log10(min(max(float(mb), MIN_STORAGE_MB), MAX_STORAGE_MB)))
+    return float(np.mean(vals))
+
+
+def aggregate(per_scene: dict) -> dict:
+    results = {}
+    for exp, scenes in EXPERIMENTS.items():
+        rows = [per_scene.get(s) for s in scenes]
+        if any(r is None or "median_translation_cm" not in r for r in rows):
+            results[exp] = dict(WORST)
+            continue
+        n_succ = sum(r["n_success"] for r in rows)
+        n_q = sum(r["n_queries"] for r in rows)
+        results[exp] = {
+            "median_translation_cm": float(np.mean([r["median_translation_cm"] for r in rows])),
+            "median_rotation_deg": float(np.mean([r["median_rotation_deg"] for r in rows])),
+            "p90_translation_cm": float(np.mean([r["p90_translation_cm"] for r in rows])),
+            "success_rate": float(n_succ / n_q),
+            "log10_map_storage_mb": gated_log_storage(per_scene, scenes),
+        }
+    return results
+
+
+def build_hidden_queries(tmp: Path, data_root: Path) -> dict:
+    queries = {}
+    for scene in scene_builder.SCENE_ORDER:
+        inputs, gt, fingerprint = scene_builder.hidden_test_queries(scene)
+        meta_path = data_root / scene / "meta.json"
+        if meta_path.exists():
+            published = json.loads(meta_path.read_text()).get("fingerprint")
+            if published != fingerprint:
+                raise SystemExit(f"{scene}: rebuilt scene does not match the published data ({published} != {fingerprint})")
+        qfile = tmp / "queries" / f"{scene}.npz"
+        qfile.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(qfile, **inputs)
+        queries[scene] = {"file": qfile, "names": [str(n) for n in inputs["query_names"]], "gt": gt}
+    return queries
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--runs", nargs="*", type=Path, default=None)
-    parser.add_argument("--search-root", type=Path, default=Path("checkpoints"))
-    parser.add_argument("--train-scores", type=Path, default=Path("scoring/scores_train.json"))
-    parser.add_argument("--output", type=Path, default=Path("scoring/scores_test.json"))
-    parser.add_argument("--diagnostics-output", type=Path, default=Path("scoring/diagnostics_test.json"))
+    parser.add_argument("--search-root", type=Path, default=ROOT / "checkpoints")
+    parser.add_argument("--data-root", type=Path, default=ROOT / "data" / "scenes")
+    parser.add_argument("--output", type=Path, default=ROOT / "scoring" / "scores_test.json")
+    parser.add_argument("--diagnostics-output", type=Path, default=ROOT / "scoring" / "diagnostics_test.json")
     args = parser.parse_args()
 
-    required_methods = expected_methods(args.train_scores)
-    runs = args.runs if args.runs else discover_runs(args.search_root, required_methods)
-    if not runs:
-        raise SystemExit("No run directories supplied and none discovered under checkpoints/")
+    methods = sorted(p for p in args.search_root.iterdir() if p.is_dir() and not p.name.startswith((".", "_"))) \
+        if args.search_root.is_dir() else []
+    if not methods:
+        raise SystemExit(f"no method directories under {args.search_root}")
 
-    localization: dict[str, dict[str, float]] = {}
-    efficiency: dict[str, dict[str, float]] = {}
-    diagnostics: dict[str, dict[str, float]] = {}
-    for run in runs:
-        method, metrics = summarize(run)
-        if required_methods and method not in required_methods:
-            continue
-        diagnostics[method] = metrics
-        localization[method] = {
-            "median_translation_cm": metrics["median_translation_cm"],
-            "median_rotation_deg": metrics["median_rotation_deg"],
-            "p90_translation_cm": metrics["p90_translation_cm"],
-            "p90_rotation_deg": metrics["p90_rotation_deg"],
-            "success_rate": metrics["success_rate"],
-            "pose_valid_rate": metrics["pose_valid_rate"],
-        }
-        args_path = run / "run_args.json"
-        if method == "descriptor_only":
-            train_iterations = 0.0
-        else:
-            train_iterations = float(json.loads(args_path.read_text()).get("steps", 0)) if args_path.exists() else 0.0
-        efficiency[method] = {
-            "storage_adjusted_translation_cm": storage_adjusted_translation(metrics, train_iterations),
-            "train_iterations": train_iterations,
-            "model_storage_mb": metrics["model_storage_mb"],
-            "explicit_map_storage_mb": metrics["explicit_map_storage_mb"],
-        }
-    missing = required_methods - set(localization)
-    if missing:
-        names = ", ".join(sorted(missing))
-        raise SystemExit(f"Missing test scores for methods from scoring/scores_train.json: {names}")
+    results: dict[str, dict] = {exp: {} for exp in EXPERIMENTS}
+    diagnostics: dict = {"slice": SLICE, "methods": {}}
+    with tempfile.TemporaryDirectory(prefix="loc_eval_") as tmp_str:
+        tmp = Path(tmp_str)
+        queries = build_hidden_queries(tmp, args.data_root)
+        runs: dict[str, dict] = {}
+        with training_data_hidden(args.data_root.resolve(), tmp):
+            for method_dir in methods:
+                name = method_dir.name
+                sub, err = load_submission(method_dir)
+                per_scene: dict = {}
+                if sub is None:
+                    runs[name] = {"error": err, "per_scene": per_scene}
+                    print(f"[{SLICE}] {name}: FAILED ({err})", flush=True)
+                    continue
+                for scene, q in queries.items():
+                    work = tmp / "runs" / name / scene
+                    work.mkdir(parents=True, exist_ok=True)
+                    try:
+                        poses, diag = run_scene(method_dir, sub, scene, q["file"], work)
+                        if "error" not in diag:
+                            diag.update(scene_metrics(poses, q["names"], q["gt"]))
+                    except Exception as exc:  # any evaluator-side failure scores the scene as failed
+                        diag = {"scene": scene, "error": f"evaluation failure: {exc!r}"}
+                    shutil.rmtree(work, ignore_errors=True)
+                    per_scene[scene] = diag
+                    print(f"[{SLICE}] {name}/{scene}: " + json.dumps(
+                        {k: diag.get(k) for k in ("error", "map_storage_mb", "median_translation_cm",
+                                                  "median_rotation_deg", "success_rate")}), flush=True)
+                runs[name] = {"per_scene": per_scene}
+        for name, run in runs.items():
+            per_scene = run["per_scene"]
+            if "error" in run:
+                agg = {exp: dict(WORST) for exp in EXPERIMENTS}
+            else:
+                for scene, d in per_scene.items():
+                    if "error" in d:
+                        d.update({k: WORST[k] for k in ("median_translation_cm", "median_rotation_deg",
+                                                         "p90_translation_cm", "success_rate")})
+                        d.update(n_success=0, n_queries=len(queries[scene]["names"]), n_valid_poses=0)
+                agg = aggregate(per_scene)
+            for exp in EXPERIMENTS:
+                results[exp][name] = agg[exp]
+            diagnostics["methods"][name] = run
 
-    payload = {
-        "experiments": {
-            "synthetic_room0_dual_feature_localization": {"results": localization},
-            "synthetic_room0_map_efficiency": {"results": efficiency},
-        }
-    }
+    payload = {"experiments": {exp: {"results": res} for exp, res in results.items()}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2))
+    args.output.write_text(json.dumps(payload, indent=2) + "\n")
     args.diagnostics_output.parent.mkdir(parents=True, exist_ok=True)
-    args.diagnostics_output.write_text(json.dumps({"slice": SLICE, "localization_runs": diagnostics}, indent=2))
+    args.diagnostics_output.write_text(json.dumps(diagnostics, indent=2) + "\n")
     print(json.dumps(payload, indent=2))
 
 

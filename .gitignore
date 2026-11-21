@@ -230,3 +230,9 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Benchmark data authored by this repo (small enough for git)
+!data/scenes/**/*.npz
+# Hardening-check scratch (copied maps, extra trained variants)
+redteam/hardening/runs/
+redteam/hardening/trained/

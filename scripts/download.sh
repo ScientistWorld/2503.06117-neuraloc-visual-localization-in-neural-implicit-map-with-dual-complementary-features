@@ -1,25 +1,29 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Estimated total download size: 0 GB (no external artifacts)
+# Estimated disk usage: ~45 MB (benchmark data, tracked in git under data/scenes)
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 0 GB
-# Estimated disk usage after extraction: <1 MB
-#
+# This benchmark uses procedurally generated indoor scenes. The public part of
+# the data (posed RGB-D mapping views with extracted 2D keypoint descriptors and
+# contextual features, plus public validation queries) is authored by this
+# repository and committed under data/scenes/<scene>/. No dataset, pretrained
+# feature extractor or model weights are fetched from external sources, so this
+# script only creates the expected directories and verifies the tracked files.
+# It is idempotent.
 set -e
 
 cd /home/user
 
 mkdir -p data/downloads data/scenes
 
-# The scaled benchmark is generated procedurally from source code in data/.
-# No external downloads are required for this reproduction.
-if [ ! -f data/scenes/synthetic_room0/scene.json ]; then
-  python data/synthetic_scene.py --output data/scenes/synthetic_room0
-fi
+missing=0
+for scene in room_a room_b room_c office_large; do
+  for f in train_views.npz val_queries.npz meta.json; do
+    if [ ! -f "data/scenes/${scene}/${f}" ]; then
+      echo "missing data/scenes/${scene}/${f} (restore it with: git checkout -- data/scenes)" >&2
+      missing=1
+    fi
+  done
+done
+exit $missing

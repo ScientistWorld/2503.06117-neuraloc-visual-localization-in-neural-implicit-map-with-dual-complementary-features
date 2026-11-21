@@ -1,21 +1,20 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Build and register the explicit point-feature map baselines.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+#   checkpoints/explicit_map   per-point averaged descriptors + context features
+#                              (float32) with the same dual-feature graph matching
+#                              and RANSAC-PnP as the paper's localizer
+#   checkpoints/descriptor_nn  per-point descriptors only, mutual nearest
+#                              neighbour matching + RANSAC-PnP
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
-
+# Usage: bash scripts/baseline.sh
 set -e
 
 cd /home/user
 
-python data/synthetic_scene.py --output data/scenes/synthetic_room0
-python baseline/descriptor_only.py --data data/scenes/synthetic_room0 --output checkpoints/descriptor_only
+for scene in room_a room_b room_c office_large; do
+  python baseline/explicit_map.py build --scene "$scene" --mode dual --output checkpoints/explicit_map
+  python baseline/explicit_map.py build --scene "$scene" --mode descriptor --output checkpoints/descriptor_nn
+done
+python baseline/explicit_map.py submission --output checkpoints/explicit_map --name explicit_map
+python baseline/explicit_map.py submission --output checkpoints/descriptor_nn --name descriptor_nn
