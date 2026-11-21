@@ -1,0 +1,29 @@
+{
+  "slice": "test",
+  "localization_runs": {
+    "neuraloc": {
+      "median_translation_cm": 1.5372183605948688,
+      "median_rotation_deg": 0.18881619971529484,
+      "p90_translation_cm": 1.8228344576378357,
+      "p90_rotation_deg": 0.22942862474305775,
+      "mean_inliers": 138.5,
+      "success_rate": 1.0,
+      "pose_valid_rate": 1.0,
+      "model_storage_mb": 16.206674575805664,
+      "explicit_map_storage_mb": 0.057506561279296875,
+      "num_predictions": 2.0
+    },
+    "descriptor_only": {
+      "median_translation_cm": 24.3959847902387,
+      "median_rotation_deg": 179.98601177254508,
+      "p90_translation_cm": 24.3959847902387,
+      "p90_rotation_deg": 179.98601177254508,
+      "mean_inliers": 0.0,
+      "success_rate": 0.0,
+      "pose_valid_rate": 1.0,
+      "model_storage_mb": 0.030040740966796875,
+      "explicit_map_storage_mb": 0.030040740966796875,
+      "num_predictions": 2.0
+    }
+  }
+}

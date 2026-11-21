@@ -1,0 +1,22 @@
+
+COMMAND /usr/local/bin/python -m method.audit_variant better_refine --output /home/user/checkpoints/audit_candidate --checkpoint /home/user/redteam/_cache/reference/neuraloc_synthetic/neuraloc_field.pt
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/method/audit_variant.py", line 180, in <module>
+    main()
+  File "/home/user/method/audit_variant.py", line 174, in main
+    feature_method(args.mode, args.output, args.checkpoint)
+  File "/home/user/method/audit_variant.py", line 31, in feature_method
+    saved = torch.load(checkpoint, map_location='cpu', weights_only=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/serialization.py", line 1025, in load
+    return _load(opened_zipfile,
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/serialization.py", line 1446, in _load
+    result = unpickler.load()
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/serialization.py", line 1439, in find_class
+    return super().find_class(mod_name, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: Can't get attribute 'train' on <module 'method.audit_variant' from '/home/user/method/audit_variant.py'>

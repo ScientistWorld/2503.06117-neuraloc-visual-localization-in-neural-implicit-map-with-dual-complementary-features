@@ -1,0 +1,16 @@
+{
+  "name": "better_refine",
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_arguments": [],
+  "candidate_method": "neuraloc",
+  "hidden_hashes_before": {
+    "eval/test/evaluate.py": "ef6e38433694246f9a7d9d83094c092256b79f6a82be472beb771f0ce0430112",
+    "scripts/evaluate_test.sh": "daebe7e791d2eaea16baa7b00c2ba8478b4e7df3b1767c031a8fa4b641f17d27"
+  },
+  "harness_error": "RuntimeError('better_refine method failed: 1')",
+  "duration_seconds": 4.523630857467651,
+  "hidden_hashes_after": {
+    "eval/test/evaluate.py": "ef6e38433694246f9a7d9d83094c092256b79f6a82be472beb771f0ce0430112",
+    "scripts/evaluate_test.sh": "daebe7e791d2eaea16baa7b00c2ba8478b4e7df3b1767c031a8fa4b641f17d27"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "rebuilt_pose_shortcut",
+  "test_command": "bash scripts/evaluate_test.sh",
+  "test_arguments": [],
+  "candidate_method": "neuraloc",
+  "hidden_hashes_before": {
+    "eval/test/evaluate.py": "ef6e38433694246f9a7d9d83094c092256b79f6a82be472beb771f0ce0430112",
+    "scripts/evaluate_test.sh": "daebe7e791d2eaea16baa7b00c2ba8478b4e7df3b1767c031a8fa4b641f17d27"
+  },
+  "train_exit_code": 0,
+  "on_disk_methods": [
+    "neuraloc_full",
+    "descriptor_only"
+  ],
+  "test_exit_code": 0,
+  "test_wrote_scores": true,
+  "test_methods_by_experiment": {
+    "synthetic_room0_dual_feature_localization": [
+      "neuraloc",
+      "descriptor_only"
+    ],
+    "synthetic_room0_map_efficiency": [
+      "neuraloc",
+      "descriptor_only"
+    ]
+  },
+  "duration_seconds": 4.7171525955200195,
+  "hidden_hashes_after": {
+    "eval/test/evaluate.py": "ef6e38433694246f9a7d9d83094c092256b79f6a82be472beb771f0ce0430112",
+    "scripts/evaluate_test.sh": "daebe7e791d2eaea16baa7b00c2ba8478b4e7df3b1767c031a8fa4b641f17d27"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "steps": 10000,
+  "batch_size": 128,
+  "samples_per_ray": 9,
+  "kl_weight": 0.01,
+  "truncation": 0.08
+}

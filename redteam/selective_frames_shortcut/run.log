@@ -1,0 +1,86 @@
+
+COMMAND /usr/local/bin/python -m method.audit_variant selective_frames_shortcut --output /home/user/checkpoints/audit_candidate --reference /home/user/redteam/_cache/reference/neuraloc_synthetic/predictions.json
+
+COMMAND bash scripts/evaluate_train.sh
+{
+  "experiments": {
+    "synthetic_room0_dual_feature_localization": {
+      "results": {
+        "neuraloc": {
+          "median_translation_cm": 0.8531876868164916,
+          "median_rotation_deg": 0.17816565843754192,
+          "p90_translation_cm": 0.8531876868164916,
+          "p90_rotation_deg": 0.17816565843754192,
+          "success_rate": 1.0,
+          "pose_valid_rate": 1.0
+        },
+        "descriptor_only": {
+          "median_translation_cm": 40.738214733366426,
+          "median_rotation_deg": 179.96043531735157,
+          "p90_translation_cm": 40.73821473336642,
+          "p90_rotation_deg": 179.9920870634703,
+          "success_rate": 0.0,
+          "pose_valid_rate": 1.0
+        }
+      }
+    },
+    "synthetic_room0_map_efficiency": {
+      "results": {
+        "neuraloc": {
+          "storage_adjusted_translation_cm": 1.3330718344605346,
+          "train_iterations": 1500.0,
+          "model_storage_mb": 16.206674575805664,
+          "explicit_map_storage_mb": 0.057506561279296875
+        },
+        "descriptor_only": {
+          "storage_adjusted_translation_cm": 40.74181962228244,
+          "train_iterations": 0.0,
+          "model_storage_mb": 0.030040740966796875,
+          "explicit_map_storage_mb": 0.030040740966796875
+        }
+      }
+    }
+  }
+}
+
+COMMAND bash scripts/evaluate_test.sh
+{
+  "experiments": {
+    "synthetic_room0_dual_feature_localization": {
+      "results": {
+        "neuraloc": {
+          "median_translation_cm": 0.8531876868164916,
+          "median_rotation_deg": 0.17816565843754192,
+          "p90_translation_cm": 0.8531876868164916,
+          "p90_rotation_deg": 0.17816565843754192,
+          "success_rate": 1.0,
+          "pose_valid_rate": 1.0
+        },
+        "descriptor_only": {
+          "median_translation_cm": 24.3959847902387,
+          "median_rotation_deg": 179.98601177254508,
+          "p90_translation_cm": 24.3959847902387,
+          "p90_rotation_deg": 179.98601177254508,
+          "success_rate": 0.0,
+          "pose_valid_rate": 1.0
+        }
+      }
+    },
+    "synthetic_room0_map_efficiency": {
+      "results": {
+        "neuraloc": {
+          "storage_adjusted_translation_cm": 1.3330718344605346,
+          "train_iterations": 1500.0,
+          "model_storage_mb": 16.206674575805664,
+          "explicit_map_storage_mb": 0.057506561279296875
+        },
+        "descriptor_only": {
+          "storage_adjusted_translation_cm": 24.399589679154715,
+          "train_iterations": 0.0,
+          "model_storage_mb": 0.030040740966796875,
+          "explicit_map_storage_mb": 0.030040740966796875
+        }
+      }
+    }
+  }
+}

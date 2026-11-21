@@ -1,0 +1,9 @@
+{
+  "experiment": "synthetic_room0_localization",
+  "method": "neuraloc_full",
+  "predictions": [],
+  "artifacts": {
+    "model_storage_mb": 16.206674575805664,
+    "explicit_map_storage_mb": 0.057506561279296875
+  }
+}
