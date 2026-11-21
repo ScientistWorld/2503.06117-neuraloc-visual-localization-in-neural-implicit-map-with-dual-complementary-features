@@ -1,7 +1,8 @@
-# The system reads this file after the turn ends.
-# Do NOT sleep, poll, or wait after setting action.
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Final verification passed: core_claim workspace is ready as a synthetic-data NeuraLoc research gym."
+notes: ""
