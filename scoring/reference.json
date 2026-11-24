@@ -145,17 +145,17 @@
         "median_translation_cm": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean over the experiment's scenes of the per-scene median camera-centre position error (cm) on hidden queries; errors capped at 100 cm, invalid or missing poses count as 100 cm."
+          "description": "Median camera-centre position error (cm) over all of the experiment's hidden queries, pooled across its scenes; errors capped at 100 cm, invalid or missing poses count as 100 cm."
         },
         "median_rotation_deg": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Mean over scenes of the per-scene median camera rotation error (degrees); invalid or missing poses count as 180 degrees."
+          "description": "Median camera rotation error (degrees) over all of the experiment's hidden queries, pooled across its scenes; invalid or missing poses count as 180 degrees."
         },
         "p90_translation_cm": {
           "higher_is_better": false,
           "coefficient": 0.25,
-          "description": "Mean over scenes of the 90th-percentile position error (cm, capped at 100); exposes tail failures hidden by the median."
+          "description": "90th-percentile position error (cm, capped at 100) over the pooled hidden queries; exposes tail failures hidden by the median."
         },
         "success_rate": {
           "higher_is_better": true,
@@ -203,12 +203,12 @@
         "median_translation_cm": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Mean over the experiment's scenes of the per-scene median camera-centre position error (cm) on hidden queries; errors capped at 100 cm, invalid or missing poses count as 100 cm."
+          "description": "Median camera-centre position error (cm) over all of the experiment's hidden queries, pooled across its scenes; errors capped at 100 cm, invalid or missing poses count as 100 cm."
         },
         "median_rotation_deg": {
           "higher_is_better": false,
           "coefficient": 0.5,
-          "description": "Mean over scenes of the per-scene median camera rotation error (degrees); invalid or missing poses count as 180 degrees."
+          "description": "Median camera rotation error (degrees) over all of the experiment's hidden queries, pooled across its scenes; invalid or missing poses count as 180 degrees."
         },
         "success_rate": {
           "higher_is_better": true,

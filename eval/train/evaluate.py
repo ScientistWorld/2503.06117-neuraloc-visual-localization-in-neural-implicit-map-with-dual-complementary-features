@@ -224,12 +224,17 @@ def aggregate(per_scene: dict) -> dict:
         if any(r is None or "median_translation_cm" not in r for r in rows):
             results[exp] = {k: WORST[k] for k in EXPERIMENT_METRICS[exp]}
             continue
+        # Pool the experiment's queries (every scene contributes all of its queries) before
+        # taking medians / percentiles: per-scene medians of a method that fails on about half
+        # of its queries flip between the success and failure modes.
+        t_all = np.concatenate([np.asarray(r["per_query_translation_cm"], dtype=float) for r in rows])
+        r_all = np.concatenate([np.asarray(r["per_query_rotation_deg"], dtype=float) for r in rows])
         n_succ = sum(r["n_success"] for r in rows)
         n_q = sum(r["n_queries"] for r in rows)
         results[exp] = {
-            "median_translation_cm": float(np.mean([r["median_translation_cm"] for r in rows])),
-            "median_rotation_deg": float(np.mean([r["median_rotation_deg"] for r in rows])),
-            "p90_translation_cm": float(np.mean([r["p90_translation_cm"] for r in rows])),
+            "median_translation_cm": float(np.median(t_all)),
+            "median_rotation_deg": float(np.median(r_all)),
+            "p90_translation_cm": float(np.percentile(t_all, 90)),
             "success_rate": float(n_succ / n_q),
             "log10_map_storage_mb": gated_log_storage(per_scene, scenes),
         }
@@ -306,7 +311,10 @@ def main() -> None:
                     if "error" in d:
                         d.update({k: WORST[k] for k in ("median_translation_cm", "median_rotation_deg",
                                                          "p90_translation_cm", "success_rate")})
-                        d.update(n_success=0, n_queries=len(queries[scene]["names"]), n_valid_poses=0)
+                        n = len(queries[scene]["names"])
+                        d.update(n_success=0, n_queries=n, n_valid_poses=0,
+                                 per_query_translation_cm=[MAX_TRANSLATION_CM] * n,
+                                 per_query_rotation_deg=[MAX_ROTATION_DEG] * n)
                 agg = aggregate(per_scene)
             for exp in EXPERIMENTS:
                 results[exp][name] = agg[exp]

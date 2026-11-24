@@ -39,7 +39,7 @@ Train and test use the same scoring code and the same query distribution; only t
 | `room_localization` | 0.6 | room_a, room_b, room_c | median translation cm (1.0, lower), median rotation deg (0.5, lower), p90 translation cm (0.25, lower), success rate (0.5, higher), log10 map MB (1.0, lower) |
 | `large_scene_localization` | 0.4 | office_large | median translation cm (1.0, lower), median rotation deg (0.5, lower), success rate (0.5, higher), log10 map MB (1.0, lower) |
 
-Medians and p90 are computed per scene and averaged over the experiment's scenes; success rate is pooled over queries.
+Medians, p90 and success rate are computed over all of the experiment's queries pooled across its scenes (each room contributes the same number of queries); per-scene values are in the diagnostics files.
 
 **Map size** is the total size of the files in the declared map directory, as measured by the evaluator, clamped to [1e-3, 1024] MB and averaged in log10 over scenes. A scene whose success rate is below 0.25, or whose run fails, is charged 1024 MB, so a method cannot trade away localization for a small map.
 
