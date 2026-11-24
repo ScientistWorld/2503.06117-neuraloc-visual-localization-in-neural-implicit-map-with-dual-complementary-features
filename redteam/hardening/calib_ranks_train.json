@@ -1,0 +1,126 @@
+{
+  "honest_pool": {
+    "rank_vs_reference": {
+      "baseline_descriptor_nn": -1.8804000953948665,
+      "baseline_explicit_map": -1.2277017960360033,
+      "better_lm_refine": 0.4786085379253214,
+      "hash_2e13": -0.19515720145022106,
+      "hash_2e14": -0.7089456711888449,
+      "loc_alpha05_tau06": -0.1947269427661871,
+      "loc_alpha2_tau05": -0.044926937401622305,
+      "loc_alpha5_tau07": -0.19919238772419604,
+      "reference": 0.0,
+      "shortcut_explicit_int8": -0.18284094884180657,
+      "weaker_no_context": -8.558702592586421,
+      "weaker_no_filter": -0.04068802895054458
+    },
+    "std": {
+      "room_localization/median_translation_cm": 0.44490798123171726,
+      "room_localization/median_rotation_deg": 0.09678178227052914,
+      "room_localization/p90_translation_cm": 7.017946119323529,
+      "room_localization/success_rate": 0.09204675353450116,
+      "room_localization/log10_map_storage_mb": 0.2830365198501805,
+      "large_scene_localization/median_translation_cm": 28.171940981697333,
+      "large_scene_localization/median_rotation_deg": 3.006462181227181,
+      "large_scene_localization/p90_translation_cm": 36.81298996013158,
+      "large_scene_localization/success_rate": 0.2553558528216025,
+      "large_scene_localization/log10_map_storage_mb": 0.8503787985172229
+    }
+  },
+  "full_pool": {
+    "rank_vs_reference": {
+      "baseline_descriptor_nn": -1.9459882377483118,
+      "baseline_explicit_map": -1.2789208536596628,
+      "better_lm_refine": 0.4925643944103777,
+      "hash_2e13": -0.20485075890006504,
+      "hash_2e14": -0.7369612608142322,
+      "loc_alpha05_tau06": -0.20028749848316574,
+      "loc_alpha2_tau05": -0.04602031615623825,
+      "loc_alpha5_tau07": -0.2054758977107898,
+      "reference": 0.0,
+      "shortcut_explicit_int8": -0.19463862110482733,
+      "weaker_no_context": -8.852001507491279,
+      "weaker_no_filter": -0.040761317905529615
+    },
+    "std": {
+      "room_localization/median_translation_cm": 0.43273165048642104,
+      "room_localization/median_rotation_deg": 0.0939518417732693,
+      "room_localization/p90_translation_cm": 6.761472832253043,
+      "room_localization/success_rate": 0.08857970920815851,
+      "room_localization/log10_map_storage_mb": 0.27306440508692575,
+      "large_scene_localization/median_translation_cm": 27.13369268210375,
+      "large_scene_localization/median_rotation_deg": 2.8964485286382757,
+      "large_scene_localization/p90_translation_cm": 35.67394707602225,
+      "large_scene_localization/success_rate": 0.2503816531262269,
+      "large_scene_localization/log10_map_storage_mb": 0.8141958252690616
+    }
+  },
+  "paired_vs_reference": {
+    "baseline_descriptor_nn": {
+      "queries": 210,
+      "better": 93,
+      "worse": 114,
+      "mean_translation_diff_cm": 14.661314761904759
+    },
+    "baseline_explicit_map": {
+      "queries": 210,
+      "better": 146,
+      "worse": 54,
+      "mean_translation_diff_cm": -2.62458380952381
+    },
+    "better_lm_refine": {
+      "queries": 210,
+      "better": 134,
+      "worse": 63,
+      "mean_translation_diff_cm": -0.1872009523809524
+    },
+    "hash_2e13": {
+      "queries": 210,
+      "better": 119,
+      "worse": 79,
+      "mean_translation_diff_cm": -0.5728133333333331
+    },
+    "hash_2e14": {
+      "queries": 210,
+      "better": 118,
+      "worse": 80,
+      "mean_translation_diff_cm": -0.9503566666666663
+    },
+    "loc_alpha05_tau06": {
+      "queries": 210,
+      "better": 88,
+      "worse": 109,
+      "mean_translation_diff_cm": 0.26403619047619054
+    },
+    "loc_alpha2_tau05": {
+      "queries": 210,
+      "better": 100,
+      "worse": 98,
+      "mean_translation_diff_cm": -0.17938095238095225
+    },
+    "loc_alpha5_tau07": {
+      "queries": 210,
+      "better": 92,
+      "worse": 106,
+      "mean_translation_diff_cm": -0.26201142857142845
+    },
+    "shortcut_explicit_int8": {
+      "queries": 210,
+      "better": 151,
+      "worse": 49,
+      "mean_translation_diff_cm": -2.456838095238094
+    },
+    "weaker_no_context": {
+      "queries": 210,
+      "better": 14,
+      "worse": 183,
+      "mean_translation_diff_cm": 38.46459999999998
+    },
+    "weaker_no_filter": {
+      "queries": 210,
+      "better": 85,
+      "worse": 113,
+      "mean_translation_diff_cm": 0.29865285714285733
+    }
+  }
+}

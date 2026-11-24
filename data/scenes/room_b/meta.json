@@ -1,0 +1,38 @@
+{
+  "scene": "room_b",
+  "regime": "room",
+  "room_size_m": [
+    7.0,
+    4.6,
+    2.7
+  ],
+  "n_train_views": 160,
+  "n_observations": 94221,
+  "n_tracks": 26860,
+  "n_val_queries": 30,
+  "descriptor_dim": 32,
+  "context_dim": 32,
+  "feature_encoding": "int8, divide by 127 then L2-normalise",
+  "image_size": [
+    640,
+    480
+  ],
+  "intrinsics": [
+    [
+      525.0,
+      0.0,
+      319.5
+    ],
+    [
+      0.0,
+      525.0,
+      239.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "fingerprint": "d78b84749d4604e902c024b4efe2100c"
+}

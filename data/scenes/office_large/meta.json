@@ -1,0 +1,38 @@
+{
+  "scene": "office_large",
+  "regime": "large_repetitive",
+  "room_size_m": [
+    12.0,
+    8.0,
+    3.0
+  ],
+  "n_train_views": 150,
+  "n_observations": 89150,
+  "n_tracks": 43840,
+  "n_val_queries": 40,
+  "descriptor_dim": 32,
+  "context_dim": 32,
+  "feature_encoding": "int8, divide by 127 then L2-normalise",
+  "image_size": [
+    640,
+    480
+  ],
+  "intrinsics": [
+    [
+      525.0,
+      0.0,
+      319.5
+    ],
+    [
+      0.0,
+      525.0,
+      239.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "fingerprint": "1d4c45c5641c5933c9a637aae6cb5bd4"
+}
