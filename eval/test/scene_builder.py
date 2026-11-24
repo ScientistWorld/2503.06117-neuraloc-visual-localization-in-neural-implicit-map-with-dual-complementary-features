@@ -39,21 +39,22 @@ N_CLASSES = 8  # floor, ceiling, wall, 4 furniture types, cabinet
 # kind="large": a larger office with a row of identical cabinets, sparser
 # mapping views, larger query viewpoint changes and more spurious detections
 # (the paper's stated limitation: large / repetitive scenes).
+ROOM = dict(kind="room", n_repeat=0, n_points=40000, n_train=160, n_val=30, n_test=40, train_kmax=600,
+            query_kmax=350, query_offset=0.25, outlier_frac=0.15, ctx_amp=0.9, shared_walls=False)
+LARGE = dict(kind="large", size=(12.0, 8.0, 3.0), n_boxes=8, n_repeat=10, n_points=80000, n_val=40, n_test=60,
+             train_kmax=600, query_kmax=350)
 SCENE_SPECS: dict[str, dict] = {
-    "room_a": dict(kind="room", seed=81301, size=(6.0, 5.0, 2.8), n_boxes=7, n_repeat=0,
-                   n_points=40000, n_train=160, n_val=30, n_test=40,
-                   train_kmax=600, query_kmax=350, query_offset=0.25, outlier_frac=0.15),
-    "room_b": dict(kind="room", seed=81302, size=(7.0, 4.6, 2.7), n_boxes=8, n_repeat=0,
-                   n_points=40000, n_train=160, n_val=30, n_test=40,
-                   train_kmax=600, query_kmax=350, query_offset=0.25, outlier_frac=0.15),
-    "room_c": dict(kind="room", seed=81303, size=(5.4, 5.4, 3.0), n_boxes=6, n_repeat=0,
-                   n_points=40000, n_train=160, n_val=30, n_test=40,
-                   train_kmax=600, query_kmax=350, query_offset=0.25, outlier_frac=0.15),
-    "office_large": dict(kind="large", seed=81304, size=(12.0, 8.0, 3.0), n_boxes=8, n_repeat=10,
-                         n_points=80000, n_train=200, n_val=40, n_test=60,
-                         train_kmax=600, query_kmax=350, query_offset=0.45, outlier_frac=0.30),
+    "room_a": dict(ROOM, seed=81301, qid=0, size=(6.0, 5.0, 2.8), n_boxes=7),
+    "room_b": dict(ROOM, seed=81302, qid=1, size=(7.0, 4.6, 2.7), n_boxes=8),
+    "room_c": dict(ROOM, seed=81303, qid=2, size=(5.4, 5.4, 3.0), n_boxes=6),
+    "office_large": dict(LARGE, seed=81304, qid=3, n_train=150, query_offset=0.5, outlier_frac=0.30,
+                         ctx_amp=0.65, shared_walls=False),
+    "office_large_b": dict(LARGE, seed=81304, qid=4, n_train=130, query_offset=0.55, outlier_frac=0.30,
+                           ctx_amp=0.5, shared_walls=True),
+    "office_large_c": dict(LARGE, seed=81304, qid=5, n_train=110, query_offset=0.6, outlier_frac=0.35,
+                           ctx_amp=0.35, shared_walls=True),
 }
-SCENE_ORDER = ["room_a", "room_b", "room_c", "office_large"]
+SCENE_ORDER = ["room_a", "room_b", "room_c", "office_large", "office_large_b", "office_large_c"]
 
 TRAIN_VIEW_SEED_OFFSET = 17
 VAL_QUERY_SEED = 0x0A11DA7A
@@ -68,6 +69,7 @@ CTX_NOISE = 0.03
 MIN_DEPTH = 0.3
 MAX_DEPTH = 9.0
 WALL_MARGIN = 1.25
+TEXTURE_PERIOD_M = 1.0
 
 
 def _normalize(x: np.ndarray, axis: int = -1) -> np.ndarray:
@@ -207,7 +209,8 @@ def _segments(rng: np.random.Generator, spec: dict, boxes):
         npan = max(1, int(round(length / 1.5)))
         for k in range(npan):
             origin = np.asarray(o, float) + np.asarray(along, float) * (k * length / npan)
-            add(origin, np.asarray(along, float) * (length / npan), [0, 0, H], normal, 2, f"wall{wall}",
+            add(origin, np.asarray(along, float) * (length / npan), [0, 0, H], normal, 2,
+                "wall" if spec["shared_walls"] else f"wall{wall}",
                 int(rng.choice(wall_tex)))
     cabinet_tex = int(rng.choice(furn_tex))
     for bmin, bmax, cls, group, local in boxes:
@@ -241,7 +244,7 @@ def build_scene(name: str) -> Scene:
     segs, n_inst = _segments(rng, spec, boxes)
     areas = np.array([np.linalg.norm(s["u"]) * np.linalg.norm(s["v"]) for s in segs])
     counts = rng.multinomial(spec["n_points"], areas / areas.sum())
-    pts, nrm, cls, inst, tex, local_off = [], [], [], [], [], []
+    pts, nrm, cls, inst, tex, local_off, uvtex = [], [], [], [], [], [], []
     for s, c in zip(segs, counts):
         if c == 0:
             continue
@@ -253,6 +256,9 @@ def build_scene(name: str) -> Scene:
         cls.append(np.full(c, s["cls"]))
         inst.append(np.full(c, s["inst"]))
         tex.append(np.full(c, s["tex"]))
+        # texture coordinates: position on the segment, wrapped every TEXTURE_PERIOD_M (repeated pattern)
+        uvtex.append(np.concatenate([a * np.linalg.norm(s["u"]), b * np.linalg.norm(s["v"])], axis=1)
+                     % TEXTURE_PERIOD_M)
         if s["local"] is not None:
             local_off.append(np.repeat((s["local"] - np.array([37.0, 53.0, 71.0]))[None], c, axis=0))
         else:
@@ -263,6 +269,7 @@ def build_scene(name: str) -> Scene:
     inst = np.concatenate(inst)
     tex = np.concatenate(tex)
     local_off = np.concatenate(local_off)
+    uvtex = np.concatenate(uvtex)
     bmin = np.array([b[0] for b in boxes]) if boxes else np.zeros((0, 3))
     bmax = np.array([b[1] for b in boxes]) if boxes else np.zeros((0, 3))
     # Remove points buried inside furniture (floor under boxes, wall behind boxes).
@@ -271,12 +278,14 @@ def build_scene(name: str) -> Scene:
         inside = (np.all((points[:, :2] > lo[:2] + 0.004) & (points[:, :2] < hi[:2] - 0.004), axis=1)
                   & (points[:, 2] < hi[2] - 0.004))
         keep &= ~inside
-    points, normals, cls, inst, tex, local_off = (x[keep] for x in (points, normals, cls, inst, tex, local_off))
+    points, normals, cls, inst, tex, local_off, uvtex = (
+        x[keep] for x in (points, normals, cls, inst, tex, local_off, uvtex))
 
     # Feature model. Context ~ segment-level semantics + smooth spatial variation
-    # (SAM-like); descriptors ~ repeated texture prototypes + fine spatial
-    # variation (SuperPoint-like). Identical cabinets use object-local
-    # coordinates, so their appearance repeats exactly.
+    # (SAM-like). Descriptors ~ texture prototype + a fine pattern in texture
+    # coordinates that repeats every TEXTURE_PERIOD_M on every surface with the
+    # same texture (SuperPoint-like: locally distinctive, globally ambiguous).
+    # Identical cabinets use object-local coordinates, so they repeat exactly.
     class_emb = _normalize(rng.normal(size=(N_CLASSES, CTX_DIM)))
     inst_emb = _normalize(rng.normal(size=(n_inst, CTX_DIM)))
     prototypes = _normalize(rng.normal(size=(10, DESC_DIM)))
@@ -285,13 +294,15 @@ def build_scene(name: str) -> Scene:
     color_field = FourierField.make(rng, 24, 0.20, 3)
     inst_color = rng.uniform(0.15, 0.85, size=(n_inst, 3))
     view_mats = rng.normal(size=(10, DESC_DIM, 3)) / math.sqrt(DESC_DIM)
+    tex_offset = rng.uniform(10.0, 100.0, size=(10, 3))
 
     eval_pos = points.copy()
     has_local = ~np.isnan(local_off[:, 0])
     eval_pos[has_local] = points[has_local] - local_off[has_local]
     s_ctx = ctx_field(eval_pos) / math.sqrt(CTX_DIM)
-    s_desc = desc_field(eval_pos) / math.sqrt(DESC_DIM)
-    ctx = _normalize(0.6 * class_emb[cls] + 0.7 * inst_emb[inst] + 0.9 * s_ctx)
+    tex_pos = np.concatenate([uvtex, np.zeros((len(uvtex), 1))], axis=1) + tex_offset[tex]
+    s_desc = desc_field(tex_pos) / math.sqrt(DESC_DIM)
+    ctx = _normalize(0.6 * class_emb[cls] + 0.7 * inst_emb[inst] + spec["ctx_amp"] * s_ctx)
     desc = _normalize(0.9 * prototypes[tex] + 0.55 * s_desc)
     color = np.clip(inst_color[inst] + 0.08 * color_field(eval_pos), 0.0, 1.0)
     return Scene(name=name, kind=spec["kind"], size=spec["size"], points=points, normals=normals,
@@ -449,8 +460,7 @@ def pack_queries(scene_name: str, queries, prefix: str, with_gt: bool) -> dict[s
 def hidden_test_queries(scene_name: str) -> tuple[dict[str, np.ndarray], np.ndarray, str]:
     """Hidden queries for the test slice: (method inputs, ground-truth poses, fingerprint)."""
     scene = build_scene(scene_name)
-    idx = SCENE_ORDER.index(scene_name)
-    queries = query_views(scene, [TEST_QUERY_SEED, idx], scene.spec["n_test"])
+    queries = query_views(scene, [TEST_QUERY_SEED, scene.spec["qid"]], scene.spec["n_test"])
     inputs = pack_queries(scene_name, queries, "test", with_gt=False)
     gt = np.stack([q["pose"] for q in queries]).astype(np.float64)
     return inputs, gt, scene.fingerprint()
@@ -458,7 +468,7 @@ def hidden_test_queries(scene_name: str) -> tuple[dict[str, np.ndarray], np.ndar
 
 def write_public(root: Path, force: bool = False) -> None:
     root.mkdir(parents=True, exist_ok=True)
-    for idx, name in enumerate(SCENE_ORDER):
+    for name in SCENE_ORDER:
         out = root / name
         if (out / "meta.json").exists() and not force:
             print(f"[builder] {name}: exists, skipping")
@@ -488,7 +498,7 @@ def write_public(root: Path, force: bool = False) -> None:
             context=quantize(np.concatenate([v["ctx"] for v in views])),
             colors=np.clip(np.round(np.concatenate([v["color"] for v in views]) * 255), 0, 255).astype(np.uint8),
         )
-        val = query_views(scene, [VAL_QUERY_SEED, idx], spec["n_val"])
+        val = query_views(scene, [VAL_QUERY_SEED, spec["qid"]], spec["n_val"])
         np.savez(out / "val_queries.npz", **pack_queries(name, val, "val", with_gt=True))
         meta = {
             "scene": name,

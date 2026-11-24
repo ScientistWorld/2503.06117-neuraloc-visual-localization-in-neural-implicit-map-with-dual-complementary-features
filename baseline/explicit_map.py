@@ -170,7 +170,7 @@ def localize(args: argparse.Namespace) -> None:
 
 
 def submission(args: argparse.Namespace) -> None:
-    maps = {s: f"maps/{s}" for s in SCENES if (args.output / "maps" / s / "map.npz").exists()}
+    maps = {d.name: f"maps/{d.name}" for d in sorted((args.output / "maps").iterdir()) if (d / "map.npz").exists()}
     cmd = ["python", "baseline/explicit_map.py", "localize"]
     payload = {"method": args.name, "localize_command": cmd, "maps": maps}
     (args.output / "submission.json").write_text(json.dumps(payload, indent=2) + "\n")
@@ -180,7 +180,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("build")
-    p.add_argument("--scene", required=True, choices=SCENES)
+    p.add_argument("--scene", required=True)
     p.add_argument("--data", type=Path, default=Path("data/scenes"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--mode", choices=["dual", "descriptor"], default="dual")

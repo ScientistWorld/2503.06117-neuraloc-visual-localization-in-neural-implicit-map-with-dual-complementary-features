@@ -390,7 +390,7 @@ def localize(args: argparse.Namespace) -> None:
 
 
 def write_submission(args: argparse.Namespace) -> None:
-    maps = {s: f"maps/{s}" for s in SCENES if (args.output / "maps" / s / "field.pt").exists()}
+    maps = {d.name: f"maps/{d.name}" for d in sorted((args.output / "maps").iterdir()) if (d / "field.pt").exists()}
     command = ["python", "method/neuraloc.py", "localize"] + args.localize_args.split()
     payload = {"method": "neuraloc", "localize_command": command, "maps": maps}
     (args.output / "submission.json").write_text(json.dumps(payload, indent=2) + "\n")
@@ -400,7 +400,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("train")
-    p.add_argument("--scene", required=True, choices=SCENES)
+    p.add_argument("--scene", required=True)
     p.add_argument("--data", type=Path, default=Path("data/scenes"))
     p.add_argument("--output", type=Path, default=Path("checkpoints/neuraloc"))
     p.add_argument("--steps", type=int, default=10000)

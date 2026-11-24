@@ -15,10 +15,14 @@ set -e
 
 cd /home/user
 
+# Undo an interrupted evaluation that withheld the training data.
+if [ ! -d data/scenes ] && [ -d data/.scenes_withheld ]; then
+  mv data/.scenes_withheld data/scenes
+fi
 mkdir -p data/downloads data/scenes
 
 missing=0
-for scene in room_a room_b room_c office_large; do
+for scene in ${GYM_SCENES:-room_a room_b room_c office_large}; do
   for f in train_views.npz val_queries.npz meta.json; do
     if [ ! -f "data/scenes/${scene}/${f}" ]; then
       echo "missing data/scenes/${scene}/${f} (restore it with: git checkout -- data/scenes)" >&2

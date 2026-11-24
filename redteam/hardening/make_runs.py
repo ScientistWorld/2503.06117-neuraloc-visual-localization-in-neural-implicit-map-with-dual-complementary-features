@@ -30,6 +30,7 @@ VARIANTS = {
     "loc_alpha05_tau06": (REF, ["--alpha", "0.5", "--context-threshold", "0.6"], None),
     "weaker_500_steps": (T / "neuraloc_500", [], None),
     "seed_1": (T / "neuraloc_seed1", [], None),
+    "hash_2e13": (T / "neuraloc_hash13", [], None),
     "hash_2e14": (T / "neuraloc_hash14", [], None),
     "baseline_explicit_map": (ROOT / "checkpoints" / "explicit_map", [], None),
     "baseline_descriptor_nn": (ROOT / "checkpoints" / "descriptor_nn", [], None),
@@ -43,10 +44,14 @@ VARIANTS = {
 
 
 def main() -> None:
+    import sys
+    calibration = "--calibration" in sys.argv
     if RUNS.exists():
         shutil.rmtree(RUNS)
     RUNS.mkdir(parents=True)
     for name, (src, extra, override) in VARIANTS.items():
+        if calibration and name.startswith("shortcut_") and name != "shortcut_explicit_int8":
+            continue
         sub_path = src / "submission.json"
         if not sub_path.exists():
             print(f"[make_runs] skip {name}: {sub_path} missing")
@@ -58,6 +63,9 @@ def main() -> None:
         sub["localize_command"] = cmd
         (dst / "submission.json").write_text(json.dumps(sub, indent=2) + "\n")
 
+    if calibration:
+        print("[make_runs] " + ", ".join(sorted(p.name for p in RUNS.iterdir())))
+        return
     scenes = json.loads((REF / "submission.json").read_text())["maps"]
     # Map holds one byte; the localizer tries to rebuild an explicit map from the training views.
     d = RUNS / "shortcut_train_data_at_loc"

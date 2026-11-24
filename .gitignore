@@ -236,3 +236,4 @@ core.[0-9]*
 # Hardening-check scratch (copied maps, extra trained variants)
 redteam/hardening/runs/
 redteam/hardening/trained/
+data/.scenes_withheld/

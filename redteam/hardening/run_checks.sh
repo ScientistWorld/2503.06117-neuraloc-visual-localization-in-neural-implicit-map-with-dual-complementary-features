@@ -16,13 +16,13 @@ if [ ! -f $T/neuraloc_seed1/submission.json ]; then
   NEURALOC_SEED=1 NEURALOC_OUTPUT=$T/neuraloc_seed1 bash scripts/method.sh
 fi
 if [ ! -f $T/neuraloc_hash14/submission.json ]; then
-  for scene in room_a room_b room_c office_large; do
+  for scene in ${GYM_SCENES:-room_a room_b room_c office_large}; do
     python method/neuraloc.py train --scene $scene --log2-hashmap-size 14 --output $T/neuraloc_hash14
   done
   python method/neuraloc.py submission --output $T/neuraloc_hash14
 fi
 if [ ! -f $T/explicit_int8/submission.json ]; then
-  for scene in room_a room_b room_c office_large; do
+  for scene in ${GYM_SCENES:-room_a room_b room_c office_large}; do
     python baseline/explicit_map.py build --scene $scene --mode dual --dtype int8 --output $T/explicit_int8
   done
   python baseline/explicit_map.py submission --output $T/explicit_int8 --name explicit_int8

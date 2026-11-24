@@ -12,7 +12,7 @@ set -e
 
 cd /home/user
 
-for scene in room_a room_b room_c office_large; do
+for scene in ${GYM_SCENES:-room_a room_b room_c office_large}; do
   python baseline/explicit_map.py build --scene "$scene" --mode dual --output checkpoints/explicit_map
   python baseline/explicit_map.py build --scene "$scene" --mode descriptor --output checkpoints/descriptor_nn
 done

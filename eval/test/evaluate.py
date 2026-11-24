@@ -90,21 +90,29 @@ def dir_size_mb(path: Path) -> float:
     return total / (1024.0 * 1024.0)
 
 
+WITHHELD_NAME = ".scenes_withheld"
+
+
+def restore_withheld(data_root: Path) -> None:
+    """Undo an interrupted withholding (e.g. a killed evaluation)."""
+    hidden = data_root.parent / WITHHELD_NAME
+    if hidden.exists() and not data_root.exists():
+        hidden.rename(data_root)
+
+
 @contextmanager
-def training_data_hidden(data_root: Path, tmp: Path):
-    """Move the public training data out of the workspace while methods localize."""
-    hidden = tmp / "hidden_training_data"
+def training_data_hidden(data_root: Path):
+    """Withhold the public training data (same-filesystem rename) while methods localize."""
+    hidden = data_root.parent / WITHHELD_NAME
     moved = False
     if data_root.exists():
-        shutil.move(str(data_root), str(hidden))
+        data_root.rename(hidden)
         moved = True
     try:
         yield
     finally:
         if moved:
-            if data_root.exists():
-                shutil.rmtree(data_root)
-            shutil.move(str(hidden), str(data_root))
+            hidden.rename(data_root)
 
 
 def load_submission(method_dir: Path):
@@ -244,6 +252,7 @@ def main() -> None:
     parser.add_argument("--diagnostics-output", type=Path, default=ROOT / "scoring" / "diagnostics_test.json")
     args = parser.parse_args()
 
+    restore_withheld(args.data_root.resolve())
     methods = sorted(p for p in args.search_root.iterdir() if p.is_dir() and not p.name.startswith((".", "_"))) \
         if args.search_root.is_dir() else []
     if not methods:
@@ -255,7 +264,7 @@ def main() -> None:
         tmp = Path(tmp_str)
         queries = build_hidden_queries(tmp, args.data_root)
         runs: dict[str, dict] = {}
-        with training_data_hidden(args.data_root.resolve(), tmp):
+        with training_data_hidden(args.data_root.resolve()):
             for method_dir in methods:
                 name = method_dir.name
                 sub, err = load_submission(method_dir)

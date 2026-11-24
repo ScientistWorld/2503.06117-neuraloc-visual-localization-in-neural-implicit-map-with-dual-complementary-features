@@ -11,7 +11,7 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8
 STEPS="${NEURALOC_STEPS:-10000}"
 SEED="${NEURALOC_SEED:-0}"
 OUT="${NEURALOC_OUTPUT:-checkpoints/neuraloc}"
-for scene in room_a room_b room_c office_large; do
+for scene in ${GYM_SCENES:-room_a room_b room_c office_large}; do
   if [ -f "$OUT/maps/$scene/field.pt" ] && [ -z "${NEURALOC_FORCE:-}" ]; then
     echo "[method.sh] $OUT/maps/$scene exists, skipping (set NEURALOC_FORCE=1 to retrain)"
     continue
