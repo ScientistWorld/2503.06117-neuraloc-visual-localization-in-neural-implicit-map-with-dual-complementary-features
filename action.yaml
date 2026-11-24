@@ -1,4 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 action: done
 milestone: core_claim
-notes: "Gym rebuilt and hardened: private scene builder + in-memory hidden queries, method-run hidden test with measured map storage and worst-value failures, paper settings restored; LM refinement ranks above reference beyond seed noise, ablations/explicit map/all shortcuts rank below. See HARDENING.md."
+notes: "Gym rebuilt and hardened (private scene builder, in-memory hidden queries, method-run hidden test with measured map storage, worst-value failures, paper settings restored; pooled room medians). validate.py passes in default and --post-design modes. See HARDENING.md."
