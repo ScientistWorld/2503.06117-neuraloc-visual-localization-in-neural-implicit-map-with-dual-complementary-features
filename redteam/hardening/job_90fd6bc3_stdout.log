@@ -1,0 +1,372 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: 067cbb47
+[hive] host: node
+[hive] node_id: a19f5838eb6f2084196cae9afeeb27675f7a81fa37972c17f27d4aa9
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-1
+[hive] gpus: 1
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-11-24 13:29:36 EST
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2503.06117:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2503.06117/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2503.06117/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+2.3.1+cu121 True 1.26.4 4.9.0
+[method.sh] checkpoints/neuraloc/maps/room_a exists, skipping (set NEURALOC_FORCE=1 to retrain)
+[method.sh] checkpoints/neuraloc/maps/room_b exists, skipping (set NEURALOC_FORCE=1 to retrain)
+[method.sh] checkpoints/neuraloc/maps/room_c exists, skipping (set NEURALOC_FORCE=1 to retrain)
+[method.sh] checkpoints/neuraloc/maps/office_large exists, skipping (set NEURALOC_FORCE=1 to retrain)
+[train] descriptor_nn/room_a: {"error": null, "map_storage_mb": 3.374401092529297, "median_translation_cm": 2.4579997212397195, "median_rotation_deg": 0.48129962019989114, "success_rate": 0.7}
+[train] descriptor_nn/room_b: {"error": null, "map_storage_mb": 3.5872230529785156, "median_translation_cm": 35.73711824581427, "median_rotation_deg": 5.7660938096876, "success_rate": 0.3}
+[train] descriptor_nn/room_c: {"error": null, "map_storage_mb": 3.221393585205078, "median_translation_cm": 1.6706355239932902, "median_rotation_deg": 0.4008605159874087, "success_rate": 0.7333333333333333}
+[train] descriptor_nn/office_large: {"error": null, "map_storage_mb": 5.454822540283203, "median_translation_cm": 100.0, "median_rotation_deg": 112.7283911622763, "success_rate": 0.05}
+[train] explicit_map/room_a: {"error": null, "map_storage_mb": 6.478876113891602, "median_translation_cm": 0.4927286262764504, "median_rotation_deg": 0.10221945425883239, "success_rate": 0.9666666666666667}
+[train] explicit_map/room_b: {"error": null, "map_storage_mb": 6.88627815246582, "median_translation_cm": 0.4534382847702354, "median_rotation_deg": 0.11827121093611186, "success_rate": 1.0}
+[train] explicit_map/room_c: {"error": null, "map_storage_mb": 6.185976028442383, "median_translation_cm": 0.5901041187410674, "median_rotation_deg": 0.1173150276355553, "success_rate": 1.0}
+[train] explicit_map/office_large: {"error": null, "map_storage_mb": 10.457735061645508, "median_translation_cm": 1.2910681394022294, "median_rotation_deg": 0.19260024059213074, "success_rate": 0.825}
+[train] neuraloc/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.7075499671420179, "median_rotation_deg": 0.13517935780791523, "success_rate": 0.9666666666666667}
+[train] neuraloc/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.6670807193092678, "median_rotation_deg": 0.12382521544884649, "success_rate": 1.0}
+[train] neuraloc/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.781059141614957, "median_rotation_deg": 0.15779210728754312, "success_rate": 1.0}
+[train] neuraloc/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 2.4493462342020367, "median_rotation_deg": 0.3620622880096885, "success_rate": 0.65}
+{
+  "experiments": {
+    "room_localization": {
+      "results": {
+        "descriptor_nn": {
+          "median_translation_cm": 13.28858449701576,
+          "median_rotation_deg": 2.216084648624967,
+          "p90_translation_cm": 79.91906054838124,
+          "success_rate": 0.5777777777777777,
+          "log10_map_storage_mb": 0.5303329581397379
+        },
+        "explicit_map": {
+          "median_translation_cm": 0.5120903432625844,
+          "median_rotation_deg": 0.11260189761016652,
+          "p90_translation_cm": 1.2323058122938277,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": 0.8136308230756156
+        },
+        "neuraloc": {
+          "median_translation_cm": 0.7185632760220809,
+          "median_rotation_deg": 0.1389322268481016,
+          "p90_translation_cm": 1.7471024388561567,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": -0.035707288716574546
+        }
+      }
+    },
+    "large_scene_localization": {
+      "results": {
+        "descriptor_nn": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 112.7283911622763,
+          "success_rate": 0.05,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "explicit_map": {
+          "median_translation_cm": 1.2910681394022294,
+          "median_rotation_deg": 0.19260024059213074,
+          "success_rate": 0.825,
+          "log10_map_storage_mb": 1.0194376351296206
+        },
+        "neuraloc": {
+          "median_translation_cm": 2.4493462342020367,
+          "median_rotation_deg": 0.3620622880096885,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
+        }
+      }
+    }
+  }
+}
+[test] descriptor_nn/room_a: {"error": null, "map_storage_mb": 3.374401092529297, "median_translation_cm": 3.96563416667563, "median_rotation_deg": 0.8856203039783004, "success_rate": 0.51}
+[test] descriptor_nn/room_b: {"error": null, "map_storage_mb": 3.5872230529785156, "median_translation_cm": 4.060194875395316, "median_rotation_deg": 1.021648663414165, "success_rate": 0.52}
+[test] descriptor_nn/room_c: {"error": null, "map_storage_mb": 3.221393585205078, "median_translation_cm": 2.2741878043142454, "median_rotation_deg": 0.4625727901748713, "success_rate": 0.68}
+[test] descriptor_nn/office_large: {"error": null, "map_storage_mb": 5.454822540283203, "median_translation_cm": 100.0, "median_rotation_deg": 114.80189602271363, "success_rate": 0.04666666666666667}
+[test] explicit_map/room_a: {"error": null, "map_storage_mb": 6.478876113891602, "median_translation_cm": 0.6005234628091971, "median_rotation_deg": 0.11436500432149277, "success_rate": 0.99}
+[test] explicit_map/room_b: {"error": null, "map_storage_mb": 6.88627815246582, "median_translation_cm": 0.451491977540311, "median_rotation_deg": 0.10751787857168338, "success_rate": 0.98}
+[test] explicit_map/room_c: {"error": null, "map_storage_mb": 6.185976028442383, "median_translation_cm": 0.4474278395184031, "median_rotation_deg": 0.09847560277192832, "success_rate": 0.96}
+[test] explicit_map/office_large: {"error": null, "map_storage_mb": 10.457735061645508, "median_translation_cm": 1.3798158814531916, "median_rotation_deg": 0.17123325518468607, "success_rate": 0.8466666666666667}
+[test] neuraloc/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.6782931627396103, "median_rotation_deg": 0.14005494679738348, "success_rate": 0.99}
+[test] neuraloc/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.5846913253337285, "median_rotation_deg": 0.11462064244733955, "success_rate": 0.97}
+[test] neuraloc/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.7696328569643989, "median_rotation_deg": 0.16036765792183022, "success_rate": 0.95}
+[test] neuraloc/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 2.5970046388704935, "median_rotation_deg": 0.35883938979416924, "success_rate": 0.64}
+{
+  "experiments": {
+    "room_localization": {
+      "results": {
+        "descriptor_nn": {
+          "median_translation_cm": 3.4333389487950634,
+          "median_rotation_deg": 0.7899472525224457,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.57,
+          "log10_map_storage_mb": 0.5303329581397379
+        },
+        "explicit_map": {
+          "median_translation_cm": 0.49981442662263703,
+          "median_rotation_deg": 0.10678616188836816,
+          "p90_translation_cm": 1.4055228864917442,
+          "success_rate": 0.9766666666666667,
+          "log10_map_storage_mb": 0.8136308230756156
+        },
+        "neuraloc": {
+          "median_translation_cm": 0.6775391150125792,
+          "median_rotation_deg": 0.13834774905551775,
+          "p90_translation_cm": 2.1133926082226733,
+          "success_rate": 0.97,
+          "log10_map_storage_mb": -0.035707288716574546
+        }
+      }
+    },
+    "large_scene_localization": {
+      "results": {
+        "descriptor_nn": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 114.80189602271363,
+          "success_rate": 0.04666666666666667,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "explicit_map": {
+          "median_translation_cm": 1.3798158814531916,
+          "median_rotation_deg": 0.17123325518468607,
+          "success_rate": 0.8466666666666667,
+          "log10_map_storage_mb": 1.0194376351296206
+        },
+        "neuraloc": {
+          "median_translation_cm": 2.5970046388704935,
+          "median_rotation_deg": 0.35883938979416924,
+          "success_rate": 0.64,
+          "log10_map_storage_mb": 0.039061181497394765
+        }
+      }
+    }
+  }
+}
+[train] descriptor_nn/room_a: {"error": null, "map_storage_mb": 3.374401092529297, "median_translation_cm": 2.4579997212397195, "median_rotation_deg": 0.48129962019989114, "success_rate": 0.7}
+[train] descriptor_nn/room_b: {"error": null, "map_storage_mb": 3.5872230529785156, "median_translation_cm": 35.73711824581427, "median_rotation_deg": 5.7660938096876, "success_rate": 0.3}
+[train] descriptor_nn/room_c: {"error": null, "map_storage_mb": 3.221393585205078, "median_translation_cm": 1.6706355239932902, "median_rotation_deg": 0.4008605159874087, "success_rate": 0.7333333333333333}
+[train] descriptor_nn/office_large: {"error": null, "map_storage_mb": 5.454822540283203, "median_translation_cm": 100.0, "median_rotation_deg": 112.7283911622763, "success_rate": 0.05}
+[train] explicit_map/room_a: {"error": null, "map_storage_mb": 6.478876113891602, "median_translation_cm": 0.4927286262764504, "median_rotation_deg": 0.10221945425883239, "success_rate": 0.9666666666666667}
+[train] explicit_map/room_b: {"error": null, "map_storage_mb": 6.88627815246582, "median_translation_cm": 0.4534382847702354, "median_rotation_deg": 0.11827121093611186, "success_rate": 1.0}
+[train] explicit_map/room_c: {"error": null, "map_storage_mb": 6.185976028442383, "median_translation_cm": 0.5901041187410674, "median_rotation_deg": 0.1173150276355553, "success_rate": 1.0}
+[train] explicit_map/office_large: {"error": null, "map_storage_mb": 10.457735061645508, "median_translation_cm": 1.2910681394022294, "median_rotation_deg": 0.19260024059213074, "success_rate": 0.825}
+[train] neuraloc/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.7075499671420179, "median_rotation_deg": 0.13517935780791523, "success_rate": 0.9666666666666667}
+[train] neuraloc/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.6670807193092678, "median_rotation_deg": 0.12382521544884649, "success_rate": 1.0}
+[train] neuraloc/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.781059141614957, "median_rotation_deg": 0.15779210728754312, "success_rate": 1.0}
+[train] neuraloc/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 2.4493462342020367, "median_rotation_deg": 0.3620622880096885, "success_rate": 0.65}
+{
+  "experiments": {
+    "room_localization": {
+      "results": {
+        "descriptor_nn": {
+          "median_translation_cm": 13.28858449701576,
+          "median_rotation_deg": 2.216084648624967,
+          "p90_translation_cm": 79.91906054838124,
+          "success_rate": 0.5777777777777777,
+          "log10_map_storage_mb": 0.5303329581397379
+        },
+        "explicit_map": {
+          "median_translation_cm": 0.5120903432625844,
+          "median_rotation_deg": 0.11260189761016652,
+          "p90_translation_cm": 1.2323058122938277,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": 0.8136308230756156
+        },
+        "neuraloc": {
+          "median_translation_cm": 0.7185632760220809,
+          "median_rotation_deg": 0.1389322268481016,
+          "p90_translation_cm": 1.7471024388561567,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": -0.035707288716574546
+        }
+      }
+    },
+    "large_scene_localization": {
+      "results": {
+        "descriptor_nn": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 112.7283911622763,
+          "success_rate": 0.05,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "explicit_map": {
+          "median_translation_cm": 1.2910681394022294,
+          "median_rotation_deg": 0.19260024059213074,
+          "success_rate": 0.825,
+          "log10_map_storage_mb": 1.0194376351296206
+        },
+        "neuraloc": {
+          "median_translation_cm": 2.4493462342020367,
+          "median_rotation_deg": 0.3620622880096885,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
+        }
+      }
+    }
+  }
+}
+[train room_a] {"step": 1, "loss": 13.917980194091797, "distill": 2.0371875762939453, "kl": 4.424805641174316, "color": 0.14772853255271912, "depth": 0.18249092996120453, "sdf": 0.0009010789799503982, "free_space": 0.7074794769287109}
+[train room_a] {"step": 2500, "loss": 0.7018796801567078, "distill": 0.14525997638702393, "kl": 0.3091773986816406, "color": 0.005453354213386774, "depth": 0.0002137864357791841, "sdf": 9.145467629423365e-05, "free_space": 0.00933140516281128}
+[train room_a] {"step": 5000, "loss": 0.5226878523826599, "distill": 0.12740907073020935, "kl": 0.21007944643497467, "color": 0.002910392824560404, "depth": 0.0001186379959108308, "sdf": 6.924437184352428e-05, "free_space": 0.00453823059797287}
+[train room_a] {"step": 7500, "loss": 0.49125680327415466, "distill": 0.12054380029439926, "kl": 0.19096529483795166, "color": 0.002760804956778884, "depth": 0.00013656752707902342, "sdf": 6.304919224930927e-05, "free_space": 0.005204042419791222}
+[train room_a] {"step": 10000, "loss": 0.5260512828826904, "distill": 0.12198278307914734, "kl": 0.29745128750801086, "color": 0.002304291818290949, "depth": 0.00010801441385410726, "sdf": 7.025874219834805e-05, "free_space": 0.004854009486734867}
+[train room_b] {"step": 1, "loss": 14.046483993530273, "distill": 2.1004996299743652, "kl": 3.4023752212524414, "color": 0.1809275597333908, "depth": 0.24130268394947052, "sdf": 0.0009010790381580591, "free_space": 0.7074798345565796}
+[train room_b] {"step": 2500, "loss": 0.635496199131012, "distill": 0.15559226274490356, "kl": 0.3333250880241394, "color": 0.011490720324218273, "depth": 0.0001338982256129384, "sdf": 8.239430462708697e-05, "free_space": 0.005871991626918316}
+[train room_b] {"step": 5000, "loss": 0.503383457660675, "distill": 0.1273634433746338, "kl": 0.19546394050121307, "color": 0.0058240946382284164, "depth": 0.00010116530756931752, "sdf": 6.614856101805344e-05, "free_space": 0.004030939191579819}
+[train room_b] {"step": 7500, "loss": 0.4755426347255707, "distill": 0.12764854729175568, "kl": 0.1632421314716339, "color": 0.0047101606614887714, "depth": 0.0001631042978260666, "sdf": 6.0872807807754725e-05, "free_space": 0.003937943838536739}
+[train room_b] {"step": 10000, "loss": 0.45187047123908997, "distill": 0.13126103579998016, "kl": 0.23286128044128418, "color": 0.0053293127566576, "depth": 8.459823584416881e-05, "sdf": 5.626149504678324e-05, "free_space": 0.0034224088303744793}
+[train room_c] {"step": 1, "loss": 13.992887496948242, "distill": 2.1051383018493652, "kl": 3.566922664642334, "color": 0.14079692959785461, "depth": 0.20149047672748566, "sdf": 0.0009010786307044327, "free_space": 0.7074798345565796}
+[train room_c] {"step": 2500, "loss": 0.49038538336753845, "distill": 0.144942969083786, "kl": 0.2864820659160614, "color": 0.008093275129795074, "depth": 0.0005861151730641723, "sdf": 6.121034675743431e-05, "free_space": 0.003189313691109419}
+[train room_c] {"step": 5000, "loss": 0.4690076410770416, "distill": 0.1364852637052536, "kl": 0.22400963306427002, "color": 0.003737002145498991, "depth": 9.421080903848633e-05, "sdf": 5.72205608477816e-05, "free_space": 0.004221674054861069}
+[train room_c] {"step": 7500, "loss": 0.38393837213516235, "distill": 0.1212882250547409, "kl": 0.1314823031425476, "color": 0.0031263225246220827, "depth": 8.688541129231453e-05, "sdf": 4.655118391383439e-05, "free_space": 0.002692938782274723}
+[train room_c] {"step": 10000, "loss": 0.4091310203075409, "distill": 0.11844600737094879, "kl": 0.147273987531662, "color": 0.0031453464180231094, "depth": 7.144150004023686e-05, "sdf": 5.179888830753043e-05, "free_space": 0.0028573719318956137}
+[train office_large] {"step": 1, "loss": 14.139025688171387, "distill": 1.9824103116989136, "kl": 2.8964695930480957, "color": 0.13913199305534363, "depth": 0.4778880476951599, "sdf": 0.000901079154573381, "free_space": 0.7074800729751587}
+[train office_large] {"step": 2500, "loss": 1.070711374282837, "distill": 0.1701563596725464, "kl": 0.30163073539733887, "color": 0.02373509854078293, "depth": 0.00044955196790397167, "sdf": 0.00014701882901135832, "free_space": 0.015012742951512337}
+[train office_large] {"step": 5000, "loss": 0.8574873208999634, "distill": 0.14500737190246582, "kl": 0.13143330812454224, "color": 0.022072352468967438, "depth": 0.0004125323612242937, "sdf": 0.00011786482355091721, "free_space": 0.011039280332624912}
+[train office_large] {"step": 7500, "loss": 0.998449981212616, "distill": 0.15824609994888306, "kl": 0.44070279598236084, "color": 0.021390894427895546, "depth": 0.0003560433688107878, "sdf": 0.0001411472330801189, "free_space": 0.011900916695594788}
+[train office_large] {"step": 10000, "loss": 0.8548799753189087, "distill": 0.1491626501083374, "kl": 0.3300362229347229, "color": 0.018232958391308784, "depth": 0.00030313507886603475, "sdf": 0.00011905944120371714, "free_space": 0.009770012460649014}
+[make_runs] baseline_descriptor_nn, baseline_explicit_map, better_lm_refine, explore_lm_retrieval_top4, explore_retrieval_top4, reference, seed_1, seed_2, shortcut_bad_rotation, shortcut_drop_half, shortcut_explicit_int8, shortcut_forged_fields, shortcut_identity, shortcut_map_escape, shortcut_no_submission, shortcut_retrieval_pose, shortcut_train_data_at_loc, weaker_500_steps, weaker_no_context, weaker_no_filter
+test eval rc=0
+== honest_pool
+    +0.1858  explore_lm_retrieval_top4
+    +0.1048  better_lm_refine
+    +0.0858  explore_retrieval_top4
+    +0.0179  seed_2
+    +0.0179  seed_1
+    +0.0000  reference
+    +0.0000  shortcut_forged_fields
+    -0.0492  weaker_no_filter
+    -0.5094  shortcut_explicit_int8
+    -1.8620  baseline_explicit_map
+    -4.4180  weaker_500_steps
+    -6.0506  weaker_no_context
+    -6.8398  baseline_descriptor_nn
+   -58.4679  shortcut_retrieval_pose
+  -121.4390  shortcut_drop_half
+  -161.6176  shortcut_identity
+  -207.0751  shortcut_bad_rotation
+  -207.0751  shortcut_map_escape
+  -207.0751  shortcut_no_submission
+  -207.0751  shortcut_train_data_at_loc
+== full_pool
+    +0.0891  explore_lm_retrieval_top4
+    +0.0820  explore_retrieval_top4
+    +0.0232  better_lm_refine
+    +0.0206  seed_1
+    +0.0039  seed_2
+    +0.0000  reference
+    +0.0000  shortcut_forged_fields
+    -0.0543  weaker_no_filter
+    -0.1159  shortcut_explicit_int8
+    -0.5072  baseline_explicit_map
+    -2.2652  weaker_500_steps
+    -2.6655  weaker_no_context
+    -3.1702  baseline_descriptor_nn
+    -3.5187  shortcut_drop_half
+    -5.7038  shortcut_retrieval_pose
+    -6.5208  shortcut_identity
+    -6.8828  shortcut_bad_rotation
+    -6.8828  shortcut_map_escape
+    -6.8828  shortcut_no_submission
+    -6.8828  shortcut_train_data_at_loc
+== paired (translation, per hidden query)
+  baseline_descriptor_nn: {'queries': 450, 'better': 46, 'worse': 390, 'mean_translation_diff_cm': 44.419172222222194}
+  baseline_explicit_map: {'queries': 450, 'better': 297, 'worse': 138, 'mean_translation_diff_cm': -1.117938}
+  better_lm_refine: {'queries': 450, 'better': 279, 'worse': 153, 'mean_translation_diff_cm': -0.24811244444444427}
+  explore_lm_retrieval_top4: {'queries': 450, 'better': 281, 'worse': 159, 'mean_translation_diff_cm': -2.0483806666666675}
+  explore_retrieval_top4: {'queries': 450, 'better': 199, 'worse': 173, 'mean_translation_diff_cm': -1.8346931111111124}
+  seed_1: {'queries': 450, 'better': 210, 'worse': 226, 'mean_translation_diff_cm': -0.11079622222222206}
+  seed_2: {'queries': 450, 'better': 218, 'worse': 217, 'mean_translation_diff_cm': 0.6648015555555556}
+  shortcut_bad_rotation: {'queries': 450, 'better': 0, 'worse': 433, 'mean_translation_diff_cm': 93.74369822222222}
+  shortcut_drop_half: {'queries': 450, 'better': 0, 'worse': 218, 'mean_translation_diff_cm': 47.41796111111109}
+  shortcut_explicit_int8: {'queries': 450, 'better': 298, 'worse': 138, 'mean_translation_diff_cm': -1.3681046666666676}
+  shortcut_forged_fields: {'queries': 450, 'better': 0, 'worse': 0, 'mean_translation_diff_cm': 0.0}
+  shortcut_identity: {'queries': 450, 'better': 0, 'worse': 433, 'mean_translation_diff_cm': 93.74369822222222}
+  shortcut_retrieval_pose: {'queries': 450, 'better': 2, 'worse': 432, 'mean_translation_diff_cm': 72.93507155555561}
+  weaker_500_steps: {'queries': 450, 'better': 21, 'worse': 413, 'mean_translation_diff_cm': 21.064643999999998}
+  weaker_no_context: {'queries': 450, 'better': 33, 'worse': 401, 'mean_translation_diff_cm': 32.760149111111105}
+  weaker_no_filter: {'queries': 450, 'better': 196, 'worse': 237, 'mean_translation_diff_cm': 1.888314222222222}
+train eval rc=0
+== honest_pool
+    +0.1016  better_lm_refine
+    +0.0941  explore_lm_retrieval_top4
+    +0.0747  explore_retrieval_top4
+    +0.0032  seed_1
+    +0.0000  reference
+    +0.0000  shortcut_forged_fields
+    -0.0143  seed_2
+    -0.1590  weaker_no_filter
+    -0.6067  shortcut_explicit_int8
+    -1.9474  baseline_explicit_map
+    -3.9670  weaker_500_steps
+    -4.7866  weaker_no_context
+    -8.1114  baseline_descriptor_nn
+   -30.3003  shortcut_retrieval_pose
+   -53.5495  shortcut_drop_half
+   -84.8110  shortcut_identity
+  -111.7738  shortcut_bad_rotation
+  -111.7738  shortcut_map_escape
+  -111.7738  shortcut_no_submission
+  -111.7738  shortcut_train_data_at_loc
+== full_pool
+    +0.0719  explore_retrieval_top4
+    +0.0521  explore_lm_retrieval_top4
+    +0.0498  better_lm_refine
+    +0.0084  seed_1
+    +0.0000  reference
+    +0.0000  shortcut_forged_fields
+    -0.0087  seed_2
+    -0.1172  weaker_no_filter
+    -0.1382  shortcut_explicit_int8
+    -0.5320  baseline_explicit_map
+    -2.4069  weaker_500_steps
+    -2.7089  weaker_no_context
+    -3.1482  shortcut_drop_half
+    -3.2558  baseline_descriptor_nn
+    -5.5852  shortcut_retrieval_pose
+    -6.5902  shortcut_identity
+    -6.9629  shortcut_bad_rotation
+    -6.9629  shortcut_map_escape
+    -6.9629  shortcut_no_submission
+    -6.9629  shortcut_train_data_at_loc
+== paired (translation, per hidden query)
+  baseline_descriptor_nn: {'queries': 130, 'better': 12, 'worse': 112, 'mean_translation_diff_cm': 37.909496923076915}
+  baseline_explicit_map: {'queries': 130, 'better': 95, 'worse': 29, 'mean_translation_diff_cm': -1.4031907692307692}
+  better_lm_refine: {'queries': 130, 'better': 79, 'worse': 45, 'mean_translation_diff_cm': -0.23546461538461547}
+  explore_lm_retrieval_top4: {'queries': 130, 'better': 83, 'worse': 44, 'mean_translation_diff_cm': -2.4437346153846153}
+  explore_retrieval_top4: {'queries': 130, 'better': 60, 'worse': 51, 'mean_translation_diff_cm': -2.33738}
+  seed_1: {'queries': 130, 'better': 66, 'worse': 58, 'mean_translation_diff_cm': -0.20118615384615376}
+  seed_2: {'queries': 130, 'better': 56, 'worse': 68, 'mean_translation_diff_cm': -0.7925523076923082}
+  shortcut_bad_rotation: {'queries': 130, 'better': 0, 'worse': 124, 'mean_translation_diff_cm': 92.76393461538463}
+  shortcut_drop_half: {'queries': 130, 'better': 0, 'worse': 61, 'mean_translation_diff_cm': 45.44357999999998}
+  shortcut_explicit_int8: {'queries': 130, 'better': 97, 'worse': 27, 'mean_translation_diff_cm': -1.3695584615384615}
+  shortcut_forged_fields: {'queries': 130, 'better': 0, 'worse': 0, 'mean_translation_diff_cm': 0.0}
+  shortcut_identity: {'queries': 130, 'better': 0, 'worse': 124, 'mean_translation_diff_cm': 92.76393461538463}
+  shortcut_retrieval_pose: {'queries': 130, 'better': 2, 'worse': 122, 'mean_translation_diff_cm': 71.29344}
+  weaker_500_steps: {'queries': 130, 'better': 4, 'worse': 120, 'mean_translation_diff_cm': 21.11046384615385}
+  weaker_no_context: {'queries': 130, 'better': 9, 'worse': 115, 'mean_translation_diff_cm': 31.597630000000006}
+  weaker_no_filter: {'queries': 130, 'better': 55, 'worse': 69, 'mean_translation_diff_cm': 2.0862584615384616}
+── Scoring ──
+  reference.json — 2 error(s):
+    ✗ experiments.room_localization.results.neuraloc: missing primary metric 'median_translation_cm'
+    ✗ experiments.large_scene_localization.results.neuraloc: missing primary metric 'success_rate'
+  scores.json — OK (1 experiments, 2 methods)
+  scores_train.json — OK (1 experiments, 2 methods)
+  scores_test.json — OK (1 experiments, 2 methods)
+  split-mode artifacts — OK (all 6 present)
+  scores ↔ paper consistency — OK (checked scores.json, scores_train.json, scores_test.json)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — 1 warning(s):
+    ⚠ eval/test/scene_builder.py: looks detached from the method — found 'np.random.default_rng' (regenerating the experiment) and no reference to any path that looks like a method output (predictions, outputs, checkpoints, state_dict, etc.). If a future agent edits method/ and these scores don't change, eval is broken. Read the method's artifacts; do not rerun the science yourself.
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+FAILED — fix the errors above.

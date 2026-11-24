@@ -1,18 +1,25 @@
 # Evaluation Targets
 
-## Primary: synthetic_room0_dual_feature_localization
-Tests whether the system can estimate 6-DoF camera pose from 2D observations against a prebuilt RGB-D scene map.
-- **Metric**: `median_translation_cm` (lower is better)
-- **Secondary metric**: `median_rotation_deg` (lower is better)
-- **Reliability metric**: `success_rate` (higher is better)
-- **How to run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`.
+All targets are read from `scoring/scores_test.json` (hidden queries); `scores_train.json` gives the same metrics on the public validation queries. Reference = NeuraLoc as reproduced here (`checkpoints/neuraloc`).
 
-## Constraint: synthetic_room0_map_efficiency
-Tests whether the localization system keeps the scene representation compact while using a bounded training-iteration budget.
-- **Metric**: `model_storage_mb` (lower is better)
-- **Secondary metric**: `train_iterations` (lower is better)
-- **Constraint metric**: `explicit_map_storage_mb` (lower is better)
-- **How to run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`.
+## Primary: room_localization
+6-DoF localization of hidden query views in three rooms.
+- **Metric**: `median_translation_cm` (lower is better). Reference 0.678; explicit per-point feature map 0.500; descriptor-only matching 3.43.
+- **Secondary**: `median_rotation_deg` (lower), `p90_translation_cm` (lower), `success_rate` (higher; within 5 cm and 5 degrees). Reference 0.138 / 2.11 / 0.970.
+- **Constraint**: `log10_map_storage_mb` (lower). Reference -0.036 (0.92 MB per room); explicit map 0.814 (6.5 MB).
+
+## Headroom target: large_scene_localization
+Large repetitive office, the paper's stated limitation.
+- **Metric**: `success_rate` (higher is better). Reference 0.640; explicit map 0.847; descriptor-only 0.047.
+- **Secondary**: `median_translation_cm` (reference 2.60), `median_rotation_deg` (reference 0.359).
+- **Constraint**: `log10_map_storage_mb` (reference 0.039 = 1.09 MB; explicit map 1.019 = 10.5 MB).
+
+## Component targets (paper ablations, measured in `HARDENING.md`)
+- Removing the contextual features from matching collapses localization (rooms 50% success, office 9%).
+- Removing the contextual-similarity filter lowers office success (64% -> 56%).
+
+## How to run
+`bash scripts/reproduce.sh` (baselines, NeuraLoc training, train/test scoring), or for an existing method directory `bash scripts/evaluate_test.sh`.
 
 ## Paper Reference Context
-`reference.json` also includes the paper's Replica Room0, 12-Scenes Office2/5b, and Office2/manolis efficiency table entries. Those are not directly scored by this scaled gym unless a future agent adds the real datasets and matching artifacts.
+The paper's Replica / 12-Scenes / Office2-manolis values are kept under `_paper_reported` in `reference.json` and are not scored.

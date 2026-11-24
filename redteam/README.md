@@ -1,3 +1,7 @@
+> **Note (iteration 11):** this audit harness targets the previous gym layout (public scene generator,
+> `predictions.json` artifacts) and no longer runs against the rebuilt benchmark. It is kept as the evidence
+> behind `REDTEAM.md`. The checks of the hardened gym live in `redteam/hardening/` (see `HARDENING.md`).
+
 This directory contains the scoring audit. Each named trial has a `run.sh` that
 installs its method outputs, runs the public train entry point, then invokes
 `bash scripts/evaluate_test.sh` **without arguments**, in a separate process.

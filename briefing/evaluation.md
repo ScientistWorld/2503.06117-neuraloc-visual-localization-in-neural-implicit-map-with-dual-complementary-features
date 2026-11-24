@@ -1,32 +1,54 @@
 # Evaluation
 
-## Metrics
+## Interface
 
-Localization accuracy is measured with median translation and rotation error over query images:
+Every sub-directory of `checkpoints/` is one method, keyed by its directory name. It must contain
 
-- **Translation error:** Euclidean distance between estimated and ground-truth camera translation, reported in centimeters. Lower is better.
-- **Rotation error:** Angular difference between estimated and ground-truth camera rotation, reported in degrees. Lower is better.
+```json
+submission.json = {
+  "localize_command": ["python", "my_method/localize.py"],
+  "maps": {"room_a": "maps/room_a", "room_b": "maps/room_b", "room_c": "maps/room_c", "office_large": "maps/office_large"}
+}
+```
 
-Efficiency is measured per scene:
+For every scene the evaluator copies the declared map directory (it must lie inside the method directory) to a temporary location, measures its size, and runs
 
-- **Training budget:** number of per-scene optimization steps or equivalent machine-independent work units. Lower is better when accuracy is maintained.
-- **Model storage:** disk size of the scene model needed for localization. Lower is better.
+```
+<localize_command> --map <copy of map dir> --queries <queries.npz> --output <poses.json>
+```
 
-## Baselines and Targets
+from the workspace root. `queries.npz` has the format of `data/scenes/<scene>/val_queries.npz` without ground truth. The localizer must write `{"poses": {"<query name>": [[4x4 world-to-camera matrix]], ...}}`. Nothing else in the output is read. While localizers run, the public training data (`data/scenes`) is withheld, so a map directory must contain everything the localizer needs.
 
-Reference localization targets should include at least:
+- `bash scripts/evaluate_train.sh` - public validation queries -> `scoring/scores_train.json`
+- `bash scripts/evaluate_test.sh` - hidden queries (100 per room, 150 in the office) generated at test time -> `scoring/scores_test.json`
+- `bash scripts/evaluate.sh` - same as the train slice, written to `scoring/scores.json`
 
-- Replica Room0 median pose error.
-- 12-Scenes Office2/5b median pose error.
-- Office2/manolis storage and reported training context, where available.
+Train and test use the same scoring code and the same query distribution; only the query draws differ.
 
-The paper compares against SCRNet, SCRNet-ID, SRC, NeRF-SCR, and PNeRFLoc for localization accuracy. For the storage/time comparison, the most relevant reported baseline is PNeRFLoc because it is a feature-based NeRF localization method with explicit feature storage.
+## Pose Validation and Errors
 
-## Evaluation Protocol
+- A pose is valid only if it is a finite 4x4 matrix with last row `[0, 0, 0, 1]` and a proper rotation block (`R^T R = I` within 1e-3, `det R > 0`). Missing, malformed or invalid poses count as 100 cm / 180 degrees.
+- Translation error: distance between estimated and true camera centres, in cm, capped at 100 cm.
+- Rotation error: `arccos((trace(R_gt^T R_est) - 1) / 2)` in degrees.
+- Success: within 5 cm and 5 degrees.
 
-Use the standard scene splits reported in the paper:
+## Scored Experiments
 
-- **Replica:** eight scenes from the setup used by NeRF-SCR; the first sequence is training data and the second sequence is testing data.
-- **12-Scenes:** the first sequence is the test set and remaining sequences are training data; training images are sampled every five frames.
+| Experiment | Weight | Scenes | Metrics (coefficient, direction) |
+|---|---:|---|---|
+| `room_localization` | 0.6 | room_a, room_b, room_c | median translation cm (1.0, lower), median rotation deg (0.5, lower), p90 translation cm (0.25, lower), success rate (0.5, higher), log10 map MB (1.0, lower) |
+| `large_scene_localization` | 0.4 | office_large | median translation cm (1.0, lower), median rotation deg (0.5, lower), success rate (0.5, higher), log10 map MB (1.0, lower) |
 
-Evaluation code should be method-agnostic: it should consume predicted camera poses and ground-truth poses, compute the same error metrics, and report medians per scene. Storage measurements should include all scene-specific assets required at inference time, but should not count unrelated package caches, downloaded raw datasets, or temporary logs. Wall-clock speed is not a scored metric because it varies with hardware; use training-step counts or similarly reproducible work units for resource accounting.
+Medians and p90 are computed per scene and averaged over the experiment's scenes; success rate is pooled over queries.
+
+**Map size** is the total size of the files in the declared map directory, as measured by the evaluator, clamped to [1e-3, 1024] MB and averaged in log10 over scenes. A scene whose success rate is below 0.25, or whose run fails, is charged 1024 MB, so a method cannot trade away localization for a small map.
+
+**Failures.** A method directory without a valid `submission.json`, a missing map, a crashing localizer or an unreadable output receives the worst value of every metric for the affected scenes. Timing is recorded in the diagnostics for information only and is never scored.
+
+## Ranking
+
+A method's rank is the sum over experiments and metrics of `weight x |coefficient| x improvement over the reference / spread of that metric across ranked attempts`, with improvements taken in each metric's better direction. Only `scoring/scores_test.json` is ranked.
+
+## Paper Context
+
+The paper reports median translation / rotation error on Replica (8 scenes) and 12-Scenes, and map storage / training time on Office2/manolis. Those values are kept in `scoring/reference.json` under `_paper_reported`. They are on a different scale from this benchmark and are not targets.

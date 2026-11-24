@@ -17,3 +17,19 @@ At localization time, the method extracts query-image keypoints, descriptors, an
 - **Primary claim:** NeuraLoc achieves accurate visual localization on Replica and 12-Scenes, outperforming or matching recent regression-based and NeRF-based localization methods.
 - **Efficiency claim:** It keeps scene model storage much smaller and training faster than the closest point-based NeRF localization baseline.
 - **Component claims:** Separate semantic encoding, contextual-feature filtering, graph matching, and descriptor similarity alignment all improve localization robustness.
+
+## Reproduction in This Gym (`method/neuraloc.py`)
+
+The implementation follows Sections III-A/B and IV-B of the paper on the scaled procedural benchmark:
+
+| Component | Paper | This gym |
+|---|---|---|
+| Training iterations | 10,000 | 10,000 per scene |
+| Hash encodings | separate geometry / semantic, 16 levels x 2 features, finest 2 cm | same; table size 2^12 per level (paper does not state it; chosen on the dev slice among 2^12/2^13/2^14), stored in fp16 |
+| Decoders | geometry + appearance 2-layer MLPs (32), descriptor + context 2-layer MLPs (128) | same (SDF and colour decoders separate) |
+| Rendering | SDF bell weights, Eqs. 2-4 | same; depth-guided samples (11 within +-2 tr) plus 6 free-space samples per ray |
+| Losses | RGB 0.5, depth 1, SDF 5000, free space 10, distillation 1, similarity-distribution KL 0.01 | same; KL on keypoints sampled from one selected database frame per step, temperature 0.1 |
+| Feature targets | SuperPoint (256-d) and SAM ViT-H (256-d) maps | 32-d synthetic descriptor / context observations at keypoints |
+| Localization | retrieved reference frustum, rendered features, Eq. 12 scores, context filter, Hungarian, RANSAC+PnP | same: top-2 retrieval by mean context feature, candidates in the retrieved frusta, features volume-rendered along rays from the reference camera, alpha = 1, context threshold 0.6, Hungarian on the 8 best candidates per keypoint, EPnP-RANSAC (2000 iterations, 3 px) |
+
+The map directory holds the fp16 field (~0.63 MB), the mapped 3D landmark positions and the database poses / global descriptors used for retrieval. `baseline/explicit_map.py` provides the explicit per-point feature map comparator (same localizer, stored features) and a descriptor-only nearest-neighbour baseline.

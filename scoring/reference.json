@@ -170,13 +170,28 @@
       },
       "results": {
         "neuraloc": {
-          "type": "proposed"
+          "type": "proposed",
+          "median_translation_cm": 0.677539,
+          "median_rotation_deg": 0.138348,
+          "p90_translation_cm": 2.113393,
+          "success_rate": 0.97,
+          "log10_map_storage_mb": -0.035707
         },
         "explicit_map": {
-          "type": "baseline"
+          "type": "baseline",
+          "median_translation_cm": 0.499814,
+          "median_rotation_deg": 0.106786,
+          "p90_translation_cm": 1.405523,
+          "success_rate": 0.976667,
+          "log10_map_storage_mb": 0.813631
         },
         "descriptor_nn": {
-          "type": "baseline"
+          "type": "baseline",
+          "median_translation_cm": 3.433339,
+          "median_rotation_deg": 0.789947,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.57,
+          "log10_map_storage_mb": 0.530333
         }
       }
     },
@@ -208,13 +223,25 @@
       },
       "results": {
         "neuraloc": {
-          "type": "proposed"
+          "type": "proposed",
+          "median_translation_cm": 2.597005,
+          "median_rotation_deg": 0.358839,
+          "success_rate": 0.64,
+          "log10_map_storage_mb": 0.039061
         },
         "explicit_map": {
-          "type": "baseline"
+          "type": "baseline",
+          "median_translation_cm": 1.379816,
+          "median_rotation_deg": 0.171233,
+          "success_rate": 0.846667,
+          "log10_map_storage_mb": 1.019438
         },
         "descriptor_nn": {
-          "type": "baseline"
+          "type": "baseline",
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 114.801896,
+          "success_rate": 0.046667,
+          "log10_map_storage_mb": 3.0103
         }
       }
     }

@@ -28,5 +28,10 @@
 - Final verification confirmed `python validate.py --compare` passes, method/problem separation is intact, and the scoring rubric covers both localization accuracy and compact-map constraints.
 - No additional implementation or scoring fixes were needed; the remaining limitation is the documented procedural substitute benchmark.
 
+### [2026-11-24] - core_claim (hardening, iteration 11)
+- Rebuilt the gym: private procedural scene builder in `eval/test/`, public mapping views and validation queries in `data/scenes/`, hidden queries generated in memory at test time; the hidden test runs each method's own localizer from its declared map directory (training data withheld), measures map size, validates poses and scores failures as worst.
+- Restored paper settings (10k iterations, SDF/free-space weights 5000/10, single-frame KL alignment, separate SDF/colour decoders, 2 cm finest level, retrieval frustum + volume-rendered candidate features, camera-centre error).
+- Hidden test: NeuraLoc 0.68 cm / 97% success in rooms and 2.60 cm / 64% in the large office with ~1 MB maps; explicit per-point map 0.50 cm / 85% at 6.5-10.5 MB; descriptor-only matching and the no-context ablation fail. LM refinement ranks above the reference by ~6x the seed spread. Details in `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.
