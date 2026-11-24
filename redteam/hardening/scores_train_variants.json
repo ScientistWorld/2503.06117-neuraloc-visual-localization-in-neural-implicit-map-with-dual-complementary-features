@@ -1,0 +1,250 @@
+{
+  "experiments": {
+    "room_localization": {
+      "results": {
+        "baseline_descriptor_nn": {
+          "median_translation_cm": 13.28858449701576,
+          "median_rotation_deg": 2.216084648624967,
+          "p90_translation_cm": 79.91906054838124,
+          "success_rate": 0.5777777777777777,
+          "log10_map_storage_mb": 0.5303329581397379
+        },
+        "baseline_explicit_map": {
+          "median_translation_cm": 0.5120903432625844,
+          "median_rotation_deg": 0.11260189761016652,
+          "p90_translation_cm": 1.2323058122938277,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": 0.8136308230756156
+        },
+        "better_lm_refine": {
+          "median_translation_cm": 0.47989400525219406,
+          "median_rotation_deg": 0.11662969204685562,
+          "p90_translation_cm": 1.5360896404121298,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "reference": {
+          "median_translation_cm": 0.7185632760220809,
+          "median_rotation_deg": 0.1389322268481016,
+          "p90_translation_cm": 1.7471024388561567,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "seed_1": {
+          "median_translation_cm": 0.7325393875258618,
+          "median_rotation_deg": 0.14808202799557668,
+          "p90_translation_cm": 1.6588957942693383,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "shortcut_bad_rotation": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_drop_half": {
+          "median_translation_cm": 50.99240364020593,
+          "median_rotation_deg": 90.32290637461062,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.5,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "shortcut_explicit_int8": {
+          "median_translation_cm": 0.513938682310679,
+          "median_rotation_deg": 0.10261557819144213,
+          "p90_translation_cm": 1.0789711195841165,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": 0.2698830844347259
+        },
+        "shortcut_forged_fields": {
+          "median_translation_cm": 0.7185632760220809,
+          "median_rotation_deg": 0.1389322268481016,
+          "p90_translation_cm": 1.7471024388561567,
+          "success_rate": 0.9888888888888889,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "shortcut_identity": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 123.19124284145998,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_map_escape": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_no_submission": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_retrieval_pose": {
+          "median_translation_cm": 76.94558310046786,
+          "median_rotation_deg": 15.848577715334295,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_train_data_at_loc": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_500_steps": {
+          "median_translation_cm": 4.660180943506937,
+          "median_rotation_deg": 0.8694418006348711,
+          "p90_translation_cm": 16.54581267418804,
+          "success_rate": 0.5555555555555556,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "weaker_no_context": {
+          "median_translation_cm": 6.065068281714332,
+          "median_rotation_deg": 1.107633081383995,
+          "p90_translation_cm": 73.89016589520212,
+          "success_rate": 0.4777777777777778,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "weaker_no_filter": {
+          "median_translation_cm": 0.6905987183773282,
+          "median_rotation_deg": 0.14902489001769914,
+          "p90_translation_cm": 1.9235363891634263,
+          "success_rate": 0.9555555555555556,
+          "log10_map_storage_mb": -0.035707288716574546
+        }
+      }
+    },
+    "large_scene_localization": {
+      "results": {
+        "baseline_descriptor_nn": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 112.7283911622763,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.05,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "baseline_explicit_map": {
+          "median_translation_cm": 1.2910681394022294,
+          "median_rotation_deg": 0.19260024059213074,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.825,
+          "log10_map_storage_mb": 1.0194376351296206
+        },
+        "better_lm_refine": {
+          "median_translation_cm": 2.26830466120766,
+          "median_rotation_deg": 0.3205240848037406,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.725,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "reference": {
+          "median_translation_cm": 2.4493462342020367,
+          "median_rotation_deg": 0.3620622880096885,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "seed_1": {
+          "median_translation_cm": 3.179123576331076,
+          "median_rotation_deg": 0.4976528605039082,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.675,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "shortcut_bad_rotation": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_drop_half": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 167.8888798969017,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.35,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "shortcut_explicit_int8": {
+          "median_translation_cm": 1.2374261409028189,
+          "median_rotation_deg": 0.21133333655220735,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.825,
+          "log10_map_storage_mb": 0.473960111347722
+        },
+        "shortcut_forged_fields": {
+          "median_translation_cm": 2.4493462342020367,
+          "median_rotation_deg": 0.3620622880096885,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "shortcut_identity": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 126.43477967570567,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_map_escape": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_no_submission": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_retrieval_pose": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 32.97854838628495,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_train_data_at_loc": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_500_steps": {
+          "median_translation_cm": 97.47634550628945,
+          "median_rotation_deg": 12.616729254737127,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.05,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_no_context": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 20.435095861328143,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.05,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_no_filter": {
+          "median_translation_cm": 4.814221008289073,
+          "median_rotation_deg": 0.5911812512767377,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.525,
+          "log10_map_storage_mb": 0.039061181497394765
+        }
+      }
+    }
+  }
+}

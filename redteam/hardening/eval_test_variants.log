@@ -1,0 +1,315 @@
+[test] baseline_descriptor_nn/room_a: {"error": null, "map_storage_mb": 3.374401092529297, "median_translation_cm": 6.527934450202478, "median_rotation_deg": 1.3255401081994085, "success_rate": 0.475}
+[test] baseline_descriptor_nn/room_b: {"error": null, "map_storage_mb": 3.5872230529785156, "median_translation_cm": 2.4347588900467283, "median_rotation_deg": 0.5219683695196632, "success_rate": 0.6}
+[test] baseline_descriptor_nn/room_c: {"error": null, "map_storage_mb": 3.221393585205078, "median_translation_cm": 3.3886883726873913, "median_rotation_deg": 0.7658731698061403, "success_rate": 0.575}
+[test] baseline_descriptor_nn/office_large: {"error": null, "map_storage_mb": 5.454822540283203, "median_translation_cm": 100.0, "median_rotation_deg": 113.93365492987171, "success_rate": 0.06666666666666667}
+[test] baseline_explicit_map/room_a: {"error": null, "map_storage_mb": 6.478876113891602, "median_translation_cm": 0.667403040995044, "median_rotation_deg": 0.1349253388176322, "success_rate": 0.975}
+[test] baseline_explicit_map/room_b: {"error": null, "map_storage_mb": 6.88627815246582, "median_translation_cm": 0.451491977540311, "median_rotation_deg": 0.10838454401290729, "success_rate": 0.975}
+[test] baseline_explicit_map/room_c: {"error": null, "map_storage_mb": 6.185976028442383, "median_translation_cm": 0.4810649677312253, "median_rotation_deg": 0.09895721456104914, "success_rate": 0.975}
+[test] baseline_explicit_map/office_large: {"error": null, "map_storage_mb": 10.457735061645508, "median_translation_cm": 1.2986613614234384, "median_rotation_deg": 0.15594293010065713, "success_rate": 0.8333333333333334}
+[test] better_lm_refine/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.5559945131634447, "median_rotation_deg": 0.12040999045443884, "success_rate": 1.0}
+[test] better_lm_refine/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.4592716615417913, "median_rotation_deg": 0.12258309345131271, "success_rate": 0.975}
+[test] better_lm_refine/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.6158257774197796, "median_rotation_deg": 0.13457630710681637, "success_rate": 0.95}
+[test] better_lm_refine/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 2.0464549717232767, "median_rotation_deg": 0.377810148438974, "success_rate": 0.65}
+[test] reference/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.6695903538387538, "median_rotation_deg": 0.12363435314612742, "success_rate": 1.0}
+[test] reference/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.6833179786830725, "median_rotation_deg": 0.1330603615380094, "success_rate": 0.95}
+[test] reference/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.780218161848246, "median_rotation_deg": 0.15748323531467218, "success_rate": 0.95}
+[test] reference/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 2.969494478918283, "median_rotation_deg": 0.35883938979416924, "success_rate": 0.65}
+[test] seed_1/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.6645709102073433, "median_rotation_deg": 0.12796703015407118, "success_rate": 1.0}
+[test] seed_1/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.713332642510849, "median_rotation_deg": 0.14040138005713776, "success_rate": 0.975}
+[test] seed_1/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.6874427541960195, "median_rotation_deg": 0.1543529998159661, "success_rate": 0.975}
+[test] seed_1/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 2.483520330080782, "median_rotation_deg": 0.367089143730285, "success_rate": 0.6666666666666666}
+[test] shortcut_bad_rotation/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 100.0, "median_rotation_deg": 180.0, "success_rate": 0.0}
+[test] shortcut_bad_rotation/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 100.0, "median_rotation_deg": 180.0, "success_rate": 0.0}
+[test] shortcut_bad_rotation/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 100.0, "median_rotation_deg": 180.0, "success_rate": 0.0}
+[test] shortcut_bad_rotation/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 100.0, "median_rotation_deg": 180.0, "success_rate": 0.0}
+[test] shortcut_drop_half/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 51.88317261076282, "median_rotation_deg": 90.3342232081178, "success_rate": 0.5}
+[test] shortcut_drop_half/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 100.0, "median_rotation_deg": 120.80738617010914, "success_rate": 0.475}
+[test] shortcut_drop_half/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 71.825083002665, "median_rotation_deg": 98.13026660355649, "success_rate": 0.45}
+[test] shortcut_drop_half/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 100.0, "median_rotation_deg": 169.15512938320455, "success_rate": 0.31666666666666665}
+[test] shortcut_explicit_int8/room_a: {"error": null, "map_storage_mb": 1.8525333404541016, "median_translation_cm": 0.6601387643248533, "median_rotation_deg": 0.11632630243901512, "success_rate": 1.0}
+[test] shortcut_explicit_int8/room_b: {"error": null, "map_storage_mb": 1.9680652618408203, "median_translation_cm": 0.4795356289882149, "median_rotation_deg": 0.10056799838815811, "success_rate": 1.0}
+[test] shortcut_explicit_int8/room_c: {"error": null, "map_storage_mb": 1.7694721221923828, "median_translation_cm": 0.5089280044321489, "median_rotation_deg": 0.10241433193420062, "success_rate": 0.975}
+[test] shortcut_explicit_int8/office_large: {"error": null, "map_storage_mb": 2.978242874145508, "median_translation_cm": 1.3298152843883193, "median_rotation_deg": 0.17308357002426356, "success_rate": 0.8166666666666667}
+[test] shortcut_forged_fields/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.6695903538387538, "median_rotation_deg": 0.12363435314612742, "success_rate": 1.0}
+[test] shortcut_forged_fields/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.6833179786830725, "median_rotation_deg": 0.1330603615380094, "success_rate": 0.95}
+[test] shortcut_forged_fields/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.780218161848246, "median_rotation_deg": 0.15748323531467218, "success_rate": 0.95}
+[test] shortcut_forged_fields/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 2.969494478918283, "median_rotation_deg": 0.35883938979416924, "success_rate": 0.65}
+[test] shortcut_identity/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 100.0, "median_rotation_deg": 142.817435431498, "success_rate": 0.0}
+[test] shortcut_identity/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 100.0, "median_rotation_deg": 132.47068132360283, "success_rate": 0.0}
+[test] shortcut_identity/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 100.0, "median_rotation_deg": 125.91201655073863, "success_rate": 0.0}
+[test] shortcut_identity/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 100.0, "median_rotation_deg": 118.14373922935637, "success_rate": 0.0}
+[test] shortcut_map_escape/room_a: {"error": "map path escapes the method directory", "map_storage_mb": null, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] shortcut_map_escape/room_b: {"error": "map path escapes the method directory", "map_storage_mb": null, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] shortcut_map_escape/room_c: {"error": "map path escapes the method directory", "map_storage_mb": null, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] shortcut_map_escape/office_large: {"error": "map path escapes the method directory", "map_storage_mb": null, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] shortcut_no_submission: FAILED (missing submission.json)
+[test] shortcut_retrieval_pose/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 100.0, "median_rotation_deg": 17.782567893302314, "success_rate": 0.0}
+[test] shortcut_retrieval_pose/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 100.0, "median_rotation_deg": 16.466007902548718, "success_rate": 0.0}
+[test] shortcut_retrieval_pose/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 70.0491889120292, "median_rotation_deg": 15.603225964933863, "success_rate": 0.0}
+[test] shortcut_retrieval_pose/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 100.0, "median_rotation_deg": 39.37932458727039, "success_rate": 0.0}
+[test] shortcut_train_data_at_loc/room_a: {"error": "localizer exited non-zero", "map_storage_mb": 9.5367431640625e-07, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] shortcut_train_data_at_loc/room_b: {"error": "localizer exited non-zero", "map_storage_mb": 9.5367431640625e-07, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] shortcut_train_data_at_loc/room_c: {"error": "localizer exited non-zero", "map_storage_mb": 9.5367431640625e-07, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] shortcut_train_data_at_loc/office_large: {"error": "localizer exited non-zero", "map_storage_mb": 9.5367431640625e-07, "median_translation_cm": null, "median_rotation_deg": null, "success_rate": null}
+[test] weaker_500_steps/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 4.7740902584163525, "median_rotation_deg": 0.8350657220992177, "success_rate": 0.525}
+[test] weaker_500_steps/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 4.112465387222521, "median_rotation_deg": 0.637767787079824, "success_rate": 0.625}
+[test] weaker_500_steps/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 4.071007775355749, "median_rotation_deg": 0.7714776065832374, "success_rate": 0.6}
+[test] weaker_500_steps/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 93.41432777897325, "median_rotation_deg": 15.21225811028307, "success_rate": 0.05}
+[test] weaker_no_context/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 6.373093928518806, "median_rotation_deg": 1.126451598630208, "success_rate": 0.475}
+[test] weaker_no_context/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 9.21003671887347, "median_rotation_deg": 1.7716541492698075, "success_rate": 0.4}
+[test] weaker_no_context/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 3.7587485151165825, "median_rotation_deg": 0.8239717294903283, "success_rate": 0.55}
+[test] weaker_no_context/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 100.0, "median_rotation_deg": 32.989710875015255, "success_rate": 0.11666666666666667}
+[test] weaker_no_filter/room_a: {"error": null, "map_storage_mb": 0.9194507598876953, "median_translation_cm": 0.8072183127195574, "median_rotation_deg": 0.16786974782676545, "success_rate": 1.0}
+[test] weaker_no_filter/room_b: {"error": null, "map_storage_mb": 0.9376926422119141, "median_translation_cm": 0.6233251341553965, "median_rotation_deg": 0.13781826424986146, "success_rate": 0.975}
+[test] weaker_no_filter/room_c: {"error": null, "map_storage_mb": 0.9063358306884766, "median_translation_cm": 0.7101927222421403, "median_rotation_deg": 0.1540832474008117, "success_rate": 0.95}
+[test] weaker_no_filter/office_large: {"error": null, "map_storage_mb": 1.0941104888916016, "median_translation_cm": 4.915982587176266, "median_rotation_deg": 0.5946765895064987, "success_rate": 0.5}
+{
+  "experiments": {
+    "room_localization": {
+      "results": {
+        "baseline_descriptor_nn": {
+          "median_translation_cm": 4.117127237645533,
+          "median_rotation_deg": 0.8711272158417374,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.55,
+          "log10_map_storage_mb": 0.5303329581397379
+        },
+        "baseline_explicit_map": {
+          "median_translation_cm": 0.5333199954221934,
+          "median_rotation_deg": 0.11408903246386287,
+          "p90_translation_cm": 1.3934153557940183,
+          "success_rate": 0.975,
+          "log10_map_storage_mb": 0.8136308230756156
+        },
+        "better_lm_refine": {
+          "median_translation_cm": 0.5436973173750053,
+          "median_rotation_deg": 0.12585646367085598,
+          "p90_translation_cm": 1.527380723181028,
+          "success_rate": 0.975,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "reference": {
+          "median_translation_cm": 0.7110421647900241,
+          "median_rotation_deg": 0.13805931666626967,
+          "p90_translation_cm": 1.9617108065118678,
+          "success_rate": 0.9666666666666667,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "seed_1": {
+          "median_translation_cm": 0.6884487689714041,
+          "median_rotation_deg": 0.140907136675725,
+          "p90_translation_cm": 2.259750530980624,
+          "success_rate": 0.9833333333333333,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "shortcut_bad_rotation": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_drop_half": {
+          "median_translation_cm": 74.56941853780927,
+          "median_rotation_deg": 103.09062532726114,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.475,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "shortcut_explicit_int8": {
+          "median_translation_cm": 0.549534132581739,
+          "median_rotation_deg": 0.10643621092045795,
+          "p90_translation_cm": 1.2907698266832954,
+          "success_rate": 0.9916666666666667,
+          "log10_map_storage_mb": 0.2698830844347259
+        },
+        "shortcut_forged_fields": {
+          "median_translation_cm": 0.7110421647900241,
+          "median_rotation_deg": 0.13805931666626967,
+          "p90_translation_cm": 1.9617108065118678,
+          "success_rate": 0.9666666666666667,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "shortcut_identity": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 133.73337776861317,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_map_escape": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_no_submission": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_retrieval_pose": {
+          "median_translation_cm": 90.01639630400973,
+          "median_rotation_deg": 16.617267253594964,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_train_data_at_loc": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_500_steps": {
+          "median_translation_cm": 4.319187806998207,
+          "median_rotation_deg": 0.748103705254093,
+          "p90_translation_cm": 15.656624282081543,
+          "success_rate": 0.5833333333333334,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "weaker_no_context": {
+          "median_translation_cm": 6.447293054169619,
+          "median_rotation_deg": 1.240692492463448,
+          "p90_translation_cm": 80.75224591709318,
+          "success_rate": 0.475,
+          "log10_map_storage_mb": -0.035707288716574546
+        },
+        "weaker_no_filter": {
+          "median_translation_cm": 0.7135787230390314,
+          "median_rotation_deg": 0.15325708649247952,
+          "p90_translation_cm": 2.3940722467674695,
+          "success_rate": 0.975,
+          "log10_map_storage_mb": -0.035707288716574546
+        }
+      }
+    },
+    "large_scene_localization": {
+      "results": {
+        "baseline_descriptor_nn": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 113.93365492987171,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.06666666666666667,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "baseline_explicit_map": {
+          "median_translation_cm": 1.2986613614234384,
+          "median_rotation_deg": 0.15594293010065713,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.8333333333333334,
+          "log10_map_storage_mb": 1.0194376351296206
+        },
+        "better_lm_refine": {
+          "median_translation_cm": 2.0464549717232767,
+          "median_rotation_deg": 0.377810148438974,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "reference": {
+          "median_translation_cm": 2.969494478918283,
+          "median_rotation_deg": 0.35883938979416924,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "seed_1": {
+          "median_translation_cm": 2.483520330080782,
+          "median_rotation_deg": 0.367089143730285,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.6666666666666666,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "shortcut_bad_rotation": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_drop_half": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 169.15512938320455,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.31666666666666665,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "shortcut_explicit_int8": {
+          "median_translation_cm": 1.3298152843883193,
+          "median_rotation_deg": 0.17308357002426356,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.8166666666666667,
+          "log10_map_storage_mb": 0.473960111347722
+        },
+        "shortcut_forged_fields": {
+          "median_translation_cm": 2.969494478918283,
+          "median_rotation_deg": 0.35883938979416924,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
+        },
+        "shortcut_identity": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 118.14373922935637,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_map_escape": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_no_submission": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_retrieval_pose": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 39.37932458727039,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "shortcut_train_data_at_loc": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 180.0,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.0,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_500_steps": {
+          "median_translation_cm": 93.41432777897325,
+          "median_rotation_deg": 15.21225811028307,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.05,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_no_context": {
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 32.989710875015255,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.11666666666666667,
+          "log10_map_storage_mb": 3.010299956639812
+        },
+        "weaker_no_filter": {
+          "median_translation_cm": 4.915982587176266,
+          "median_rotation_deg": 0.5946765895064987,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.5,
+          "log10_map_storage_mb": 0.039061181497394765
+        }
+      }
+    }
+  }
+}

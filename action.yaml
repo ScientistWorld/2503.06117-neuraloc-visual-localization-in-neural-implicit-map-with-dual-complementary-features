@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Calibration: rebuild data (tile-repeated descriptors, 3 large-scene difficulty candidates), train NeuraLoc with hash 2^12/2^13/2^14, baselines, dev-slice scoring of honest variants"
+notes: "Final end-to-end run: rebuild data with calibrated settings, reproduce reference (NeuraLoc 10k steps x 4 scenes, explicit_map, descriptor_nn) through train/test evaluators, then variants (LM refine, no-context, no-filter, 500 steps, seed 1, int8 explicit) and shortcuts through the hidden test"

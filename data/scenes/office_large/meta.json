@@ -6,9 +6,9 @@
     8.0,
     3.0
   ],
-  "n_train_views": 150,
-  "n_observations": 89150,
-  "n_tracks": 43840,
+  "n_train_views": 130,
+  "n_observations": 77604,
+  "n_tracks": 40848,
   "n_val_queries": 40,
   "descriptor_dim": 32,
   "context_dim": 32,
@@ -34,5 +34,5 @@
       1.0
     ]
   ],
-  "fingerprint": "1d4c45c5641c5933c9a637aae6cb5bd4"
+  "fingerprint": "847a0a4a3885d45dea639b75ca3566ba"
 }

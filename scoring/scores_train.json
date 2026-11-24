@@ -3,23 +3,23 @@
     "room_localization": {
       "results": {
         "descriptor_nn": {
-          "median_translation_cm": 0.46856585759032404,
-          "median_rotation_deg": 0.08885922174454586,
-          "p90_translation_cm": 0.8979191489717983,
-          "success_rate": 0.9888888888888889,
+          "median_translation_cm": 13.28858449701576,
+          "median_rotation_deg": 2.216084648624967,
+          "p90_translation_cm": 79.91906054838124,
+          "success_rate": 0.5777777777777777,
           "log10_map_storage_mb": 0.5303329581397379
         },
         "explicit_map": {
-          "median_translation_cm": 0.4344721110877611,
-          "median_rotation_deg": 0.0965886279716951,
-          "p90_translation_cm": 1.0444337331455371,
+          "median_translation_cm": 0.5120903432625844,
+          "median_rotation_deg": 0.11260189761016652,
+          "p90_translation_cm": 1.2323058122938277,
           "success_rate": 0.9888888888888889,
           "log10_map_storage_mb": 0.8136308230756156
         },
         "neuraloc": {
-          "median_translation_cm": 0.7363230301442657,
-          "median_rotation_deg": 0.16104987740532745,
-          "p90_translation_cm": 1.9089620480391352,
+          "median_translation_cm": 0.7185632760220809,
+          "median_rotation_deg": 0.1389322268481016,
+          "p90_translation_cm": 1.7471024388561567,
           "success_rate": 0.9888888888888889,
           "log10_map_storage_mb": -0.035707288716574546
         }
@@ -28,25 +28,25 @@
     "large_scene_localization": {
       "results": {
         "descriptor_nn": {
-          "median_translation_cm": 0.8680858817730385,
-          "median_rotation_deg": 0.10238133093069626,
-          "p90_translation_cm": 1.6634604774570259,
-          "success_rate": 1.0,
-          "log10_map_storage_mb": 0.8171283856556781
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 112.7283911622763,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.05,
+          "log10_map_storage_mb": 3.010299956639812
         },
         "explicit_map": {
-          "median_translation_cm": 0.6616464394838603,
-          "median_rotation_deg": 0.08228238093626473,
-          "p90_translation_cm": 1.5797168769433172,
-          "success_rate": 1.0,
-          "log10_map_storage_mb": 1.0999705303959288
+          "median_translation_cm": 1.2910681394022294,
+          "median_rotation_deg": 0.19260024059213074,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.825,
+          "log10_map_storage_mb": 1.0194376351296206
         },
         "neuraloc": {
-          "median_translation_cm": 1.258842994768486,
-          "median_rotation_deg": 0.18150136599131206,
-          "p90_translation_cm": 4.511208207226377,
-          "success_rate": 0.9,
-          "log10_map_storage_mb": 0.07833923991142394
+          "median_translation_cm": 2.4493462342020367,
+          "median_rotation_deg": 0.3620622880096885,
+          "p90_translation_cm": 100.0,
+          "success_rate": 0.65,
+          "log10_map_storage_mb": 0.039061181497394765
         }
       }
     }
