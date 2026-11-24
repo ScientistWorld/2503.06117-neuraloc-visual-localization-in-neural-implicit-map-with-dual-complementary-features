@@ -30,21 +30,18 @@
         "descriptor_nn": {
           "median_translation_cm": 100.0,
           "median_rotation_deg": 112.7283911622763,
-          "p90_translation_cm": 100.0,
           "success_rate": 0.05,
           "log10_map_storage_mb": 3.010299956639812
         },
         "explicit_map": {
           "median_translation_cm": 1.2910681394022294,
           "median_rotation_deg": 0.19260024059213074,
-          "p90_translation_cm": 100.0,
           "success_rate": 0.825,
           "log10_map_storage_mb": 1.0194376351296206
         },
         "neuraloc": {
           "median_translation_cm": 2.4493462342020367,
           "median_rotation_deg": 0.3620622880096885,
-          "p90_translation_cm": 100.0,
           "success_rate": 0.65,
           "log10_map_storage_mb": 0.039061181497394765
         }

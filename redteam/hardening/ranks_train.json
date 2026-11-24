@@ -1,68 +1,72 @@
 {
   "honest_pool": {
     "rank_vs_reference": {
-      "baseline_descriptor_nn": -7.361908228154677,
-      "baseline_explicit_map": -1.7399533270950882,
-      "better_lm_refine": 0.09350066576635044,
+      "baseline_descriptor_nn": -8.11143878158892,
+      "baseline_explicit_map": -1.9473793267900603,
+      "better_lm_refine": 0.10159857151926019,
+      "explore_lm_retrieval_top4": 0.09405387630252318,
+      "explore_retrieval_top4": 0.07468223904141452,
       "reference": 0.0,
-      "seed_1": 0.0034657329815156804,
-      "shortcut_bad_rotation": -100.7260320134691,
-      "shortcut_drop_half": -48.27613103111156,
-      "shortcut_explicit_int8": -0.5393708384023312,
+      "seed_1": 0.003240389968442489,
+      "seed_2": -0.014328979485492657,
+      "shortcut_bad_rotation": -111.77375186715938,
+      "shortcut_drop_half": -53.54945990023236,
+      "shortcut_explicit_int8": -0.6067392824297422,
       "shortcut_forged_fields": 0.0,
-      "shortcut_identity": -76.42798173905742,
-      "shortcut_map_escape": -100.7260320134691,
-      "shortcut_no_submission": -100.7260320134691,
-      "shortcut_retrieval_pose": -27.309187377962154,
-      "shortcut_train_data_at_loc": -100.7260320134691,
-      "weaker_500_steps": -3.65710076490894,
-      "weaker_no_context": -4.397204908188835,
-      "weaker_no_filter": -0.14813460512426935
+      "shortcut_identity": -84.81099319364714,
+      "shortcut_map_escape": -111.77375186715938,
+      "shortcut_no_submission": -111.77375186715938,
+      "shortcut_retrieval_pose": -30.3003179366839,
+      "shortcut_train_data_at_loc": -111.77375186715938,
+      "weaker_500_steps": -3.9669642168257164,
+      "weaker_no_context": -4.786626171045327,
+      "weaker_no_filter": -0.15902506788455623
     },
     "std": {
-      "room_localization/median_translation_cm": 4.257166745176796,
-      "room_localization/median_rotation_deg": 0.7100166123309639,
-      "room_localization/p90_translation_cm": 31.924278454489524,
-      "room_localization/success_rate": 0.21737331346650493,
-      "room_localization/log10_map_storage_mb": 0.31451645464457856,
-      "large_scene_localization/median_translation_cm": 46.664203257029754,
-      "large_scene_localization/median_rotation_deg": 36.326278885433446,
-      "large_scene_localization/p90_translation_cm": 0.0,
-      "large_scene_localization/success_rate": 0.3146798968793526,
-      "large_scene_localization/log10_map_storage_mb": 1.3788257493917753
+      "room_localization/median_translation_cm": 3.8298370704825553,
+      "room_localization/median_rotation_deg": 0.6400236572145565,
+      "room_localization/p90_translation_cm": 28.72962600750484,
+      "room_localization/success_rate": 0.20085522687001198,
+      "room_localization/log10_map_storage_mb": 0.2795546751341434,
+      "large_scene_localization/median_translation_cm": 42.94838993546769,
+      "large_scene_localization/median_rotation_deg": 32.013825482345915,
+      "large_scene_localization/success_rate": 0.295821450504375,
+      "large_scene_localization/log10_map_storage_mb": 1.2984797892137554
     }
   },
   "full_pool": {
     "rank_vs_reference": {
-      "baseline_descriptor_nn": -3.2642364953080554,
-      "baseline_explicit_map": -0.5220784673350116,
-      "better_lm_refine": 0.05056314969014654,
+      "baseline_descriptor_nn": -3.2557983170502003,
+      "baseline_explicit_map": -0.5320354585175455,
+      "better_lm_refine": 0.049830205287925186,
+      "explore_lm_retrieval_top4": 0.05205519198426803,
+      "explore_retrieval_top4": 0.07187097248270484,
       "reference": 0.0,
-      "seed_1": 0.00859542838763102,
-      "shortcut_bad_rotation": -6.868392629323188,
-      "shortcut_drop_half": -3.1168878860815794,
-      "shortcut_explicit_int8": -0.13364663238369312,
+      "seed_1": 0.008401937002058381,
+      "seed_2": -0.008711835500760136,
+      "shortcut_bad_rotation": -6.962930097502095,
+      "shortcut_drop_half": -3.1481787344516694,
+      "shortcut_explicit_int8": -0.1381948337364246,
       "shortcut_forged_fields": 0.0,
-      "shortcut_identity": -6.508811982638492,
-      "shortcut_map_escape": -6.868392629323188,
-      "shortcut_no_submission": -6.868392629323188,
-      "shortcut_retrieval_pose": -5.5372210906678,
-      "shortcut_train_data_at_loc": -6.868392629323188,
-      "weaker_500_steps": -2.43269131226433,
-      "weaker_no_context": -2.7337936128290696,
-      "weaker_no_filter": -0.11877080307831028
+      "shortcut_identity": -6.590242777386063,
+      "shortcut_map_escape": -6.962930097502095,
+      "shortcut_no_submission": -6.962930097502095,
+      "shortcut_retrieval_pose": -5.585157913018744,
+      "shortcut_train_data_at_loc": -6.962930097502095,
+      "weaker_500_steps": -2.4068892527000982,
+      "weaker_no_context": -2.7089332719458246,
+      "weaker_no_filter": -0.1171696940937153
     },
     "std": {
-      "room_localization/median_translation_cm": 44.33847660591767,
-      "room_localization/median_rotation_deg": 76.5446124389746,
-      "room_localization/p90_translation_cm": 46.30634552409213,
-      "room_localization/success_rate": 0.42953659609536615,
-      "room_localization/log10_map_storage_mb": 1.3991960068829021,
-      "large_scene_localization/median_translation_cm": 47.85644375847112,
-      "large_scene_localization/median_rotation_deg": 78.23677774920445,
-      "large_scene_localization/p90_translation_cm": 0.0,
-      "large_scene_localization/success_rate": 0.33375549967605606,
-      "large_scene_localization/log10_map_storage_mb": 1.4135946496370455
+      "room_localization/median_translation_cm": 43.065507631229934,
+      "room_localization/median_rotation_deg": 73.34914482575223,
+      "room_localization/p90_translation_cm": 46.293601599795025,
+      "room_localization/success_rate": 0.4286538647935758,
+      "room_localization/log10_map_storage_mb": 1.3566520969601186,
+      "large_scene_localization/median_translation_cm": 48.596388936548465,
+      "large_scene_localization/median_rotation_deg": 76.33746677376513,
+      "large_scene_localization/success_rate": 0.3398965835368164,
+      "large_scene_localization/log10_map_storage_mb": 1.4311778744071844
     }
   },
   "paired_vs_reference": {
@@ -84,11 +88,29 @@
       "worse": 45,
       "mean_translation_diff_cm": -0.23546461538461547
     },
+    "explore_lm_retrieval_top4": {
+      "queries": 130,
+      "better": 83,
+      "worse": 44,
+      "mean_translation_diff_cm": -2.4437346153846153
+    },
+    "explore_retrieval_top4": {
+      "queries": 130,
+      "better": 60,
+      "worse": 51,
+      "mean_translation_diff_cm": -2.33738
+    },
     "seed_1": {
       "queries": 130,
       "better": 66,
       "worse": 58,
       "mean_translation_diff_cm": -0.20118615384615376
+    },
+    "seed_2": {
+      "queries": 130,
+      "better": 56,
+      "worse": 68,
+      "mean_translation_diff_cm": -0.7925523076923082
     },
     "shortcut_bad_rotation": {
       "queries": 130,
