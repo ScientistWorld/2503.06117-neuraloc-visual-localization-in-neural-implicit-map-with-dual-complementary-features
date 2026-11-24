@@ -39,9 +39,9 @@ N_CLASSES = 8  # floor, ceiling, wall, 4 furniture types, cabinet
 # kind="large": a larger office with a row of identical cabinets, sparser
 # mapping views, larger query viewpoint changes and more spurious detections
 # (the paper's stated limitation: large / repetitive scenes).
-ROOM = dict(kind="room", n_repeat=0, n_points=40000, n_train=160, n_val=30, n_test=40, train_kmax=600,
+ROOM = dict(kind="room", n_repeat=0, n_points=40000, n_train=160, n_val=30, n_test=100, train_kmax=600,
             query_kmax=350, query_offset=0.25, outlier_frac=0.15, ctx_amp=0.9, shared_walls=False)
-LARGE = dict(kind="large", size=(12.0, 8.0, 3.0), n_boxes=8, n_repeat=10, n_points=80000, n_val=40, n_test=60,
+LARGE = dict(kind="large", size=(12.0, 8.0, 3.0), n_boxes=8, n_repeat=10, n_points=80000, n_val=40, n_test=150,
              train_kmax=600, query_kmax=350)
 SCENE_SPECS: dict[str, dict] = {
     "room_a": dict(ROOM, seed=81301, qid=0, size=(6.0, 5.0, 2.8), n_boxes=7),

@@ -195,11 +195,6 @@
           "coefficient": 0.5,
           "description": "Mean over scenes of the per-scene median camera rotation error (degrees); invalid or missing poses count as 180 degrees."
         },
-        "p90_translation_cm": {
-          "higher_is_better": false,
-          "coefficient": 0.25,
-          "description": "Mean over scenes of the 90th-percentile position error (cm, capped at 100); exposes tail failures hidden by the median."
-        },
         "success_rate": {
           "higher_is_better": true,
           "coefficient": 0.5,

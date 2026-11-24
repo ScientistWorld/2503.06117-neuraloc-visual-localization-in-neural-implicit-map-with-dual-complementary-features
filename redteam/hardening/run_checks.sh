@@ -15,6 +15,9 @@ fi
 if [ ! -f $T/neuraloc_seed1/submission.json ]; then
   NEURALOC_SEED=1 NEURALOC_OUTPUT=$T/neuraloc_seed1 bash scripts/method.sh
 fi
+if [ ! -f $T/neuraloc_seed2/submission.json ]; then
+  NEURALOC_SEED=2 NEURALOC_OUTPUT=$T/neuraloc_seed2 bash scripts/method.sh
+fi
 if [ ! -f $T/explicit_int8/submission.json ]; then
   for scene in ${GYM_SCENES:-room_a room_b room_c office_large}; do
     python baseline/explicit_map.py build --scene $scene --mode dual --dtype int8 --output $T/explicit_int8

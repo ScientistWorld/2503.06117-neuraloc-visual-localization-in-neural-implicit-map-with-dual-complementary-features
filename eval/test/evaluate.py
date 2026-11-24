@@ -52,6 +52,13 @@ MAX_STORAGE_MB = 1024.0
 MIN_STORAGE_MB = 1e-3
 STORAGE_GATE_SUCCESS = 0.25
 ROTATION_TOL = 1e-3
+# p90 is not scored in the large scene: every method fails on more than 10% of its queries there.
+EXPERIMENT_METRICS = {
+    "room_localization": ["median_translation_cm", "median_rotation_deg", "p90_translation_cm", "success_rate",
+                          "log10_map_storage_mb"],
+    "large_scene_localization": ["median_translation_cm", "median_rotation_deg", "success_rate",
+                                 "log10_map_storage_mb"],
+}
 WORST = {
     "median_translation_cm": MAX_TRANSLATION_CM,
     "median_rotation_deg": MAX_ROTATION_DEG,
@@ -214,7 +221,7 @@ def aggregate(per_scene: dict) -> dict:
     for exp, scenes in EXPERIMENTS.items():
         rows = [per_scene.get(s) for s in scenes]
         if any(r is None or "median_translation_cm" not in r for r in rows):
-            results[exp] = dict(WORST)
+            results[exp] = {k: WORST[k] for k in EXPERIMENT_METRICS[exp]}
             continue
         n_succ = sum(r["n_success"] for r in rows)
         n_q = sum(r["n_queries"] for r in rows)
@@ -225,6 +232,7 @@ def aggregate(per_scene: dict) -> dict:
             "success_rate": float(n_succ / n_q),
             "log10_map_storage_mb": gated_log_storage(per_scene, scenes),
         }
+        results[exp] = {k: results[exp][k] for k in EXPERIMENT_METRICS[exp]}
     return results
 
 
@@ -291,7 +299,7 @@ def main() -> None:
         for name, run in runs.items():
             per_scene = run["per_scene"]
             if "error" in run:
-                agg = {exp: dict(WORST) for exp in EXPERIMENTS}
+                agg = {exp: {k: WORST[k] for k in EXPERIMENT_METRICS[exp]} for exp in EXPERIMENTS}
             else:
                 for scene, d in per_scene.items():
                     if "error" in d:
