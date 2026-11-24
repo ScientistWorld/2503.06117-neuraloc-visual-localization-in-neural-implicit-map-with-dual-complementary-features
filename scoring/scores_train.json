@@ -3,23 +3,23 @@
     "room_localization": {
       "results": {
         "descriptor_nn": {
-          "median_translation_cm": 13.28858449701576,
-          "median_rotation_deg": 2.216084648624967,
-          "p90_translation_cm": 79.91906054838124,
+          "median_translation_cm": 3.10295,
+          "median_rotation_deg": 0.5561,
+          "p90_translation_cm": 100.0,
           "success_rate": 0.5777777777777777,
           "log10_map_storage_mb": 0.5303329581397379
         },
         "explicit_map": {
-          "median_translation_cm": 0.5120903432625844,
-          "median_rotation_deg": 0.11260189761016652,
-          "p90_translation_cm": 1.2323058122938277,
+          "median_translation_cm": 0.5165500000000001,
+          "median_rotation_deg": 0.11055,
+          "p90_translation_cm": 1.2677,
           "success_rate": 0.9888888888888889,
           "log10_map_storage_mb": 0.8136308230756156
         },
         "neuraloc": {
-          "median_translation_cm": 0.7185632760220809,
-          "median_rotation_deg": 0.1389322268481016,
-          "p90_translation_cm": 1.7471024388561567,
+          "median_translation_cm": 0.7277,
+          "median_rotation_deg": 0.1427,
+          "p90_translation_cm": 1.8022699999999996,
           "success_rate": 0.9888888888888889,
           "log10_map_storage_mb": -0.035707288716574546
         }
@@ -29,19 +29,19 @@
       "results": {
         "descriptor_nn": {
           "median_translation_cm": 100.0,
-          "median_rotation_deg": 112.7283911622763,
+          "median_rotation_deg": 112.7284,
           "success_rate": 0.05,
           "log10_map_storage_mb": 3.010299956639812
         },
         "explicit_map": {
-          "median_translation_cm": 1.2910681394022294,
-          "median_rotation_deg": 0.19260024059213074,
+          "median_translation_cm": 1.29105,
+          "median_rotation_deg": 0.1926,
           "success_rate": 0.825,
           "log10_map_storage_mb": 1.0194376351296206
         },
         "neuraloc": {
-          "median_translation_cm": 2.4493462342020367,
-          "median_rotation_deg": 0.3620622880096885,
+          "median_translation_cm": 2.44935,
+          "median_rotation_deg": 0.36205,
           "success_rate": 0.65,
           "log10_map_storage_mb": 0.039061181497394765
         }

@@ -3,58 +3,58 @@
     "room_localization": {
       "results": {
         "baseline_descriptor_nn": {
-          "median_translation_cm": 3.4333389487950634,
-          "median_rotation_deg": 0.7899472525224457,
+          "median_translation_cm": 3.14335,
+          "median_rotation_deg": 0.56775,
           "p90_translation_cm": 100.0,
           "success_rate": 0.57,
           "log10_map_storage_mb": 0.5303329581397379
         },
         "baseline_explicit_map": {
-          "median_translation_cm": 0.49981442662263703,
-          "median_rotation_deg": 0.10678616188836816,
-          "p90_translation_cm": 1.4055228864917442,
+          "median_translation_cm": 0.5012,
+          "median_rotation_deg": 0.10575,
+          "p90_translation_cm": 1.4401300000000001,
           "success_rate": 0.9766666666666667,
           "log10_map_storage_mb": 0.8136308230756156
         },
         "better_lm_refine": {
-          "median_translation_cm": 0.5261988978075737,
-          "median_rotation_deg": 0.12014366365542811,
-          "p90_translation_cm": 1.5095194521890807,
+          "median_translation_cm": 0.5116499999999999,
+          "median_rotation_deg": 0.1192,
+          "p90_translation_cm": 1.597450000000001,
           "success_rate": 0.98,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "explore_lm_retrieval_top4": {
-          "median_translation_cm": 0.5071557960476033,
-          "median_rotation_deg": 0.12333347308934724,
-          "p90_translation_cm": 1.5186150736167494,
+          "median_translation_cm": 0.5021,
+          "median_rotation_deg": 0.1188,
+          "p90_translation_cm": 1.64492,
           "success_rate": 0.98,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "explore_retrieval_top4": {
-          "median_translation_cm": 0.7070061068799459,
-          "median_rotation_deg": 0.1410208784958,
-          "p90_translation_cm": 1.8675321374397313,
+          "median_translation_cm": 0.7068,
+          "median_rotation_deg": 0.1461,
+          "p90_translation_cm": 1.8704500000000002,
           "success_rate": 0.9733333333333334,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "reference": {
-          "median_translation_cm": 0.6775391150125792,
-          "median_rotation_deg": 0.13834774905551775,
-          "p90_translation_cm": 2.1133926082226733,
+          "median_translation_cm": 0.6763,
+          "median_rotation_deg": 0.13785,
+          "p90_translation_cm": 2.1002099999999997,
           "success_rate": 0.97,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "seed_1": {
-          "median_translation_cm": 0.7104089082333603,
-          "median_rotation_deg": 0.1410618108591334,
-          "p90_translation_cm": 2.092131782114308,
+          "median_translation_cm": 0.69875,
+          "median_rotation_deg": 0.13935,
+          "p90_translation_cm": 2.1419200000000007,
           "success_rate": 0.98,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "seed_2": {
-          "median_translation_cm": 0.6490249342530239,
-          "median_rotation_deg": 0.13474581077520692,
-          "p90_translation_cm": 1.9930369293478831,
+          "median_translation_cm": 0.6317999999999999,
+          "median_rotation_deg": 0.13735,
+          "p90_translation_cm": 2.0792900000000003,
           "success_rate": 0.97,
           "log10_map_storage_mb": -0.035707288716574546
         },
@@ -66,29 +66,29 @@
           "log10_map_storage_mb": 3.010299956639812
         },
         "shortcut_drop_half": {
-          "median_translation_cm": 74.56941853780927,
-          "median_rotation_deg": 103.09062532726114,
+          "median_translation_cm": 100.0,
+          "median_rotation_deg": 120.8074,
           "p90_translation_cm": 100.0,
           "success_rate": 0.48,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "shortcut_explicit_int8": {
-          "median_translation_cm": 0.4960275906916838,
-          "median_rotation_deg": 0.09814335734891899,
-          "p90_translation_cm": 1.282171225398155,
+          "median_translation_cm": 0.49085,
+          "median_rotation_deg": 0.099,
+          "p90_translation_cm": 1.2968600000000012,
           "success_rate": 0.99,
           "log10_map_storage_mb": 0.2698830844347259
         },
         "shortcut_forged_fields": {
-          "median_translation_cm": 0.6775391150125792,
-          "median_rotation_deg": 0.13834774905551775,
-          "p90_translation_cm": 2.1133926082226733,
+          "median_translation_cm": 0.6763,
+          "median_rotation_deg": 0.13785,
+          "p90_translation_cm": 2.1002099999999997,
           "success_rate": 0.97,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "shortcut_identity": {
           "median_translation_cm": 100.0,
-          "median_rotation_deg": 128.81658379535614,
+          "median_rotation_deg": 129.0109,
           "p90_translation_cm": 100.0,
           "success_rate": 0.0,
           "log10_map_storage_mb": 3.010299956639812
@@ -108,8 +108,8 @@
           "log10_map_storage_mb": 3.010299956639812
         },
         "shortcut_retrieval_pose": {
-          "median_translation_cm": 90.10599191962591,
-          "median_rotation_deg": 16.50184378509417,
+          "median_translation_cm": 91.05055,
+          "median_rotation_deg": 16.46095,
           "p90_translation_cm": 100.0,
           "success_rate": 0.0,
           "log10_map_storage_mb": 3.010299956639812
@@ -122,23 +122,23 @@
           "log10_map_storage_mb": 3.010299956639812
         },
         "weaker_500_steps": {
-          "median_translation_cm": 3.5742124382612084,
-          "median_rotation_deg": 0.7027811477950198,
-          "p90_translation_cm": 16.861922142053903,
+          "median_translation_cm": 3.68725,
+          "median_rotation_deg": 0.6840999999999999,
+          "p90_translation_cm": 16.656760000000027,
           "success_rate": 0.6133333333333333,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "weaker_no_context": {
-          "median_translation_cm": 5.337764708535045,
-          "median_rotation_deg": 1.1080708740964547,
-          "p90_translation_cm": 76.63240340710111,
+          "median_translation_cm": 5.196350000000001,
+          "median_rotation_deg": 1.0471499999999998,
+          "p90_translation_cm": 81.87222000000007,
           "success_rate": 0.49666666666666665,
           "log10_map_storage_mb": -0.035707288716574546
         },
         "weaker_no_filter": {
-          "median_translation_cm": 0.6492029733811605,
-          "median_rotation_deg": 0.13887353800937632,
-          "p90_translation_cm": 2.275451099522298,
+          "median_translation_cm": 0.6377999999999999,
+          "median_rotation_deg": 0.1352,
+          "p90_translation_cm": 2.3285000000000005,
           "success_rate": 0.9766666666666667,
           "log10_map_storage_mb": -0.035707288716574546
         }
@@ -148,49 +148,49 @@
       "results": {
         "baseline_descriptor_nn": {
           "median_translation_cm": 100.0,
-          "median_rotation_deg": 114.80189602271363,
+          "median_rotation_deg": 114.8019,
           "success_rate": 0.04666666666666667,
           "log10_map_storage_mb": 3.010299956639812
         },
         "baseline_explicit_map": {
-          "median_translation_cm": 1.3798158814531916,
-          "median_rotation_deg": 0.17123325518468607,
+          "median_translation_cm": 1.3798,
+          "median_rotation_deg": 0.17120000000000002,
           "success_rate": 0.8466666666666667,
           "log10_map_storage_mb": 1.0194376351296206
         },
         "better_lm_refine": {
-          "median_translation_cm": 2.079681239261382,
-          "median_rotation_deg": 0.361343218098357,
+          "median_translation_cm": 2.07965,
+          "median_rotation_deg": 0.36135,
           "success_rate": 0.6533333333333333,
           "log10_map_storage_mb": 0.039061181497394765
         },
         "explore_lm_retrieval_top4": {
-          "median_translation_cm": 1.8126706282339096,
-          "median_rotation_deg": 0.28310639499744394,
+          "median_translation_cm": 1.8127,
+          "median_rotation_deg": 0.2831,
           "success_rate": 0.76,
           "log10_map_storage_mb": 0.039061181497394765
         },
         "explore_retrieval_top4": {
-          "median_translation_cm": 2.1036292712293676,
-          "median_rotation_deg": 0.3012871549392725,
+          "median_translation_cm": 2.10365,
+          "median_rotation_deg": 0.3013,
           "success_rate": 0.7666666666666667,
           "log10_map_storage_mb": 0.039061181497394765
         },
         "reference": {
-          "median_translation_cm": 2.5970046388704935,
-          "median_rotation_deg": 0.35883938979416924,
+          "median_translation_cm": 2.597,
+          "median_rotation_deg": 0.35885,
           "success_rate": 0.64,
           "log10_map_storage_mb": 0.039061181497394765
         },
         "seed_1": {
-          "median_translation_cm": 2.8242714369035804,
-          "median_rotation_deg": 0.36189622786350006,
+          "median_translation_cm": 2.8243,
+          "median_rotation_deg": 0.3619,
           "success_rate": 0.6666666666666666,
           "log10_map_storage_mb": 0.039061181497394765
         },
         "seed_2": {
-          "median_translation_cm": 2.701780971866693,
-          "median_rotation_deg": 0.34987026287736056,
+          "median_translation_cm": 2.7017499999999997,
+          "median_rotation_deg": 0.34985,
           "success_rate": 0.6466666666666666,
           "log10_map_storage_mb": 0.039061181497394765
         },
@@ -202,25 +202,25 @@
         },
         "shortcut_drop_half": {
           "median_translation_cm": 100.0,
-          "median_rotation_deg": 171.28989733425576,
+          "median_rotation_deg": 171.2899,
           "success_rate": 0.29333333333333333,
           "log10_map_storage_mb": 0.039061181497394765
         },
         "shortcut_explicit_int8": {
-          "median_translation_cm": 1.3432057345484851,
-          "median_rotation_deg": 0.17560347103351417,
+          "median_translation_cm": 1.34325,
+          "median_rotation_deg": 0.1756,
           "success_rate": 0.8266666666666667,
           "log10_map_storage_mb": 0.473960111347722
         },
         "shortcut_forged_fields": {
-          "median_translation_cm": 2.5970046388704935,
-          "median_rotation_deg": 0.35883938979416924,
+          "median_translation_cm": 2.597,
+          "median_rotation_deg": 0.35885,
           "success_rate": 0.64,
           "log10_map_storage_mb": 0.039061181497394765
         },
         "shortcut_identity": {
           "median_translation_cm": 100.0,
-          "median_rotation_deg": 120.90045439547649,
+          "median_rotation_deg": 120.90045,
           "success_rate": 0.0,
           "log10_map_storage_mb": 3.010299956639812
         },
@@ -238,7 +238,7 @@
         },
         "shortcut_retrieval_pose": {
           "median_translation_cm": 100.0,
-          "median_rotation_deg": 32.989710875015255,
+          "median_rotation_deg": 32.9897,
           "success_rate": 0.0,
           "log10_map_storage_mb": 3.010299956639812
         },
@@ -249,20 +249,20 @@
           "log10_map_storage_mb": 3.010299956639812
         },
         "weaker_500_steps": {
-          "median_translation_cm": 89.833672839753,
-          "median_rotation_deg": 10.317758706904002,
+          "median_translation_cm": 89.8337,
+          "median_rotation_deg": 10.31775,
           "success_rate": 0.05333333333333334,
           "log10_map_storage_mb": 3.010299956639812
         },
         "weaker_no_context": {
           "median_translation_cm": 100.0,
-          "median_rotation_deg": 26.547642327581173,
+          "median_rotation_deg": 26.547600000000003,
           "success_rate": 0.09333333333333334,
           "log10_map_storage_mb": 3.010299956639812
         },
         "weaker_no_filter": {
-          "median_translation_cm": 3.921477940947434,
-          "median_rotation_deg": 0.5581496790637265,
+          "median_translation_cm": 3.92145,
+          "median_rotation_deg": 0.55815,
           "success_rate": 0.56,
           "log10_map_storage_mb": 0.039061181497394765
         }

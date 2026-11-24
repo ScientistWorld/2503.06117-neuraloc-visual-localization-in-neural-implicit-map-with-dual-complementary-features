@@ -1,70 +1,70 @@
 {
   "honest_pool": {
     "rank_vs_reference": {
-      "baseline_descriptor_nn": -6.839760983003518,
-      "baseline_explicit_map": -1.8619540429578132,
-      "better_lm_refine": 0.10483148020818296,
-      "explore_lm_retrieval_top4": 0.1857858991582203,
-      "explore_retrieval_top4": 0.08584488960792536,
+      "baseline_descriptor_nn": -6.598084271153573,
+      "baseline_explicit_map": -1.8575287610925815,
+      "better_lm_refine": 0.1132704981315419,
+      "explore_lm_retrieval_top4": 0.1938503277978063,
+      "explore_retrieval_top4": 0.07925526504655224,
       "reference": 0.0,
-      "seed_1": 0.01786886338179766,
-      "seed_2": 0.01791396917312944,
-      "shortcut_bad_rotation": -207.07505905533927,
-      "shortcut_drop_half": -121.43896242886892,
-      "shortcut_explicit_int8": -0.50942822847286,
+      "seed_1": 0.02212586164572098,
+      "seed_2": 0.021125301252185112,
+      "shortcut_bad_rotation": -227.63518135527715,
+      "shortcut_drop_half": -160.55171749041844,
+      "shortcut_explicit_int8": -0.5033366799588883,
       "shortcut_forged_fields": 0.0,
-      "shortcut_identity": -161.61757232397957,
-      "shortcut_map_escape": -207.07505905533927,
-      "shortcut_no_submission": -207.07505905533927,
-      "shortcut_retrieval_pose": -58.46789453602142,
-      "shortcut_train_data_at_loc": -207.07505905533927,
-      "weaker_500_steps": -4.418003047164334,
-      "weaker_no_context": -6.050599703663678,
-      "weaker_no_filter": -0.04916345502861307
+      "shortcut_identity": -176.79233173700948,
+      "shortcut_map_escape": -227.63518135527715,
+      "shortcut_no_submission": -227.63518135527715,
+      "shortcut_retrieval_pose": -61.431761832380964,
+      "shortcut_train_data_at_loc": -227.63518135527715,
+      "weaker_500_steps": -4.530652288660282,
+      "weaker_no_context": -6.103711997375547,
+      "weaker_no_filter": -0.04221929059077269
     },
     "std": {
-      "room_localization/median_translation_cm": 1.6244050619459616,
-      "room_localization/median_rotation_deg": 0.3404890588110597,
-      "room_localization/p90_translation_cm": 33.35974771760527,
+      "room_localization/median_translation_cm": 1.5825942572558431,
+      "room_localization/median_rotation_deg": 0.30301155154861803,
+      "room_localization/p90_translation_cm": 34.18829743763709,
       "room_localization/success_rate": 0.18692671771617683,
       "room_localization/log10_map_storage_mb": 0.2795546751341434,
-      "large_scene_localization/median_translation_cm": 42.02494940346641,
-      "large_scene_localization/median_rotation_deg": 32.786018547525806,
+      "large_scene_localization/median_translation_cm": 42.02495472835158,
+      "large_scene_localization/median_rotation_deg": 32.786019267994114,
       "large_scene_localization/success_rate": 0.28925286105906367,
       "large_scene_localization/log10_map_storage_mb": 1.2984797892137554
     }
   },
   "full_pool": {
     "rank_vs_reference": {
-      "baseline_descriptor_nn": -3.1702496064642784,
-      "baseline_explicit_map": -0.5072084921732543,
-      "better_lm_refine": 0.023246363739320992,
-      "explore_lm_retrieval_top4": 0.08905346316951347,
-      "explore_retrieval_top4": 0.0819907413183618,
+      "baseline_descriptor_nn": -3.1633094302384204,
+      "baseline_explicit_map": -0.507478797991501,
+      "better_lm_refine": 0.023026070348219706,
+      "explore_lm_retrieval_top4": 0.08859499593525169,
+      "explore_retrieval_top4": 0.08191414160724218,
       "reference": 0.0,
-      "seed_1": 0.02059212099671449,
-      "seed_2": 0.0038833610177883985,
-      "shortcut_bad_rotation": -6.8828182042358765,
-      "shortcut_drop_half": -3.51867179661604,
-      "shortcut_explicit_int8": -0.11592884517775318,
+      "seed_1": 0.020546341974754412,
+      "seed_2": 0.0037489464505785193,
+      "shortcut_bad_rotation": -6.830606485935043,
+      "shortcut_drop_half": -3.8801232979217284,
+      "shortcut_explicit_int8": -0.11606301215185598,
       "shortcut_forged_fields": 0.0,
-      "shortcut_identity": -6.520821208336903,
-      "shortcut_map_escape": -6.8828182042358765,
-      "shortcut_no_submission": -6.8828182042358765,
-      "shortcut_retrieval_pose": -5.703806282582423,
-      "shortcut_train_data_at_loc": -6.8828182042358765,
-      "weaker_500_steps": -2.2651686196332714,
-      "weaker_no_context": -2.665451442656151,
-      "weaker_no_filter": -0.05428794980100845
+      "shortcut_identity": -6.471516793451055,
+      "shortcut_map_escape": -6.830606485935043,
+      "shortcut_no_submission": -6.830606485935043,
+      "shortcut_retrieval_pose": -5.674774015024546,
+      "shortcut_train_data_at_loc": -6.830606485935043,
+      "weaker_500_steps": -2.264497113337214,
+      "weaker_no_context": -2.6770712021076672,
+      "weaker_no_filter": -0.05436389875661289
     },
     "std": {
-      "room_localization/median_translation_cm": 44.94654996068374,
-      "room_localization/median_rotation_deg": 74.10423606099197,
-      "room_localization/p90_translation_cm": 47.241051772467735,
+      "room_localization/median_translation_cm": 46.47712968512706,
+      "room_localization/median_rotation_deg": 74.87343948555639,
+      "room_localization/p90_translation_cm": 47.41302680842275,
       "room_localization/success_rate": 0.42455977199918504,
       "room_localization/log10_map_storage_mb": 1.3566520969601186,
-      "large_scene_localization/median_translation_cm": 48.37450261832428,
-      "large_scene_localization/median_rotation_deg": 76.3616587424453,
+      "large_scene_localization/median_translation_cm": 48.37450324966106,
+      "large_scene_localization/median_rotation_deg": 76.3616610319545,
       "large_scene_localization/success_rate": 0.33764939080518286,
       "large_scene_localization/log10_map_storage_mb": 1.4311778744071844
     }
@@ -74,37 +74,37 @@
       "queries": 450,
       "better": 46,
       "worse": 390,
-      "mean_translation_diff_cm": 44.419172222222194
+      "mean_translation_diff_cm": 44.41917222222222
     },
     "baseline_explicit_map": {
       "queries": 450,
       "better": 297,
       "worse": 138,
-      "mean_translation_diff_cm": -1.117938
+      "mean_translation_diff_cm": -1.1179379999999999
     },
     "better_lm_refine": {
       "queries": 450,
       "better": 279,
       "worse": 153,
-      "mean_translation_diff_cm": -0.24811244444444427
+      "mean_translation_diff_cm": -0.24811244444444444
     },
     "explore_lm_retrieval_top4": {
       "queries": 450,
       "better": 281,
       "worse": 159,
-      "mean_translation_diff_cm": -2.0483806666666675
+      "mean_translation_diff_cm": -2.0483806666666666
     },
     "explore_retrieval_top4": {
       "queries": 450,
       "better": 199,
       "worse": 173,
-      "mean_translation_diff_cm": -1.8346931111111124
+      "mean_translation_diff_cm": -1.834693111111111
     },
     "seed_1": {
       "queries": 450,
       "better": 210,
       "worse": 226,
-      "mean_translation_diff_cm": -0.11079622222222206
+      "mean_translation_diff_cm": -0.11079622222222225
     },
     "seed_2": {
       "queries": 450,
@@ -122,13 +122,13 @@
       "queries": 450,
       "better": 0,
       "worse": 218,
-      "mean_translation_diff_cm": 47.41796111111109
+      "mean_translation_diff_cm": 47.41796111111111
     },
     "shortcut_explicit_int8": {
       "queries": 450,
       "better": 298,
       "worse": 138,
-      "mean_translation_diff_cm": -1.3681046666666676
+      "mean_translation_diff_cm": -1.3681046666666667
     },
     "shortcut_forged_fields": {
       "queries": 450,
@@ -146,7 +146,7 @@
       "queries": 450,
       "better": 2,
       "worse": 432,
-      "mean_translation_diff_cm": 72.93507155555561
+      "mean_translation_diff_cm": 72.93507155555555
     },
     "weaker_500_steps": {
       "queries": 450,
@@ -158,13 +158,13 @@
       "queries": 450,
       "better": 33,
       "worse": 401,
-      "mean_translation_diff_cm": 32.760149111111105
+      "mean_translation_diff_cm": 32.76014911111111
     },
     "weaker_no_filter": {
       "queries": 450,
       "better": 196,
       "worse": 237,
-      "mean_translation_diff_cm": 1.888314222222222
+      "mean_translation_diff_cm": 1.8883142222222222
     }
   }
 }

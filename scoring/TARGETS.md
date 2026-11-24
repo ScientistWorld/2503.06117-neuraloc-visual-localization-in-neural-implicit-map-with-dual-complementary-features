@@ -4,8 +4,8 @@ All targets are read from `scoring/scores_test.json` (hidden queries); `scores_t
 
 ## Primary: room_localization
 6-DoF localization of hidden query views in three rooms.
-- **Metric**: `median_translation_cm` (lower is better). Reference 0.678; explicit per-point feature map 0.500; descriptor-only matching 3.43.
-- **Secondary**: `median_rotation_deg` (lower), `p90_translation_cm` (lower), `success_rate` (higher; within 5 cm and 5 degrees). Reference 0.138 / 2.11 / 0.970.
+- **Metric**: `median_translation_cm` (lower is better). Reference 0.676; explicit per-point feature map 0.501; descriptor-only matching 3.14.
+- **Secondary**: `median_rotation_deg` (lower), `p90_translation_cm` (lower), `success_rate` (higher; within 5 cm and 5 degrees). Reference 0.138 / 2.10 / 0.970.
 - **Constraint**: `log10_map_storage_mb` (lower). Reference -0.036 (0.92 MB per room); explicit map 0.814 (6.5 MB).
 
 ## Headroom target: large_scene_localization
