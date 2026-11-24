@@ -2,7 +2,7 @@
 
 This module lives on the hidden-test side on purpose. It defines the procedural
 indoor scenes (geometry, per-surface semantic segments, repeated textures,
-smooth contextual fields, view-dependent descriptor changes) and the seeds that
+smooth contextual fields, viewing-angle-dependent descriptor noise) and the seeds that
 generate them. Only the *observations* it writes (posed RGB-D training views and
 public validation queries) are published under ``data/scenes``. The scene
 seeds, the ideal per-point features, and the hidden test-query generator never
@@ -47,14 +47,10 @@ SCENE_SPECS: dict[str, dict] = {
     "room_a": dict(ROOM, seed=81301, qid=0, size=(6.0, 5.0, 2.8), n_boxes=7),
     "room_b": dict(ROOM, seed=81302, qid=1, size=(7.0, 4.6, 2.7), n_boxes=8),
     "room_c": dict(ROOM, seed=81303, qid=2, size=(5.4, 5.4, 3.0), n_boxes=6),
-    "office_large": dict(LARGE, seed=81304, qid=3, n_train=150, query_offset=0.5, outlier_frac=0.30,
-                         ctx_amp=0.65, shared_walls=False),
-    "office_large_b": dict(LARGE, seed=81304, qid=4, n_train=130, query_offset=0.55, outlier_frac=0.30,
-                           ctx_amp=0.5, shared_walls=True),
-    "office_large_c": dict(LARGE, seed=81304, qid=5, n_train=110, query_offset=0.6, outlier_frac=0.35,
-                           ctx_amp=0.35, shared_walls=True),
+    "office_large": dict(LARGE, seed=81304, qid=3, n_train=130, query_offset=0.55, outlier_frac=0.30,
+                         ctx_amp=0.5, shared_walls=True),
 }
-SCENE_ORDER = ["room_a", "room_b", "room_c", "office_large", "office_large_b", "office_large_c"]
+SCENE_ORDER = ["room_a", "room_b", "room_c", "office_large"]
 
 TRAIN_VIEW_SEED_OFFSET = 17
 VAL_QUERY_SEED = 0x0A11DA7A
@@ -63,7 +59,7 @@ TEST_QUERY_SEED = 0x7E5751DE
 
 KEYPOINT_NOISE_PX = 0.8
 DEPTH_NOISE_REL = 0.0015
-DESC_VIEW_GAIN = 0.12
+DESC_OBLIQUE_GAIN = 1.5
 DESC_NOISE = 0.035
 CTX_NOISE = 0.03
 MIN_DEPTH = 0.3
@@ -373,8 +369,11 @@ def observe(scene: Scene, pose: np.ndarray, rng: np.random.Generator, kmax: int,
     kp = uv + rng.normal(0.0, KEYPOINT_NOISE_PX, size=uv.shape)
     kp[:, 0] = np.clip(kp[:, 0], 0.0, IMAGE_W - 1.0)
     kp[:, 1] = np.clip(kp[:, 1], 0.0, IMAGE_H - 1.0)
-    vd = np.einsum("nij,nj->ni", scene.view_mats[scene.tex[ids]], view_dir)
-    desc = _normalize(scene.desc[ids] + DESC_VIEW_GAIN * vd + rng.normal(0.0, DESC_NOISE, size=(len(ids), DESC_DIM)))
+    # Descriptor noise grows at oblique viewing angles; its direction is random, so it
+    # carries no position-specific signature that could break texture repetition.
+    oblique = 1.0 - np.einsum("ij,ij->i", scene.normals[ids], view_dir)
+    sigma = DESC_NOISE * (1.0 + DESC_OBLIQUE_GAIN * oblique)[:, None]
+    desc = _normalize(scene.desc[ids] + rng.normal(0.0, 1.0, size=(len(ids), DESC_DIM)) * sigma)
     ctx = _normalize(scene.ctx[ids] + rng.normal(0.0, CTX_NOISE, size=(len(ids), CTX_DIM)))
     out = dict(ids=ids, keypoints=kp, desc=desc, ctx=ctx)
     if with_depth:

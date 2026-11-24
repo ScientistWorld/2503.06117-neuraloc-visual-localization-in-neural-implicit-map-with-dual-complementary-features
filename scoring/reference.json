@@ -164,7 +164,7 @@
         },
         "log10_map_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 0.75,
+          "coefficient": 1.0,
           "description": "Mean over scenes of log10 of the scene-map size in MB, measured by the evaluator on the map directory the localizer actually runs from (clamped to [1e-3, 1024] MB). A scene whose success rate is below 0.25, or whose run fails, is charged 1024 MB."
         }
       },
@@ -207,7 +207,7 @@
         },
         "log10_map_storage_mb": {
           "higher_is_better": false,
-          "coefficient": 0.75,
+          "coefficient": 1.0,
           "description": "Mean over scenes of log10 of the scene-map size in MB, measured by the evaluator on the map directory the localizer actually runs from (clamped to [1e-3, 1024] MB). A scene whose success rate is below 0.25, or whose run fails, is charged 1024 MB."
         }
       },

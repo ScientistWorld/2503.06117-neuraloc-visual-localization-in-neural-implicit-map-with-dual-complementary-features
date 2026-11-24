@@ -229,7 +229,7 @@ def aggregate(per_scene: dict) -> dict:
     return results
 
 
-SCENE_ORDER = ["room_a", "room_b", "room_c", "office_large", "office_large_b", "office_large_c"]
+SCENE_ORDER = ["room_a", "room_b", "room_c", "office_large"]
 
 
 def build_hidden_queries(tmp: Path, data_root: Path) -> dict:
